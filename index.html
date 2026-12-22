@@ -112,13 +112,31 @@
       <p>Servicios: <span id="resumenServicios"></span></p>
       <p class="total">Total del día: <span id="resumenTotal"></span></p>
     </section>
+      <!-- Historial por fecha -->
+    <section class="tarjeta">
+      <h2>Historial por fecha</h2>
+      <input type="date" id="historialFecha" class="buscador">
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Tipo</th>
+            <th>Detalle</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="tablaHistorial"></tbody>
+      </table>
+      <p id="totalHistorial" class="total"></p>
+    </section>
   </main>
   <script src="js/datos.js"></script>
   <script src="js/tasa.js"></script>
   <script src="js/inventario.js"></script>
   <script src="js/ventas.js"></script>  
   <script src="js/servicios.js"></script>  
-  <script src="js/resumen.js"></script>  
+  <script src="js/resumen.js"></script>
+  <script src="js/historial.js"></script>  
   <script src="js/app.js"></script>
   
 </body>
