@@ -66,6 +66,7 @@ form.addEventListener("submit", function (evento) {
     nombre: document.getElementById("nombre").value,
     categoria: document.getElementById("categoria").value,
     cantidad: Number(document.getElementById("cantidad").value),
+    costo: Number(document.getElementById("costo").value),
     precio: Number(document.getElementById("precio").value)
   };
 

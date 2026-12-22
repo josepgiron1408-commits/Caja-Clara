@@ -21,8 +21,9 @@
     </section>
     <!-- Formulario para agregar repuestos -->
     <section class="tarjeta">
-      <h2>Agregar repuesto</h2>
+      <h2>Agregar repuesto(sin nota)</h2>
       <form id="formRepuesto">
+        <input type="number" id="costo" placeholder="Costo ($, opcional)" min="0" step="0.01">
         <input type="text" id="nombre" placeholder="Nombre (ej: Capacitor 35uF)" required>
 
         <select id="categoria">
