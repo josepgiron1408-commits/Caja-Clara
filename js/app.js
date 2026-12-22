@@ -2,14 +2,11 @@
 const form = document.getElementById("formRepuesto");
 const tabla = document.getElementById("tablaInventario");
 const buscador = document.getElementById("buscador");
-const inputTasa = document.getElementById("tasa");
 const formVenta = document.getElementById("formVenta");
 const selectVenta = document.getElementById("ventaRepuesto");
 const tablaVentas = document.getElementById("tablaVentas");
 const formServicio = document.getElementById("formServicio");
 const tablaServicios = document.getElementById("tablaServicios");
-
-inputTasa.value = tasa || "";
 
 // 4. Función que dibuja la tabla
 function mostrarInventario() {
@@ -103,14 +100,6 @@ function cambiarCantidad(i, cambio) {
   mostrarInventario();
   llenarSelect();
 }
-
-
-// Cuando cambia la tasa, la guardamos y redibujamos
-inputTasa.addEventListener("input", function () {
-  tasa = Number(inputTasa.value) || 0;
-  localStorage.setItem("tasa", tasa);
-  mostrarInventario();
-});
 
 // Cada vez que se escribe en el buscador, se vuelve a dibujar la tabla
 buscador.addEventListener("input", mostrarInventario);
