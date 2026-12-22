@@ -4,3 +4,5 @@ mostrarVentas();
 mostrarServicios();
 mostrarResumen();
 llenarSelect();
+mostrarCompras();
+llenarSelectCompra();

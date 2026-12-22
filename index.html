@@ -58,6 +58,37 @@
       </table>
       <p id="totalInventario" class="total"></p>
     </section>
+        <!-- Registrar compras -->
+    <section class="tarjeta">
+      <h2>Registrar compra</h2>
+      <form id="formCompra">
+        <select id="compraRepuesto" required></select>
+        <input type="number" id="compraCantidad" placeholder="Cantidad" min="1" required>
+        <input type="number" id="compraCosto" placeholder="Costo por unidad ($)" min="0" step="0.01" required>
+        <label>Ganancia %
+          <input type="number" id="compraGanancia" value="100" min="0">
+        </label>
+        <label>Precio de venta $
+          <input type="number" id="compraPrecioVenta" min="0" step="0.01" required>
+        </label>
+        <button type="submit">Comprar</button>
+      </form>
+
+      <h2>Compras de hoy</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Repuesto</th>
+            <th>Cant.</th>
+            <th>Costo</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="tablaCompras"></tbody>
+      </table>
+      <p id="totalCompras" class="total"></p>
+    </section>
         <!-- Registrar ventas -->
     <section class="tarjeta">
       <h2>Registrar venta</h2>
@@ -137,6 +168,7 @@
   <script src="js/servicios.js"></script>  
   <script src="js/resumen.js"></script>
   <script src="js/historial.js"></script>  
+  <script src="js/compras.js"></script>  
   <script src="js/app.js"></script>
   
 </body>
