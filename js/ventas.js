@@ -15,12 +15,21 @@ function llenarSelect() {
     selectVenta.appendChild(opcion);
   });
 }
+ // Calcula la ganancia de una venta
+function gananciaDe(venta) {
+  // Sin costo no podemos saber la ganancia
+  if (!venta.costo) {
+    return null;
+  }
+  return (venta.precio - venta.costo) * venta.cantidad;
+}
 // Dibuja solo las ventas de HOY
 function mostrarVentas() {
   tablaVentas.innerHTML = "";
   const hoy = new Date().toDateString();
   let totalHoy = 0;
   let totalHoyBs = 0;
+  let gananciaHoy = 0;
 
   ventas.forEach(function (venta) {
     const fecha = new Date(venta.fecha);
@@ -29,6 +38,8 @@ function mostrarVentas() {
     if (fecha.toDateString() !== hoy) {
       return;
     }
+
+    const ganancia = gananciaDe(venta);
 
     const fila = document.createElement("tr");
     fila.innerHTML = `
@@ -39,16 +50,19 @@ function mostrarVentas() {
         $${venta.total.toFixed(2)}
         <span class="precio-bs">Bs ${(venta.total * venta.tasa).toFixed(2)}</span>
       </td>
+      <td>${ganancia === null ? "-" : "$" + ganancia.toFixed(2)}</td>
     `;
-    totalHoy += venta.total;
     tablaVentas.appendChild(fila);
-    totalHoyBs += venta.total*venta.tasa;
+
+    totalHoy += venta.total;
+    totalHoyBs += venta.total * venta.tasa;
+    gananciaHoy += ganancia;
   });
 
   let mensaje = "Total vendido hoy: $" + totalHoy.toFixed(2) + "  (Bs " + totalHoyBs.toFixed(2) + ")";
+  mensaje += "  |  Ganancia: $" + gananciaHoy.toFixed(2);
   document.getElementById("totalVentas").textContent = mensaje;
 }
-
 // Registrar una venta
 formVenta.addEventListener("submit", function (evento) {
   evento.preventDefault();
