@@ -1,0 +1,25 @@
+// Datos guardados
+let inventario = JSON.parse(localStorage.getItem("inventario")) || [];
+let ventas = JSON.parse(localStorage.getItem("ventas")) || [];
+let servicios = JSON.parse(localStorage.getItem("servicios")) || [];
+let tasa = Number(localStorage.getItem("tasa")) || 0;
+const STOCK_MINIMO = 3;
+
+// Guarda el inventario y actualiza la lista de ventas
+function guardar() {
+  localStorage.setItem("inventario", JSON.stringify(inventario));
+  llenarSelect();
+}
+
+// Convierte dólares a bolívares
+function enBolivares(dolares) {
+  if (tasa === 0) {
+    return "";
+  }
+  return "Bs " + (dolares * tasa).toFixed(2);
+}
+
+// Convierte {usd, bs} en texto bonito
+function formato(t) {
+  return "$" + t.usd.toFixed(2) + "  (Bs " + t.bs.toFixed(2) + ")";
+}

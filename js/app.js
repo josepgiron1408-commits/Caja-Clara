@@ -9,27 +9,7 @@ const tablaVentas = document.getElementById("tablaVentas");
 const formServicio = document.getElementById("formServicio");
 const tablaServicios = document.getElementById("tablaServicios");
 
-
-// 2. Cargamos los datos guardados
-let inventario = JSON.parse(localStorage.getItem("inventario")) || [];
-let ventas = JSON.parse(localStorage.getItem("ventas")) || [];
-let tasa = Number(localStorage.getItem("tasa")) || 0;
-let servicios = JSON.parse(localStorage.getItem("servicios")) || [];
 inputTasa.value = tasa || "";
-const STOCK_MINIMO = 3;
-
-// 3. Función que guarda el inventario en el navegador
-function guardar() {
-  localStorage.setItem("inventario", JSON.stringify(inventario));
-}
-
-// Convierte dólares a bolívares
-function enBolivares(dolares) {
-  if (tasa === 0) {
-    return "";
-  }
-  return "Bs " + (dolares * tasa).toFixed(2);
-}
 
 // 4. Función que dibuja la tabla
 function mostrarInventario() {
@@ -289,12 +269,7 @@ function sumarHoy(lista) {
 
   return { usd: usd, bs: bs };
 }
-
-// Convierte {usd, bs} en texto bonito
-function formato(t) {
-  return "$" + t.usd.toFixed(2) + "  (Bs " + t.bs.toFixed(2) + ")";
-}
-
+ 
 // Dibuja el resumen del día
 function mostrarResumen() {
   const repuestos = sumarHoy(ventas);
@@ -311,3 +286,4 @@ mostrarInventario();
 mostrarVentas();
 mostrarServicios();
 mostrarResumen();
+llenarSelect();
