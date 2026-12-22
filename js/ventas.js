@@ -76,6 +76,7 @@ formVenta.addEventListener("submit", function (evento) {
     nombre: repuesto.nombre,
     cantidad: cantidad,
     precio: repuesto.precio,
+    costo: repuesto.costo || 0,
     total: cantidad * repuesto.precio,
     tasa: tasa
   };
