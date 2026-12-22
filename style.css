@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+body {
+    background: #0a1f3c;
+    color: #ffffff;
+}
+
+header {
+  background: #06142a;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px solid #1e90ff;   /* azul eléctrico */
+}
+
+header h1 {
+    color: #1e90ff;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.tarjeta {
+    background: #102a4f;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.tarjeta h2 {
+    color: #7fc8ff;
+    margin-bottom: 15px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap:10px;
+}
+
+input,select{
+    padding: 10px;
+    border:none;
+    border-radius: 6px;
+    flex:1;
+    min-width: 150px;
+}
+
+button {
+    background: #1e90ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #4aa8ff
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,td {
+    padding:10px;
+    text-align: left;
+    border-bottom: 1px solid #1e3d6b;
+}
+
+th{
+    color: #7fc8ff
+}
+
+/* Fila con poco stock */
+.stock-bajo {
+  background: rgba(255, 70, 70, 0.15);
+}
+
+.stock-bajo td:nth-child(3) {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+/* Botón eliminar en rojo */
+.btn-eliminar {
+  background: #d9534f;
+  padding: 6px 12px;
+}
+
+.btn-eliminar:hover {
+  background: #ff6b6b;
+}
+
+.total {
+  margin-top: 15px;
+  text-align: right;
+  font-size: 18px;
+  color: #7fc8ff;
+}
+.btn-mini {
+  padding: 2px 8px;
+  margin: 0 5px;
+  font-size: 14px;
+}
+.buscador {
+  width: 100%;
+  margin-bottom: 15px;
+}
+.input-tasa {
+  max-width: 150px;
+  margin: 0 8px;
+}
+
+.precio-bs {
+  display: block;
+  font-size: 13px;
+  color: #7fc8ff;
+}
+
+#formVenta, #formServicio {
+  margin-bottom : 25px;
+}

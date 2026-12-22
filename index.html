@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max Frío - Inventario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>❄ Max Frío</h1>
+    <p>Control de inventario</p>
+</header>
+   <main>
+    <!-- Tasa de cambio -->
+    <section class="tarjeta">
+      <h2>Tasa de cambio</h2>
+      <label>1 $ = 
+        <input type="number" id="tasa" min="0" step="0.01" placeholder="Ej: 50" class="input-tasa"> Bs
+      </label>
+    </section>
+    <!-- Formulario para agregar repuestos -->
+    <section class="tarjeta">
+      <h2>Agregar repuesto</h2>
+      <form id="formRepuesto">
+        <input type="text" id="nombre" placeholder="Nombre (ej: Capacitor 35uF)" required>
+
+        <select id="categoria">
+          <option>Refrigeración / Aire</option>
+          <option>Lavadora</option>
+          <option>Automotriz</option>
+        </select>
+
+        <input type="number" id="cantidad" placeholder="Cantidad" min="0" required>
+        <input type="number" id="precio" placeholder="Precio ($)" min="0" step="0.01" required>
+
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <!-- Tabla del inventario -->
+    <section class="tarjeta">
+      <h2>Inventario</h2>
+      <input type="text" id="buscador" placeholder="🔍 Buscar repuesto..." class="buscador">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaInventario">
+          <!-- Aquí JavaScript pondrá los repuestos -->
+        </tbody>
+      </table>
+      <p id="totalInventario" class="total"></p>
+    </section>
+        <!-- Registrar ventas -->
+    <section class="tarjeta">
+      <h2>Registrar venta</h2>
+      <form id="formVenta">
+        <select id="ventaRepuesto" required></select>
+        <input type="number" id="ventaCantidad" placeholder="Cantidad" min="1" required>
+        <button type="submit">Vender</button>
+      </form>
+
+      <h2>Ventas de hoy</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Repuesto</th>
+            <th>Cant.</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="tablaVentas"></tbody>
+      </table>
+      <p id="totalVentas" class="total"></p>
+    </section>
+        <!-- Registrar servicios -->
+    <section class="tarjeta">
+      <h2>Registrar servicio</h2>
+      <form id="formServicio">
+        <input type="text" id="servicioDescripcion" placeholder="Servicio (ej: Carga de gas a nevera)" required>
+        <input type="text" id="servicioCliente" placeholder="Cliente (opcional)">
+        <input type="number" id="servicioPrecio" placeholder="Mano de obra ($)" min="0" step="0.01" required>
+        <button type="submit">Registrar</button>
+      </form>
+
+      <h2>Servicios de hoy</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Servicio</th>
+            <th>Cliente</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="tablaServicios"></tbody>
+      </table>
+      <p id="totalServicios" class="total"></p>
+    </section>
+        <!-- Resumen del día -->
+    <section class="tarjeta">
+      <h2>Resumen del día</h2>
+      <p>Repuestos: <span id="resumenRepuestos"></span></p>
+      <p>Servicios: <span id="resumenServicios"></span></p>
+      <p class="total">Total del día: <span id="resumenTotal"></span></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
