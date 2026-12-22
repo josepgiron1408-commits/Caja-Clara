@@ -4,6 +4,8 @@ const inputCosto = document.getElementById("compraCosto");
 const inputGanancia = document.getElementById("compraGanancia");
 const inputPrecioVenta = document.getElementById("compraPrecioVenta");
 const tablaCompras = document.getElementById("tablaCompras");
+const inputNombreNuevo = document.getElementById("compraNombre");
+const selectCategoriaNueva = document.getElementById("compraCategoria");
 
 // Llena la lista de repuestos del formulario de compra
 function llenarSelectCompra() {
@@ -14,7 +16,25 @@ function llenarSelectCompra() {
     opcion.textContent = repuesto.nombre + " (hay " + repuesto.cantidad + ")";
     selectCompra.appendChild(opcion);
   });
+
+  // Última opción: un repuesto que todavía no existe
+  const opcionNuevo = document.createElement("option");
+  opcionNuevo.value = "nuevo";
+  opcionNuevo.textContent = "+ Repuesto nuevo";
+  selectCompra.appendChild(opcionNuevo);
+
+  mostrarCamposNuevo();
 }
+
+// Muestra nombre y categoría solo si es un repuesto nuevo
+function mostrarCamposNuevo() {
+  const esNuevo = selectCompra.value === "nuevo";
+  inputNombreNuevo.hidden = !esNuevo;
+  inputNombreNuevo.required = esNuevo;
+  selectCategoriaNueva.hidden = !esNuevo;
+}
+
+selectCompra.addEventListener("change", mostrarCamposNuevo);
 
 // Calcula el precio de venta con el costo y el % de ganancia
 function sugerirPrecio() {
@@ -62,12 +82,21 @@ inputGanancia.addEventListener("input", sugerirPrecio);
 formCompra.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
-  const repuesto = inventario[Number(selectCompra.value)];
   const cantidad = Number(document.getElementById("compraCantidad").value);
   const costo = Number(inputCosto.value);
 
-  if (!repuesto) {
-    return;
+  let repuesto;
+  if (selectCompra.value === "nuevo") {
+    // Lo creamos en 0; la compra le suma la cantidad abajo
+    repuesto = {
+      nombre: inputNombreNuevo.value,
+      categoria: selectCategoriaNueva.value,
+      cantidad: 0,
+      precio: 0
+    };
+    inventario.push(repuesto);
+  } else {
+    repuesto = inventario[Number(selectCompra.value)];
   }
 
   // La compra SUMA al inventario y actualiza costo y precio
@@ -90,4 +119,5 @@ formCompra.addEventListener("submit", function (evento) {
   mostrarInventario();
   mostrarCompras();
   formCompra.reset();
+  mostrarCamposNuevo();
 });

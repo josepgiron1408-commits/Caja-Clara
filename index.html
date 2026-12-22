@@ -63,6 +63,12 @@
       <h2>Registrar compra</h2>
       <form id="formCompra">
         <select id="compraRepuesto" required></select>
+        <input type="text" id="compraNombre" placeholder="Nombre del repuesto" hidden>
+        <select id="compraCategoria" hidden>
+          <option>Refrigeración / Aire</option>
+          <option>Lavadora</option>
+          <option>Automotriz</option>
+        </select>
         <input type="number" id="compraCantidad" placeholder="Cantidad" min="1" required>
         <input type="number" id="compraCosto" placeholder="Costo por unidad ($)" min="0" step="0.01" required>
         <label>Ganancia %
