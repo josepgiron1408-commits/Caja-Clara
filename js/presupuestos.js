@@ -1,0 +1,216 @@
+const formLinea = document.getElementById("formLinea");
+const lineaTipo = document.getElementById("lineaTipo");
+const lineaRepuesto = document.getElementById("lineaRepuesto");
+const lineaNombre = document.getElementById("lineaNombre");
+const lineaCantidad = document.getElementById("lineaCantidad");
+const lineaCosto = document.getElementById("lineaCosto");
+const lineaPrecio = document.getElementById("lineaPrecio");
+const presupuestoCliente = document.getElementById("presupuestoCliente");
+const DIAS_VALIDO = 7;
+
+// Las líneas que vas agregando, antes de guardar
+let borrador = [];
+
+// Llena las listas de clientes y repuestos
+function llenarSelectsPresupuesto() {
+  presupuestoCliente.innerHTML = "";
+  clientes.forEach(function (cliente) {
+    const opcion = document.createElement("option");
+    opcion.textContent = cliente.nombre;
+    presupuestoCliente.appendChild(opcion);
+  });
+
+  lineaRepuesto.innerHTML = "";
+  inventario.forEach(function (repuesto, i) {
+    const opcion = document.createElement("option");
+    opcion.value = i;
+    opcion.textContent = repuesto.nombre + " (quedan " + repuesto.cantidad + ")";
+    lineaRepuesto.appendChild(opcion);
+  });
+
+  prepararLinea();
+}
+
+// Muestra solo los campos que necesita cada tipo de línea
+function prepararLinea() {
+  const esRepuesto = lineaTipo.value === "Repuesto";
+  const esAfuera = lineaTipo.value === "Pieza de afuera";
+
+  lineaRepuesto.hidden = !esRepuesto;
+  lineaNombre.hidden = esRepuesto;
+  lineaNombre.required = !esRepuesto;
+  lineaCosto.hidden = !esAfuera;
+  lineaCosto.required = esAfuera;
+
+  const repuesto = inventario[Number(lineaRepuesto.value)];
+  lineaPrecio.value = esRepuesto && repuesto ? repuesto.precio : "";
+}
+
+lineaTipo.addEventListener("change", prepararLinea);
+lineaRepuesto.addEventListener("change", prepararLinea);
+
+// Pieza de afuera: costo + ganancia general
+lineaCosto.addEventListener("input", function () {
+  const costo = Number(lineaCosto.value);
+  lineaPrecio.value = (costo + costo * gananciaGeneral / 100).toFixed(2);
+});
+
+// Suma cantidad x precio (o x costo) de todas las líneas
+function sumarLineas(lineas, campo) {
+  let total = 0;
+  lineas.forEach(function (linea) {
+    total += linea.cantidad * linea[campo];
+  });
+  return total;
+}
+
+// Dibuja las líneas que llevas
+function mostrarBorrador() {
+  const tabla = document.getElementById("tablaBorrador");
+  tabla.innerHTML = "";
+
+  borrador.forEach(function (linea, i) {
+    const fila = document.createElement("tr");
+    fila.innerHTML = `
+      <td>${linea.tipo}</td>
+      <td>${linea.cantidad} x ${linea.nombre}</td>
+      <td>$${(linea.cantidad * linea.costo).toFixed(2)}</td>
+      <td>$${(linea.cantidad * linea.precio).toFixed(2)}</td>
+      <td><button class="btn-eliminar" onclick="quitarLinea(${i})">Quitar</button></td>
+    `;
+    tabla.appendChild(fila);
+  });
+
+  document.getElementById("totalBorrador").textContent =
+    "Total para el cliente: $" + sumarLineas(borrador, "precio").toFixed(2);
+}
+
+function quitarLinea(i) {
+  borrador.splice(i, 1);
+  mostrarBorrador();
+}
+
+// Agregar una línea
+formLinea.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const tipo = lineaTipo.value;
+  let nombre = lineaNombre.value;
+  let costo = tipo === "Pieza de afuera" ? Number(lineaCosto.value) : 0;
+
+  if (tipo === "Repuesto") {
+    const repuesto = inventario[Number(lineaRepuesto.value)];
+    if (!repuesto) {
+      return;
+    }
+    nombre = repuesto.nombre;
+    costo = repuesto.costo || 0;
+  }
+
+  borrador.push({
+    tipo: tipo,
+    nombre: nombre,
+    cantidad: Number(lineaCantidad.value),
+    costo: costo,
+    precio: Number(lineaPrecio.value)
+  });
+
+  mostrarBorrador();
+  formLinea.reset();
+  prepararLinea();
+});
+
+// Guardar el presupuesto completo
+document.getElementById("guardarPresupuesto").addEventListener("click", function () {
+  if (presupuestoCliente.value === "" || borrador.length === 0) {
+    alert("Elige un cliente y agrega al menos una línea");
+    return;
+  }
+
+  presupuestos.push({
+    numero: presupuestos.length + 1,
+    fecha: new Date().toISOString(),
+    cliente: presupuestoCliente.value,
+    lineas: borrador,
+    tasa: tasa,
+    estado: "Pendiente"
+  });
+  localStorage.setItem("presupuestos", JSON.stringify(presupuestos));
+
+  borrador = [];
+  mostrarBorrador();
+  mostrarPresupuestos();
+  verPresupuesto(presupuestos.length - 1);
+});
+
+// Hasta qué día valen los precios
+function venceEl(presupuesto) {
+  const fecha = new Date(presupuesto.fecha);
+  fecha.setDate(fecha.getDate() + DIAS_VALIDO);
+  fecha.setHours(23, 59, 59);
+  return fecha;
+}
+
+function estadoDe(presupuesto) {
+  if (presupuesto.estado === "Pendiente" && new Date() > venceEl(presupuesto)) {
+    return "Vencido";
+  }
+  return presupuesto.estado;
+}
+
+// Dibuja la lista de presupuestos
+function mostrarPresupuestos() {
+  const tabla = document.getElementById("tablaPresupuestos");
+  tabla.innerHTML = "";
+
+  presupuestos.forEach(function (presupuesto, i) {
+    const fila = document.createElement("tr");
+    fila.innerHTML = `
+      <td>${presupuesto.numero}</td>
+      <td>${new Date(presupuesto.fecha).toLocaleDateString()}</td>
+      <td>${presupuesto.cliente}</td>
+      <td>$${sumarLineas(presupuesto.lineas, "precio").toFixed(2)}</td>
+      <td>${estadoDe(presupuesto)}</td>
+      <td><button class="btn-mini" onclick="verPresupuesto(${i})">Ver</button></td>
+    `;
+    tabla.appendChild(fila);
+  });
+}
+
+// La "foto de la libreta": lo que ve el cliente, sin costos
+function verPresupuesto(i) {
+  const presupuesto = presupuestos[i];
+  const total = sumarLineas(presupuesto.lineas, "precio");
+  let filas = "";
+
+  presupuesto.lineas.forEach(function (linea) {
+    filas += `
+      <tr>
+        <td>${linea.nombre}</td>
+        <td>${linea.cantidad}</td>
+        <td>$${linea.precio.toFixed(2)}</td>
+        <td>$${(linea.cantidad * linea.precio).toFixed(2)}</td>
+      </tr>`;
+  });
+
+  document.getElementById("hojaCliente").innerHTML = `
+    <h2>❄ Max Frío</h2>
+    <p>Presupuesto N° ${presupuesto.numero}</p>
+    <p>Cliente: ${presupuesto.cliente}</p>
+    <p>Fecha: ${new Date(presupuesto.fecha).toLocaleDateString()}</p>
+    <table>
+      <thead><tr><th>Concepto</th><th>Cant.</th><th>Precio</th><th>Total</th></tr></thead>
+      <tbody>${filas}</tbody>
+    </table>
+    <p class="total">Total: $${total.toFixed(2)}</p>
+    <p>Precios válidos hasta el ${venceEl(presupuesto).toLocaleDateString()}</p>
+  `;
+  document.getElementById("vistaCliente").hidden = false;
+}
+
+// Al entrar a la sección, actualizamos las listas
+document.querySelector('nav button[data-ir="presupuestos"]').addEventListener("click", llenarSelectsPresupuesto);
+
+llenarSelectsPresupuesto();
+mostrarBorrador();
+mostrarPresupuestos();

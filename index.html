@@ -18,10 +18,64 @@
   <button data-ir="ventas">Ventas</button>
   <button data-ir="salidas">Salidas</button>
   <button data-ir="servicios">Servicios</button>
+  <button data-ir="presupuestos">Presupuestos</button>
   <button data-ir="clientes">Clientes</button>
   <button data-ir="historial">Historial</button>
 </nav>
    <main>
+        <!-- Presupuestos -->
+    <section class="tarjeta" data-seccion="presupuestos">
+      <h2>Nuevo presupuesto</h2>
+      <p><label>Cliente: <select id="presupuestoCliente"></select></label></p>
+      <form id="formLinea">
+        <select id="lineaTipo">
+          <option>Repuesto</option>
+          <option>Pieza de afuera</option>
+          <option>Mano de obra</option>
+        </select>
+        <select id="lineaRepuesto"></select>
+        <input type="text" id="lineaNombre" placeholder="Descripción" hidden>
+        <input type="number" id="lineaCantidad" value="1" min="1" required>
+        <input type="number" id="lineaCosto" placeholder="Costo ($)" min="0" step="0.01" hidden>
+        <input type="number" id="lineaPrecio" placeholder="Precio ($)" min="0" step="0.01" required>
+        <button type="submit">Agregar línea</button>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Detalle</th>
+            <th>Costo</th>
+            <th>Precio</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tablaBorrador"></tbody>
+      </table>
+      <p id="totalBorrador" class="total"></p>
+      <button id="guardarPresupuesto">Guardar presupuesto</button>
+    </section>
+
+    <section class="tarjeta" data-seccion="presupuestos">
+      <h2>Presupuestos</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tablaPresupuestos"></tbody>
+      </table>
+      <div id="vistaCliente" hidden>
+        <div id="hojaCliente"></div>
+        <button onclick="window.print()">Imprimir o guardar PDF</button>
+      </div>
+    </section>
         <!-- Clientes y deudas -->
     <section class="tarjeta" data-seccion="clientes">
       <h2>Nuevo cliente</h2>
@@ -322,6 +376,7 @@
   <script src="js/clientes.js"></script>
   <script src="js/pagos.js"></script>
   <script src="js/movimientos.js"></script>
+  <script src="js/presupuestos.js"></script>
   <script src="js/app.js"></script>
   
 </body>

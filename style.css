@@ -159,3 +159,29 @@ nav button.activo {
 .total + h2 {
   margin-top: 25px;
 }
+/* Presupuestos */
+#formLinea {
+  margin: 15px 0;
+}
+
+#hojaCliente {
+  background: #ffffff;
+  color: #06142a;
+  padding: 25px;
+  margin: 25px 0 15px;
+  border-radius: 10px;
+}
+
+#hojaCliente h2, #hojaCliente th, #hojaCliente .total {
+  color: #0b5cad;
+}
+
+/* Al imprimir, solo sale la hoja del cliente */
+@media print {
+  header, nav, .tarjeta > *:not(#vistaCliente), #vistaCliente button {
+    display: none;
+  }
+  body, .tarjeta {
+    background: #ffffff;
+  }
+}
