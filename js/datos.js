@@ -4,6 +4,7 @@ let ventas = JSON.parse(localStorage.getItem("ventas")) || [];
 let servicios = JSON.parse(localStorage.getItem("servicios")) || [];
 let tasa = Number(localStorage.getItem("tasa")) || 0;
 let compras = JSON.parse(localStorage.getItem("compras")) || [];
+let salidas = JSON.parse(localStorage.getItem("salidas")) || [];
 const STOCK_MINIMO = 3;
 
 // Guarda el inventario y actualiza la lista de ventas
@@ -11,6 +12,7 @@ function guardar() {
   localStorage.setItem("inventario", JSON.stringify(inventario));
   llenarSelect();
   llenarSelectCompra();
+  llenarSelectSalida();
 }
 
 // Convierte dólares a bolívares

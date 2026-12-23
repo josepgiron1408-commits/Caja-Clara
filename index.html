@@ -119,6 +119,34 @@
       </table>
       <p id="totalVentas" class="total"></p>
     </section>
+            <!-- Notas de salida -->
+    <section class="tarjeta">
+      <h2>Nota de salida</h2>
+      <form id="formSalida">
+        <select id="salidaRepuesto" required></select>
+        <input type="number" id="salidaCantidad" placeholder="Cantidad" min="1" required>
+        <select id="salidaMotivo">
+          <option>Servicio</option>
+          <option>Préstamo</option>
+        </select>
+        <input type="text" id="salidaDetalle" placeholder="¿Para quién o qué trabajo?" required>
+        <button type="submit">Registrar salida</button>
+      </form>
+
+      <h2>Salidas de hoy y préstamos pendientes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Repuesto</th>
+            <th>Motivo</th>
+            <th>Detalle</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tablaSalidas"></tbody>
+      </table>
+    </section>
         <!-- Registrar servicios -->
     <section class="tarjeta">
       <h2>Registrar servicio</h2>
@@ -177,6 +205,7 @@
   <script src="js/resumen.js"></script>
   <script src="js/historial.js"></script>  
   <script src="js/compras.js"></script>  
+  <script src="js/salidas.js"></script>
   <script src="js/app.js"></script>
   
 </body>

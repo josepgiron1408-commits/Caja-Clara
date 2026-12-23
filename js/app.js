@@ -6,3 +6,5 @@ mostrarResumen();
 llenarSelect();
 mostrarCompras();
 llenarSelectCompra();
+mostrarSalidas();
+llenarSelectSalida();
