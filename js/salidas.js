@@ -86,7 +86,9 @@ formSalida.addEventListener("submit", function (evento) {
 
   // Si fue para un servicio, se le cobra al cliente: es una venta
   if (selectMotivo.value === "Servicio") {
-    registrarVenta(repuesto, cantidad, inputDetalle.value, document.getElementById("salidaPago").value);
+    registrarVenta(repuesto, cantidad, inputDetalle.value,
+    document.getElementById("salidaPago").value,
+    document.getElementById("salidaMetodo").value);
     mostrarVentas();
     mostrarResumen();
   }

@@ -39,6 +39,7 @@
           <option>Abono</option>
         </select>
         <input type="number" id="movimientoMonto" placeholder="Monto ($)" min="0.01" step="0.01" required>
+        <select id="movimientoMetodo" class="select-metodo"></select>
         <input type="text" id="movimientoDetalle" placeholder="Detalle (ej: Reparación nevera)">
         <button type="submit">Registrar</button>
       </form>
@@ -72,6 +73,19 @@
         </table>
         <p id="saldoCliente" class="total"></p>
       </div>
+    </section>
+        <!-- Caja de hoy -->
+    <section class="tarjeta" data-seccion="inicio">
+      <h2>Caja de hoy</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Forma de pago</th>
+            <th>Entró</th>
+          </tr>
+        </thead>
+        <tbody id="tablaCaja"></tbody>
+      </table>
     </section>
         <!-- Respaldo de datos -->
     <section class="tarjeta" data-seccion="inicio">
@@ -168,10 +182,8 @@
       <form id="formVenta">
         <select id="ventaRepuesto" required></select>
         <input type="number" id="ventaCantidad" placeholder="Cantidad" min="1" required>
-        <select id="ventaPago" class="select-pago">
-          <option value="efectivo">Efectivo</option>
-          <option value="tarjeta">Tarjeta</option>
-        </select>
+        <select id="ventaPago" class="select-pago"></select>
+        <select id="ventaMetodo" class="select-metodo"></select>
         <button type="submit">Vender</button>
       </form>
 
@@ -201,10 +213,8 @@
           <option>Préstamo</option>
         </select>
         <input type="text" id="salidaDetalle" placeholder="¿Para quién o qué trabajo?" required>
-        <select id="salidaPago" class="select-pago">
-          <option value="efectivo">Efectivo</option>
-          <option value="tarjeta">Tarjeta</option>
-        </select>
+        <select id="salidaPago" class="select-pago"></select>
+        <select id="salidaMetodo" class="select-metodo"></select>
         <button type="submit">Registrar salida</button>
       </form>
 
@@ -229,10 +239,8 @@
         <input type="text" id="servicioDescripcion" placeholder="Servicio (ej: Carga de gas a nevera)" required>
         <input type="text" id="servicioCliente" placeholder="Cliente (opcional)">
         <input type="number" id="servicioPrecio" placeholder="Mano de obra ($)" min="0" step="0.01" required>
-        <select id="servicioPago" class="select-pago">
-          <option value="efectivo">Efectivo</option>
-          <option value="tarjeta">Tarjeta</option>
-        </select>
+        <select id="servicioPago" class="select-pago"></select>
+        <select id="servicioMetodo" class="select-metodo"></select>
         <button type="submit">Registrar</button>
       </form>
 
@@ -291,6 +299,7 @@
   <script src="js/menu.js"></script>
   <script src="js/respaldo.js"></script>
   <script src="js/clientes.js"></script>
+  <script src="js/pagos.js"></script>
   <script src="js/app.js"></script>
   
 </body>

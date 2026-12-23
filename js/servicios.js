@@ -46,7 +46,8 @@ formServicio.addEventListener("submit", function (evento) {
     cliente: document.getElementById("servicioCliente").value,
     total: Number(document.getElementById("servicioPrecio").value),
     tasa: tasa,
-    porPagar: pago !== ""
+    porPagar: pago !== "",
+    metodo: document.getElementById("servicioMetodo").value
    };
 
    servicios.push(servicio);

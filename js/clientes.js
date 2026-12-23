@@ -144,6 +144,7 @@ formMovimiento.addEventListener("submit", function (evento) {
     tipo: document.getElementById("movimientoTipo").value,
     monto: Number(document.getElementById("movimientoMonto").value),
     detalle: document.getElementById("movimientoDetalle").value,
+    metodo: document.getElementById("movimientoMetodo").value,
     tasa: tasa
   });
 

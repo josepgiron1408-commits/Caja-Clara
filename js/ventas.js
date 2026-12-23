@@ -75,7 +75,7 @@ function mostrarVentas() {
 }
 
 // Guarda una venta en la lista (no toca el stock)
-function registrarVenta(repuesto, cantidad, trabajo, pago) {
+function registrarVenta(repuesto, cantidad, trabajo, pago,metodo) {
   const total = cantidad * repuesto.precio;
 
   ventas.push({
@@ -87,7 +87,8 @@ function registrarVenta(repuesto, cantidad, trabajo, pago) {
     total: total,
     tasa: tasa,
     trabajo: trabajo,
-    porPagar: pago !== ""
+    porPagar: pago !== "",
+    metodo: metodo
   });
   localStorage.setItem("ventas", JSON.stringify(ventas));
 
@@ -118,7 +119,9 @@ formVenta.addEventListener("submit", function (evento) {
   // Restamos del inventario
   repuesto.cantidad -= cantidad;
   
-  registrarVenta(repuesto, cantidad, "", document.getElementById("ventaPago").value);
+    registrarVenta(repuesto, cantidad, "",
+    document.getElementById("ventaPago").value,
+    document.getElementById("ventaMetodo").value);
 
   guardar();
   mostrarInventario();

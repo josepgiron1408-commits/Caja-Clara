@@ -33,6 +33,7 @@ function listaAbonos() {
           fecha: mov.fecha,
           total: mov.monto,
           tasa: mov.tasa,
+          metodo: mov.metodo,
           detalle: cliente.nombre + (mov.detalle ? ": " + mov.detalle : "")
         });
       }
@@ -41,12 +42,17 @@ function listaAbonos() {
   return abonos;
 }
 
-// Dinero que entró en un día: lo pagado + los abonos
-function cajaDelDia(dia) {
+// Todo el dinero que ha entrado: lo pagado + los abonos
+function listaCaja() {
   const pagado = ventas.concat(servicios).filter(function (item) {
     return !item.porPagar;
   });
-  return sumarTotales(sumarDia(pagado, dia), sumarDia(listaAbonos(), dia));
+  return pagado.concat(listaAbonos());
+}
+
+// Dinero que entró en un día
+function cajaDelDia(dia) {
+  return sumarDia(listaCaja(), dia);
 }
 
 // Dibuja el resumen del día
@@ -55,9 +61,9 @@ function mostrarResumen() {
   const repuestos = sumarHoy(ventas);
   const serv = sumarHoy(servicios);
   const porPagar = ventas.concat(servicios).filter(function (item) {
-    return item.porPagar;
+   return item.porPagar; 
   });
-
+  mostrarCaja();
   document.getElementById("resumenRepuestos").textContent = formato(repuestos);
   document.getElementById("resumenServicios").textContent = formato(serv);
   document.getElementById("resumenTotal").textContent = formato(sumarTotales(repuestos, serv));
