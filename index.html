@@ -11,16 +11,25 @@
     <h1>❄ Max Frío</h1>
     <p>Control de inventario</p>
 </header>
+<nav>
+  <button data-ir="inicio">Inicio</button>
+  <button data-ir="inventario">Inventario</button>
+  <button data-ir="compras">Compras</button>
+  <button data-ir="ventas">Ventas</button>
+  <button data-ir="salidas">Salidas</button>
+  <button data-ir="servicios">Servicios</button>
+  <button data-ir="historial">Historial</button>
+</nav>
    <main>
     <!-- Tasa de cambio -->
-    <section class="tarjeta">
+    <section class="tarjeta" data-seccion="inicio">
       <h2>Tasa de cambio</h2>
       <label>1 $ = 
         <input type="number" id="tasa" min="0" step="0.01" placeholder="Ej: 50" class="input-tasa"> Bs
       </label>
     </section>
     <!-- Formulario para agregar repuestos -->
-    <section class="tarjeta">
+    <section class="tarjeta" data-seccion="inventario">
       <h2>Agregar repuesto(sin nota)</h2>
       <form id="formRepuesto">
         <input type="text" id="nombre" placeholder="Nombre (ej: Capacitor 35uF)" required>
@@ -39,7 +48,7 @@
     </section>
 
     <!-- Tabla del inventario -->
-    <section class="tarjeta">
+    	<section class="tarjeta" data-seccion="inventario">
       <h2>Inventario</h2>
       <input type="text" id="buscador" placeholder="🔍 Buscar repuesto..." class="buscador">
       <table>
@@ -59,7 +68,7 @@
       <p id="totalInventario" class="total"></p>
     </section>
         <!-- Registrar compras -->
-    <section class="tarjeta">
+    	<section class="tarjeta" data-seccion="compras">
       <h2>Registrar compra</h2>
       <form id="formCompra">
         <select id="compraRepuesto" required></select>
@@ -96,7 +105,7 @@
       <p id="totalCompras" class="total"></p>
     </section>
         <!-- Registrar ventas -->
-    <section class="tarjeta">
+    <section class="tarjeta" data-seccion="ventas">
       <h2>Registrar venta</h2>
       <form id="formVenta">
         <select id="ventaRepuesto" required></select>
@@ -120,7 +129,7 @@
       <p id="totalVentas" class="total"></p>
     </section>
             <!-- Notas de salida -->
-    <section class="tarjeta">
+    <section class="tarjeta" data-seccion="salidas">
       <h2>Nota de salida</h2>
       <form id="formSalida">
         <select id="salidaRepuesto" required></select>
@@ -148,7 +157,7 @@
       </table>
     </section>
         <!-- Registrar servicios -->
-    <section class="tarjeta">
+    <section class="tarjeta" data-seccion="servicios">
       <h2>Registrar servicio</h2>
       <form id="formServicio">
         <input type="text" id="servicioDescripcion" placeholder="Servicio (ej: Carga de gas a nevera)" required>
@@ -172,7 +181,7 @@
       <p id="totalServicios" class="total"></p>
     </section>
         <!-- Resumen del día -->
-    <section class="tarjeta">
+    <section class="tarjeta" data-seccion="inicio">
       <h2>Resumen del día</h2>
       <p>Repuestos: <span id="resumenRepuestos"></span></p>
       <p>Servicios: <span id="resumenServicios"></span></p>
@@ -180,7 +189,7 @@
       <p class="total">Ganancia en repuestos: <span id="resumenGanancia"></span></p>
     </section>
       <!-- Historial por fecha -->
-    <section class="tarjeta">
+    	<section class="tarjeta" data-seccion="historial">
       <h2>Historial por fecha</h2>
       <input type="date" id="historialFecha" class="buscador">
       <table>
@@ -206,6 +215,7 @@
   <script src="js/historial.js"></script>  
   <script src="js/compras.js"></script>  
   <script src="js/salidas.js"></script>
+  <script src="js/menu.js"></script>
   <script src="js/app.js"></script>
   
 </body>

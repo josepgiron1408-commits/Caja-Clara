@@ -127,6 +127,25 @@ th{
   color: #7fc8ff;
 }
 
-#formVenta, #formServicio {
+#formVenta, #formServicio, #formCompra, #formSalida {
   margin-bottom : 25px;
+}
+/* Menú de navegación */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #06142a;
+  position: sticky;
+  top: 0;
+}
+
+nav button {
+  background: #102a4f;
+}
+
+nav button.activo {
+  background: #1e90ff;
 }
