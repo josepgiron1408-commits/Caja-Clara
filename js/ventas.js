@@ -54,7 +54,7 @@ function mostrarVentas() {
     const fila = document.createElement("tr");
     fila.innerHTML = `
       <td>${fecha.toLocaleTimeString()}</td>
-      <td>${venta.nombre}</td>
+      <td>${venta.nombre}${venta.trabajo ? " (" + venta.trabajo + ")" : ""}</td>
       <td>${venta.cantidad}</td>
       <td>
         $${venta.total.toFixed(2)}
@@ -73,6 +73,21 @@ function mostrarVentas() {
   mensaje += "  |  Ganancia: $" + gananciaHoy.toFixed(2);
   document.getElementById("totalVentas").textContent = mensaje;
 }
+// Guarda una venta en la lista (no toca el stock)
+function registrarVenta(repuesto, cantidad, trabajo) {
+  ventas.push({
+    fecha: new Date().toISOString(),
+    nombre: repuesto.nombre,
+    cantidad: cantidad,
+    precio: repuesto.precio,
+    costo: repuesto.costo || 0,
+    total: cantidad * repuesto.precio,
+    tasa: tasa,
+    trabajo: trabajo
+  });
+  localStorage.setItem("ventas", JSON.stringify(ventas));
+}
+
 // Registrar una venta
 formVenta.addEventListener("submit", function (evento) {
   evento.preventDefault();
@@ -93,19 +108,8 @@ formVenta.addEventListener("submit", function (evento) {
 
   // Restamos del inventario
   repuesto.cantidad -= cantidad;
-
-  // Guardamos la venta
-  const venta = {
-    fecha: new Date().toISOString(),
-    nombre: repuesto.nombre,
-    cantidad: cantidad,
-    precio: repuesto.precio,
-    costo: repuesto.costo || 0,
-    total: cantidad * repuesto.precio,
-    tasa: tasa
-  };
-  ventas.push(venta);
-  localStorage.setItem("ventas", JSON.stringify(ventas));
+  
+  registrarVenta(repuesto, cantidad, "");
 
   guardar();
   mostrarInventario();

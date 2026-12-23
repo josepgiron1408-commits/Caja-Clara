@@ -84,13 +84,21 @@ formSalida.addEventListener("submit", function (evento) {
     devuelto: false
   });
 
+  // Si fue para un servicio, se le cobra al cliente: es una venta
+  if (selectMotivo.value === "Servicio") {
+    registrarVenta(repuesto, cantidad, inputDetalle.value);
+    mostrarVentas();
+    mostrarResumen();
+  }
+
   guardarSalidas();
   guardar();
   mostrarInventario();
   mostrarSalidas();
+  mostrarHistorial();
   formSalida.reset();
 });
-
+  
 // Un préstamo que vuelve: SUMA otra vez al inventario
 function devolver(i) {
   const salida = salidas[i];
