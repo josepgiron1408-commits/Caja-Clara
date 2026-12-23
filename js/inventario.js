@@ -35,8 +35,12 @@ function mostrarInventario() {
       <td>
         $${repuesto.precio.toFixed(2)}
         <span class="precio-bs">${enBolivares(repuesto.precio)}</span>
+         ${repuesto.minimo ? `<span class="precio-bs">Mínimo $${repuesto.minimo.toFixed(2)}</span>` : ""}
       </td>
-      <td><button class="btn-eliminar" onclick="eliminar(${i})">Eliminar</button></td>
+      <td>
+        <button class="btn-mini" onclick="cambiarMinimo(${i})">Mínimo</button>
+        <button class="btn-eliminar" onclick="eliminar(${i})">Eliminar</button>
+      </td>
     `;
     tabla.appendChild(fila);
 
@@ -79,6 +83,20 @@ form.addEventListener("submit", function (evento) {
 // 6. Eliminar un repuesto
 function eliminar(i) {
   inventario.splice(i, 1);
+  guardar();
+  mostrarInventario();
+}
+
+// Pone el precio más bajo al que se puede vender
+function cambiarMinimo(i) {
+  const respuesta = prompt("Precio mínimo para " + inventario[i].nombre + " (0 = sin mínimo)", inventario[i].minimo || 0);
+
+  // null = cancelaron; NaN = no es un número
+  if (respuesta === null || isNaN(Number(respuesta))) {
+    return;
+  }
+
+  inventario[i].minimo = Number(respuesta);
   guardar();
   mostrarInventario();
 }

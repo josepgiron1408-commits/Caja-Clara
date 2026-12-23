@@ -11,6 +11,7 @@ botonDescargar.addEventListener("click", function () {
     salidas: salidas,
     tasa: tasa,
     clientes: clientes,
+    gananciaGeneral: gananciaGeneral,
   };
 
   const archivo = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
@@ -50,6 +51,7 @@ inputRespaldo.addEventListener("change", async function () {
     localStorage.setItem(nombre, JSON.stringify(datos[nombre] || []));
   });
   localStorage.setItem("tasa", datos.tasa || 0);
+  localStorage.setItem("gananciaGeneral", datos.gananciaGeneral || 100);
 
   location.reload();
 });

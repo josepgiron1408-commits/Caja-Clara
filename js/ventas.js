@@ -14,7 +14,16 @@ function llenarSelect() {
     }
     selectVenta.appendChild(opcion);
   });
+  ponerPrecioVenta();
 }
+// Escribe el precio del repuesto elegido
+function ponerPrecioVenta() {
+  const repuesto = inventario[Number(selectVenta.value)];
+  document.getElementById("ventaPrecio").value = repuesto ? repuesto.precio : "";
+}
+
+selectVenta.addEventListener("change", ponerPrecioVenta);
+
  // Calcula la ganancia de una venta
 function gananciaDe(venta) {
   // Sin costo no podemos saber la ganancia
@@ -75,14 +84,14 @@ function mostrarVentas() {
 }
 
 // Guarda una venta en la lista (no toca el stock)
-function registrarVenta(repuesto, cantidad, trabajo, pago,metodo) {
-  const total = cantidad * repuesto.precio;
+function registrarVenta(repuesto, cantidad, precio, trabajo, pago,metodo) {
+  const total = cantidad * precio;
 
   ventas.push({
     fecha: new Date().toISOString(),
     nombre: repuesto.nombre,
     cantidad: cantidad,
-    precio: repuesto.precio,
+    precio: precio,
     costo: repuesto.costo || 0,
     total: total,
     tasa: tasa,
@@ -115,11 +124,17 @@ formVenta.addEventListener("submit", function (evento) {
     alert("No hay suficiente stock. Quedan " + repuesto.cantidad);
     return;
   }
+    // No dejamos vender por debajo del mínimo
+  const precio = Number(document.getElementById("ventaPrecio").value);
+  if (repuesto.minimo && precio < repuesto.minimo) {
+    alert("El precio mínimo es $" + repuesto.minimo.toFixed(2));
+    return;
+  }
 
   // Restamos del inventario
   repuesto.cantidad -= cantidad;
   
-    registrarVenta(repuesto, cantidad, "",
+    registrarVenta(repuesto, cantidad,precio, "",
     document.getElementById("ventaPago").value,
     document.getElementById("ventaMetodo").value);
 
@@ -128,4 +143,5 @@ formVenta.addEventListener("submit", function (evento) {
   mostrarVentas();
   mostrarResumen();
   formVenta.reset();
+  ponerPrecioVenta();
 });

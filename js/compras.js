@@ -60,6 +60,7 @@ function mostrarCompras() {
     fila.innerHTML = `
       <td>${fecha.toLocaleTimeString()}</td>
       <td>${compra.nombre}</td>
+      <td>${compra.proveedor || "-"}</td>
       <td>${compra.cantidad}</td>
       <td>$${compra.costo.toFixed(2)}</td>
       <td>
@@ -77,6 +78,25 @@ function mostrarCompras() {
 // Al escribir el costo o el %, se recalcula el precio
 inputCosto.addEventListener("input", sugerirPrecio);
 inputGanancia.addEventListener("input", sugerirPrecio);
+// Al revés: si escribes el precio, se calcula el %
+inputPrecioVenta.addEventListener("input", function () {
+  const costo = Number(inputCosto.value);
+  const precio = Number(inputPrecioVenta.value);
+  if (costo > 0) {
+    inputGanancia.value = ((precio - costo) / costo * 100).toFixed(2);
+  }
+});
+
+// Porcentaje general: con él empieza cada compra
+const inputGananciaGeneral = document.getElementById("gananciaGeneral");
+inputGananciaGeneral.value = gananciaGeneral;
+inputGanancia.value = gananciaGeneral;
+
+inputGananciaGeneral.addEventListener("input", function () {
+  gananciaGeneral = Number(inputGananciaGeneral.value) || 100;
+  localStorage.setItem("gananciaGeneral", gananciaGeneral);
+  inputGanancia.value = gananciaGeneral;
+});
 
 // Registrar una compra
 formCompra.addEventListener("submit", function (evento) {
@@ -109,6 +129,7 @@ formCompra.addEventListener("submit", function (evento) {
     fecha: new Date().toISOString(),
     nombre: repuesto.nombre,
     cantidad: cantidad,
+    proveedor: document.getElementById("compraProveedor").value,
     costo: costo,
     total: cantidad * costo,
     tasa: tasa
@@ -119,5 +140,6 @@ formCompra.addEventListener("submit", function (evento) {
   mostrarInventario();
   mostrarCompras();
   formCompra.reset();
+  inputGanancia.value = gananciaGeneral;
   mostrarCamposNuevo();
 });

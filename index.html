@@ -99,6 +99,10 @@
       <label>1 $ = 
         <input type="number" id="tasa" min="0" step="0.01" placeholder="Ej: 50" class="input-tasa"> Bs
       </label>
+      <p><label>Ganancia general %
+      <input type="number" id="gananciaGeneral" min="1" step="0.01" class="input-tasa">
+      </label></p>
+
     </section>
     <!-- Formulario para agregar repuestos -->
     <section class="tarjeta" data-seccion="inventario">
@@ -153,11 +157,12 @@
         <input type="number" id="compraCantidad" placeholder="Cantidad" min="1" required>
         <input type="number" id="compraCosto" placeholder="Costo por unidad ($)" min="0" step="0.01" required>
         <label>Ganancia %
-          <input type="number" id="compraGanancia" value="100" min="0">
+          <input type="number" id="compraGanancia" min="0" step="0.01">
         </label>
         <label>Precio de venta $
           <input type="number" id="compraPrecioVenta" min="0" step="0.01" required>
         </label>
+        <input type="text" id="compraProveedor" placeholder="Proveedor (opcional)">
         <button type="submit">Comprar</button>
       </form>
 
@@ -167,6 +172,7 @@
           <tr>
             <th>Hora</th>
             <th>Repuesto</th>
+            <th>Proveedor</th>
             <th>Cant.</th>
             <th>Costo</th>
             <th>Total</th>
@@ -182,6 +188,7 @@
       <form id="formVenta">
         <select id="ventaRepuesto" required></select>
         <input type="number" id="ventaCantidad" placeholder="Cantidad" min="1" required>
+        <input type="number" id="ventaPrecio" placeholder="Precio ($)" min="0" step="0.01" required>
         <select id="ventaPago" class="select-pago"></select>
         <select id="ventaMetodo" class="select-metodo"></select>
         <button type="submit">Vender</button>
