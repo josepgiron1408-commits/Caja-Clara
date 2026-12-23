@@ -8,3 +8,4 @@ mostrarCompras();
 llenarSelectCompra();
 mostrarSalidas();
 llenarSelectSalida();
+mostrarClientes();

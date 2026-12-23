@@ -5,6 +5,7 @@ let servicios = JSON.parse(localStorage.getItem("servicios")) || [];
 let tasa = Number(localStorage.getItem("tasa")) || 0;
 let compras = JSON.parse(localStorage.getItem("compras")) || [];
 let salidas = JSON.parse(localStorage.getItem("salidas")) || [];
+let clientes = JSON.parse(localStorage.getItem("clientes")) || [];
 const STOCK_MINIMO = 3;
 
 // Guarda el inventario y actualiza la lista de ventas

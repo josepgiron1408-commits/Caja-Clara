@@ -149,3 +149,10 @@ nav button {
 nav button.activo {
   background: #1e90ff;
 }
+#formCliente, #formMovimiento {
+  margin-bottom: 25px;
+}
+
+#detalleCliente {
+  margin-top: 25px;
+}

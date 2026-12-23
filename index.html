@@ -18,9 +18,61 @@
   <button data-ir="ventas">Ventas</button>
   <button data-ir="salidas">Salidas</button>
   <button data-ir="servicios">Servicios</button>
+  <button data-ir="clientes">Clientes</button>
   <button data-ir="historial">Historial</button>
 </nav>
    <main>
+        <!-- Clientes y deudas -->
+    <section class="tarjeta" data-seccion="clientes">
+      <h2>Nuevo cliente</h2>
+      <form id="formCliente">
+        <input type="text" id="clienteNombre" placeholder="Nombre" required>
+        <input type="text" id="clienteTelefono" placeholder="Teléfono (opcional)">
+        <button type="submit">Agregar cliente</button>
+      </form>
+
+      <h2>Registrar deuda o abono</h2>
+      <form id="formMovimiento">
+        <select id="movimientoCliente" required></select>
+        <select id="movimientoTipo">
+          <option>Deuda</option>
+          <option>Abono</option>
+        </select>
+        <input type="number" id="movimientoMonto" placeholder="Monto ($)" min="0.01" step="0.01" required>
+        <input type="text" id="movimientoDetalle" placeholder="Detalle (ej: Reparación nevera)">
+        <button type="submit">Registrar</button>
+      </form>
+
+      <h2>Clientes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Saldo</th>
+            <th>Cuenta</th>
+          </tr>
+        </thead>
+        <tbody id="tablaClientes"></tbody>
+      </table>
+      <p id="totalDeudas" class="total"></p>
+
+      <div id="detalleCliente" hidden>
+        <h2 id="tituloCliente"></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Detalle</th>
+              <th>Monto</th>
+            </tr>
+          </thead>
+          <tbody id="tablaMovimientos"></tbody>
+        </table>
+        <p id="saldoCliente" class="total"></p>
+      </div>
+    </section>
         <!-- Respaldo de datos -->
     <section class="tarjeta" data-seccion="inicio">
       <h2>Respaldo de datos</h2>
@@ -223,6 +275,7 @@
   <script src="js/salidas.js"></script>
   <script src="js/menu.js"></script>
   <script src="js/respaldo.js"></script>
+  <script src="js/clientes.js"></script>
   <script src="js/app.js"></script>
   
 </body>
