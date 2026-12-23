@@ -136,6 +136,7 @@ formCompra.addEventListener("submit", function (evento) {
   });
   localStorage.setItem("compras", JSON.stringify(compras));
 
+  anotarMovimiento(repuesto, cantidad, "Compra");
   guardar();
   mostrarInventario();
   mostrarCompras();

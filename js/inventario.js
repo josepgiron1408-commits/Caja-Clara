@@ -28,9 +28,8 @@ function mostrarInventario() {
       <td>${repuesto.nombre}</td>
       <td>${repuesto.categoria}</td>
       <td>
-        <button class="btn-mini" onclick="cambiarCantidad(${i}, -1)">−</button>
         ${repuesto.cantidad}
-        <button class="btn-mini" onclick="cambiarCantidad(${i}, 1)">+</button>
+        <button class="btn-mini" onclick="ajustar(${i})">Ajustar</button>
       </td>
       <td>
         $${repuesto.precio.toFixed(2)}
@@ -75,6 +74,7 @@ form.addEventListener("submit", function (evento) {
   };
 
   inventario.push(repuesto);
+  anotarMovimiento(repuesto, repuesto.cantidad, "Agregado");
   guardar();
   mostrarInventario();
   form.reset();
@@ -101,14 +101,24 @@ function cambiarMinimo(i) {
   mostrarInventario();
 }
 
-// Sumar o restar cantidad
-function cambiarCantidad(i, cambio) {
-  inventario[i].cantidad += cambio;
+// Corrige el stock con lo que contaste de verdad
+function ajustar(i) {
+  const repuesto = inventario[i];
+  const respuesta = prompt("¿Cuántos hay de " + repuesto.nombre + "?", repuesto.cantidad);
+  const real = Number(respuesta);
 
-  if (inventario[i].cantidad < 0) {
-    inventario[i].cantidad = 0;
+  // Si cancelan o no es un número entero, no hacemos nada
+  if (respuesta === null || respuesta.trim() === "" || !Number.isInteger(real) || real < 0) {
+    return;
   }
 
+  const diferencia = real - repuesto.cantidad;
+  if (diferencia === 0) {
+    return;
+  }
+
+  repuesto.cantidad = real;
+  anotarMovimiento(repuesto, diferencia, "Ajuste");
   guardar();
   mostrarInventario();
 }

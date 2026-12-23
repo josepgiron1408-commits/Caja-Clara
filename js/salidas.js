@@ -1,7 +1,9 @@
- const formSalida = document.getElementById("formSalida");
+const formSalida = document.getElementById("formSalida");
 const selectSalida = document.getElementById("salidaRepuesto");
 const selectMotivo = document.getElementById("salidaMotivo");
 const inputDetalle = document.getElementById("salidaDetalle");
+const selectSalidaPago = document.getElementById("salidaPago");
+const selectSalidaMetodo = document.getElementById("salidaMetodo");
 const tablaSalidas = document.getElementById("tablaSalidas");
 
 // Llena la lista de repuestos del formulario de salida
@@ -20,26 +22,33 @@ function guardarSalidas() {
   localStorage.setItem("salidas", JSON.stringify(salidas));
 }
 
-// Dibuja las salidas de HOY y los préstamos que no han vuelto
+// Cuántos faltan por volver de un préstamo
+function pendienteDe(salida) {
+  if (salida.motivo !== "Préstamo" || salida.devuelto) {
+    return 0;
+  }
+  return salida.cantidad - (salida.devueltos || 0) - (salida.vendidos || 0);
+}
+
+// Dibuja las salidas de HOY y los préstamos que no se han cerrado
 function mostrarSalidas() {
   tablaSalidas.innerHTML = "";
   const hoy = new Date().toDateString();
+  const estados = { "Servicio": "Cobrado", "Préstamo": "Cerrado", "Daño": "Perdido" };
 
   salidas.forEach(function (salida, i) {
     const fecha = new Date(salida.fecha);
-    const esDeHoy = fecha.toDateString() === hoy;
-    const pendiente = salida.motivo === "Préstamo" && !salida.devuelto;
+    const pendiente = pendienteDe(salida);
 
-    // Saltamos lo que no es de hoy, menos los préstamos pendientes
-    if (!esDeHoy && !pendiente) {
+    if (fecha.toDateString() !== hoy && pendiente === 0) {
       return;
     }
 
-    let estado = "Usado";
-    if (pendiente) {
-      estado = `<button class="btn-mini" onclick="devolver(${i})">Devolver</button>`;
-    } else if (salida.devuelto) {
-      estado = "Devuelto";
+    let estado = estados[salida.motivo];
+    if (pendiente > 0) {
+      estado = `Faltan ${pendiente}
+        <button class="btn-mini" onclick="devolver(${i})">Devolver</button>
+        <button class="btn-mini" onclick="venderPrestamo(${i})">Vender</button>`;
     }
 
     const fila = document.createElement("tr");
@@ -72,6 +81,7 @@ formSalida.addEventListener("submit", function (evento) {
 
   // La salida RESTA del inventario
   repuesto.cantidad -= cantidad;
+  anotarMovimiento(repuesto, -cantidad, selectMotivo.value, inputDetalle.value);
 
   salidas.push({
     fecha: new Date().toISOString(),
@@ -81,29 +91,42 @@ formSalida.addEventListener("submit", function (evento) {
     detalle: inputDetalle.value,
     costo: repuesto.costo || 0,
     precio: repuesto.precio,
-    devuelto: false
+    devueltos: 0,
+    vendidos: 0
   });
 
   // Si fue para un servicio, se le cobra al cliente: es una venta
   if (selectMotivo.value === "Servicio") {
     registrarVenta(repuesto, cantidad, repuesto.precio, inputDetalle.value,
-    document.getElementById("salidaPago").value,
-    document.getElementById("salidaMetodo").value);
-    mostrarVentas();
-    mostrarResumen();
+      selectSalidaPago.value, selectSalidaMetodo.value);
   }
 
+  terminarSalida();
+  formSalida.reset();
+});
+
+// Guarda y redibuja todo después de cambiar una salida
+function terminarSalida() {
   guardarSalidas();
   guardar();
   mostrarInventario();
   mostrarSalidas();
+  mostrarVentas();
+  mostrarResumen();
   mostrarHistorial();
-  formSalida.reset();
-});
-  
-// Un préstamo que vuelve: SUMA otra vez al inventario
+}
+
+// Vuelve una parte o todo el préstamo: SUMA al inventario
 function devolver(i) {
   const salida = salidas[i];
+  const pendiente = pendienteDe(salida);
+  const cantidad = Number(prompt("¿Cuántos devolvió? Faltan " + pendiente, pendiente));
+
+  // Cancelar da 0, y 0 no es una cantidad válida
+  if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > pendiente) {
+    return;
+  }
+
   const repuesto = inventario.find(function (r) {
     return r.nombre === salida.nombre;
   });
@@ -113,11 +136,30 @@ function devolver(i) {
     return;
   }
 
-  repuesto.cantidad += salida.cantidad;
-  salida.devuelto = true;
+  repuesto.cantidad += cantidad;
+  salida.devueltos = (salida.devueltos || 0) + cantidad;
+  anotarMovimiento(repuesto, cantidad, "Devolución", salida.detalle);
+  terminarSalida();
+}
 
-  guardarSalidas();
-  guardar();
-  mostrarInventario();
-  mostrarSalidas();
+// Se quedaron con lo prestado: pasa a ser una venta
+// El stock no cambia, porque ya se restó al prestar
+function venderPrestamo(i) {
+  const salida = salidas[i];
+  const pendiente = pendienteDe(salida);
+  const pago = selectSalidaPago.selectedOptions[0].textContent;
+
+  const pregunta = "Vender " + pendiente + " x " + salida.nombre
+    + " a $" + salida.precio.toFixed(2) + " cada uno.\n"
+    + pago + (selectSalidaPago.value === "" ? " - " + selectSalidaMetodo.value : "")
+    + "\n(El pago se cambia en el formulario de arriba)";
+
+  if (!confirm(pregunta)) {
+    return;
+  }
+
+  registrarVenta(salida, pendiente, salida.precio, salida.detalle,
+    selectSalidaPago.value, selectSalidaMetodo.value);
+  salida.vendidos = (salida.vendidos || 0) + pendiente;
+  terminarSalida();
 }

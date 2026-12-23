@@ -20,6 +20,7 @@ function agregarFila(item, tipo, detalle) {
 // Dibuja todo lo que pasó en la fecha elegida
 function mostrarHistorial() {
     tablaHistorial.innerHTML = "";
+    document.getElementById("tablaStock").innerHTML = "";
     totalHistorial.textContent = "";
 
     // Si no hay fecha elegida, no hacemos nada
@@ -52,6 +53,7 @@ function mostrarHistorial() {
             total.bs += servicio.total * servicio.tasa;
         }
     })
+        mostrarMovimientos(dia);
         listaAbonos().forEach(function (abono) {
         if (new Date(abono.fecha).toDateString() === dia) {
             agregarFila(abono, "Abono", abono.detalle);

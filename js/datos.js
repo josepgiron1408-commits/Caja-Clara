@@ -6,6 +6,7 @@ let tasa = Number(localStorage.getItem("tasa")) || 0;
 let compras = JSON.parse(localStorage.getItem("compras")) || [];
 let salidas = JSON.parse(localStorage.getItem("salidas")) || [];
 let clientes = JSON.parse(localStorage.getItem("clientes")) || [];
+let movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
 let gananciaGeneral = Number(localStorage.getItem("gananciaGeneral")) || 100;
 const STOCK_MINIMO = 3;
 

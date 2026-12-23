@@ -218,6 +218,7 @@
         <select id="salidaMotivo">
           <option>Servicio</option>
           <option>Préstamo</option>
+          <option>Daño</option>
         </select>
         <input type="text" id="salidaDetalle" placeholder="¿Para quién o qué trabajo?" required>
         <select id="salidaPago" class="select-pago"></select>
@@ -292,6 +293,19 @@
         <tbody id="tablaHistorial"></tbody>
       </table>
       <p id="totalHistorial" class="total"></p>
+            <h2>Movimientos de inventario</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Repuesto</th>
+            <th>Motivo</th>
+            <th>Cant.</th>
+            <th>Quedan</th>
+          </tr>
+        </thead>
+        <tbody id="tablaStock"></tbody>
+      </table>
     </section>
   </main>
   <script src="js/datos.js"></script>
@@ -307,6 +321,7 @@
   <script src="js/respaldo.js"></script>
   <script src="js/clientes.js"></script>
   <script src="js/pagos.js"></script>
+  <script src="js/movimientos.js"></script>
   <script src="js/app.js"></script>
   
 </body>

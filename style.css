@@ -156,3 +156,6 @@ nav button.activo {
 #detalleCliente {
   margin-top: 25px;
 }
+.total + h2 {
+  margin-top: 25px;
+}

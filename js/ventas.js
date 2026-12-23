@@ -133,7 +133,7 @@ formVenta.addEventListener("submit", function (evento) {
 
   // Restamos del inventario
   repuesto.cantidad -= cantidad;
-  
+  anotarMovimiento(repuesto, -cantidad, "Venta");
     registrarVenta(repuesto, cantidad,precio, "",
     document.getElementById("ventaPago").value,
     document.getElementById("ventaMetodo").value);
