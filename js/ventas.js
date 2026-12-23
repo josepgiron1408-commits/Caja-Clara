@@ -73,19 +73,28 @@ function mostrarVentas() {
   mensaje += "  |  Ganancia: $" + gananciaHoy.toFixed(2);
   document.getElementById("totalVentas").textContent = mensaje;
 }
+
 // Guarda una venta en la lista (no toca el stock)
-function registrarVenta(repuesto, cantidad, trabajo) {
+function registrarVenta(repuesto, cantidad, trabajo, pago) {
+  const total = cantidad * repuesto.precio;
+
   ventas.push({
     fecha: new Date().toISOString(),
     nombre: repuesto.nombre,
     cantidad: cantidad,
     precio: repuesto.precio,
     costo: repuesto.costo || 0,
-    total: cantidad * repuesto.precio,
+    total: total,
     tasa: tasa,
-    trabajo: trabajo
+    trabajo: trabajo,
+    porPagar: pago !== ""
   });
   localStorage.setItem("ventas", JSON.stringify(ventas));
+
+  // Si quedó por pagar, va a la cuenta del cliente
+  if (pago !== "") {
+    anotarDeuda(Number(pago), total, cantidad + " x " + repuesto.nombre);
+  }
 }
 
 // Registrar una venta
@@ -109,7 +118,7 @@ formVenta.addEventListener("submit", function (evento) {
   // Restamos del inventario
   repuesto.cantidad -= cantidad;
   
-  registrarVenta(repuesto, cantidad, "");
+  registrarVenta(repuesto, cantidad, "", document.getElementById("ventaPago").value);
 
   guardar();
   mostrarInventario();

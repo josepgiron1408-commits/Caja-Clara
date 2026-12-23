@@ -8,7 +8,7 @@ function agregarFila(item, tipo, detalle) {
     fila.innerHTML = `
     <td>${new Date(item.fecha).toLocaleTimeString()}</td>
     <td>${tipo}</td>
-    <td>${detalle}</td>
+    <td>${detalle}${item.porPagar ? " - por pagar" : ""}</td>
     <td>
       $${item.total.toFixed(2)}
       <span class="precio-bs">Bs ${(item.total * item.tasa).toFixed(2)}</span>
@@ -52,9 +52,16 @@ function mostrarHistorial() {
             total.bs += servicio.total * servicio.tasa;
         }
     })
+        listaAbonos().forEach(function (abono) {
+        if (new Date(abono.fecha).toDateString() === dia) {
+            agregarFila(abono, "Abono", abono.detalle);
+        }
+    });
 
-    totalHistorial.textContent = "Total de ese día: " + formato(total)
+    totalHistorial.textContent = "Vendido: " + formato(total)
+    + "  |  Entró en caja: " + formato(cajaDelDia(dia))
     + "  |  Ganancia en repuestos: $" + sumarGanancia(dia).toFixed(2);
+   
 }
 
 // Se redibuja al elegir fecha y al registrar algo nuevo

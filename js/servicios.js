@@ -38,18 +38,26 @@ function mostrarServicios() {
 formServicio.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
-  const servicio = {
+   const pago = document.getElementById("servicioPago").value;
+
+   const servicio = {
     fecha: new Date().toISOString(),
     descripcion: document.getElementById("servicioDescripcion").value,
     cliente: document.getElementById("servicioCliente").value,
     total: Number(document.getElementById("servicioPrecio").value),
-    tasa: tasa
-  };
+    tasa: tasa,
+    porPagar: pago !== ""
+   };
 
-  servicios.push(servicio);
-  localStorage.setItem("servicios", JSON.stringify(servicios));
+   servicios.push(servicio);
+   localStorage.setItem("servicios", JSON.stringify(servicios));
 
-  mostrarServicios();
-  mostrarResumen();
-  formServicio.reset();
-});
+   // Si quedó por pagar, va a la cuenta del cliente
+   if (pago !== "") {
+    anotarDeuda(Number(pago), servicio.total, servicio.descripcion);
+   }
+
+   mostrarServicios();
+   mostrarResumen();
+   formServicio.reset();
+ });

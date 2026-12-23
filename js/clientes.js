@@ -32,6 +32,32 @@ function textoSaldo(saldo) {
   return "Al día";
 }
 
+// Anota una deuda en la cuenta de un cliente
+function anotarDeuda(i, monto, detalle) {
+  clientes[i].movimientos.push({
+    fecha: new Date().toISOString(),
+    tipo: "Deuda",
+    monto: monto,
+    detalle: detalle,
+    tasa: tasa
+  });
+  guardarClientes();
+  mostrarClientes();
+}
+
+// Llena los select de pago: "Pagado" o "Por pagar" de cada cliente
+function llenarSelectPago() {
+  document.querySelectorAll(".select-pago").forEach(function (select) {
+    select.innerHTML = '<option value="">Pagado</option>';
+    clientes.forEach(function (cliente, i) {
+      const opcion = document.createElement("option");
+      opcion.value = i;
+      opcion.textContent = "Por pagar: " + cliente.nombre;
+      select.appendChild(opcion);
+    });
+  });
+}
+
 // Dibuja la lista de clientes y llena el select
 function mostrarClientes() {
   const elegido = selectCliente.value;
@@ -64,6 +90,8 @@ function mostrarClientes() {
   if (elegido !== "") {
     selectCliente.value = elegido;
   }
+  
+    llenarSelectPago();
 
   document.getElementById("totalDeudas").textContent =
     "Total por cobrar: $" + totalDeudas.toFixed(2);
@@ -124,4 +152,6 @@ formMovimiento.addEventListener("submit", function (evento) {
   selectCliente.value = i;
   mostrarClientes();
   verCliente(i);
+  mostrarResumen();
+  mostrarHistorial();
 });
