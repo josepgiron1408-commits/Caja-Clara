@@ -53,7 +53,8 @@ function mostrarHistorial() {
         }
     })
 
-    totalHistorial.textContent = "Total de ese día: " + formato(total);
+    totalHistorial.textContent = "Total de ese día: " + formato(total)
+    + "  |  Ganancia en repuestos: $" + sumarGanancia(dia).toFixed(2);
 }
 
 // Se redibuja al elegir fecha y al registrar algo nuevo

@@ -19,6 +19,8 @@ function sumarHoy(lista) {
 function mostrarResumen() {
   const repuestos = sumarHoy(ventas);
   const serv = sumarHoy(servicios);
+  const hoy = new Date().toDateString();
+  document.getElementById("resumenGanancia").textContent = "$" + sumarGanancia(hoy).toFixed(2);
   const total = { usd: repuestos.usd + serv.usd, bs: repuestos.bs + serv.bs };
 
   document.getElementById("resumenRepuestos").textContent = formato(repuestos);

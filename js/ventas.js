@@ -23,6 +23,16 @@ function gananciaDe(venta) {
   }
   return (venta.precio - venta.costo) * venta.cantidad;
 }
+// Suma la ganancia de todas las ventas de un día
+function sumarGanancia(dia) {
+  let ganancia = 0;
+  ventas.forEach(function (venta) {
+    if (new Date(venta.fecha).toDateString() === dia) {
+      ganancia += gananciaDe(venta);
+    }
+  });
+  return ganancia;
+}
 // Dibuja solo las ventas de HOY
 function mostrarVentas() {
   tablaVentas.innerHTML = "";
