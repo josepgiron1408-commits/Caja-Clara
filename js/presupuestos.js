@@ -10,6 +10,8 @@ const DIAS_VALIDO = 7;
 
 // Las líneas que vas agregando, antes de guardar
 let borrador = [];
+// Posición del presupuesto que corregimos (null = es uno nuevo)
+let editando = null;
 
 // Llena las listas de clientes y repuestos
 function llenarSelectsPresupuesto() {
@@ -20,6 +22,7 @@ function llenarSelectsPresupuesto() {
     presupuestoCliente.appendChild(opcion);
   });
 
+  const elegido = presupuestoCliente.value;
   lineaRepuesto.innerHTML = "";
   inventario.forEach(function (repuesto, i) {
     const opcion = document.createElement("option");
@@ -120,28 +123,65 @@ formLinea.addEventListener("submit", function (evento) {
   prepararLinea();
 });
 
-// Guardar el presupuesto completo
+// Guardar: crea un presupuesto nuevo o cambia el que estamos corrigiendo
 document.getElementById("guardarPresupuesto").addEventListener("click", function () {
   if (presupuestoCliente.value === "" || borrador.length === 0) {
     alert("Elige un cliente y agrega al menos una línea");
     return;
   }
 
-  presupuestos.push({
-    numero: presupuestos.length + 1,
+  const i = editando === null ? presupuestos.length : editando;
+
+  presupuestos[i] = {
+    numero: i + 1,
     fecha: new Date().toISOString(),
     cliente: presupuestoCliente.value,
     lineas: borrador,
     tasa: tasa,
     estado: "Pendiente"
-  });
-  localStorage.setItem("presupuestos", JSON.stringify(presupuestos));
+  };
 
+  salirDeCorreccion();
+  cambiarEstado(i, "Pendiente");
+  verPresupuesto(i);
+});
+
+// Carga un presupuesto en el formulario para corregirlo
+function corregir(i) {
+  if (borrador.length > 0 && !confirm("Se pierden las líneas que no guardaste. ¿Continuar?")) {
+    return;
+  }
+
+  editando = i;
+  borrador = presupuestos[i].lineas.slice();
+  presupuestoCliente.value = presupuestos[i].cliente;
+
+  mostrarBorrador();
+  mostrarModo();
+  mostrarPresupuestos();
+  window.scrollTo(0, 0);
+}
+
+// Deja el formulario listo para un presupuesto nuevo
+function salirDeCorreccion() {
+  editando = null;
   borrador = [];
   mostrarBorrador();
+  mostrarModo();
   mostrarPresupuestos();
-  verPresupuesto(presupuestos.length - 1);
-});
+}
+
+// Cambia los textos según si es nuevo o corrección
+function mostrarModo() {
+  const corrigiendo = editando !== null;
+  document.getElementById("tituloPresupuesto").textContent =
+    corrigiendo ? "Corregir presupuesto N° " + presupuestos[editando].numero : "Nuevo presupuesto";
+  document.getElementById("guardarPresupuesto").textContent =
+    corrigiendo ? "Guardar cambios" : "Guardar presupuesto";
+  document.getElementById("cancelarCorreccion").hidden = !corrigiendo;
+}
+
+document.getElementById("cancelarCorreccion").addEventListener("click", salirDeCorreccion);
 
 // Hasta qué día valen los precios
 function venceEl(presupuesto) {
@@ -312,6 +352,12 @@ function mostrarPresupuestos() {
     }
     if (presupuesto.estado === "Pendiente" || presupuesto.estado === "Aprobado") {
       botones += `<button class="btn-mini" onclick="rechazar(${i})">Rechazar</button>`;
+    }
+    if (presupuesto.estado !== "Terminado") {
+      botones += `<button class="btn-mini" onclick="corregir(${i})">Corregir</button>`;
+    }
+    if (i === editando) {
+      botones = "Corrigiendo...";
     }
     fila.innerHTML = `
       <td>${presupuesto.numero}</td>

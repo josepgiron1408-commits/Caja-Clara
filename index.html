@@ -25,7 +25,7 @@
    <main>
         <!-- Presupuestos -->
     <section class="tarjeta" data-seccion="presupuestos">
-      <h2>Nuevo presupuesto</h2>
+      <h2 id="tituloPresupuesto">Nuevo presupuesto</h2>
       <p><label>Cliente: <select id="presupuestoCliente"></select></label></p>
       <form id="formLinea">
         <select id="lineaTipo">
@@ -54,6 +54,7 @@
       </table>
       <p id="totalBorrador" class="total"></p>
       <button id="guardarPresupuesto">Guardar presupuesto</button>
+      <button id="cancelarCorreccion" class="btn-eliminar" hidden>Cancelar corrección</button>
     </section>
 
     <section class="tarjeta" data-seccion="presupuestos">
