@@ -15,14 +15,17 @@ let editando = null;
 
 // Llena las listas de clientes y repuestos
 function llenarSelectsPresupuesto() {
+  const elegido = presupuestoCliente.value;
   presupuestoCliente.innerHTML = "";
   clientes.forEach(function (cliente) {
     const opcion = document.createElement("option");
     opcion.textContent = cliente.nombre;
     presupuestoCliente.appendChild(opcion);
   });
-
-  const elegido = presupuestoCliente.value;
+// Dejamos elegido el mismo cliente de antes
+  if (elegido !== "") {
+    presupuestoCliente.value = elegido;
+  }
   lineaRepuesto.innerHTML = "";
   inventario.forEach(function (repuesto, i) {
     const opcion = document.createElement("option");
