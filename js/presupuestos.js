@@ -229,6 +229,73 @@ function rechazar(i) {
   }
 }
 
+// Trabajo terminado: descuenta el stock y pasa todo a ventas y servicios
+function terminar(i) {
+  const presupuesto = presupuestos[i];
+  const trabajo = "Presupuesto N° " + presupuesto.numero;
+  const forma = document.getElementById("terminarPago").value;
+  const metodo = document.getElementById("terminarMetodo").value;
+
+  // Busca un repuesto del inventario por su nombre
+  function buscar(nombre) {
+    return inventario.find(function (r) {
+      return r.nombre === nombre;
+    });
+  }
+
+  // Revisamos TODO antes de cambiar algo
+  const falta = presupuesto.lineas.find(function (linea) {
+    if (linea.tipo !== "Repuesto") {
+      return false;
+    }
+    const repuesto = buscar(linea.nombre);
+    return !repuesto || pedidosEn(presupuesto, linea.nombre) > repuesto.cantidad;
+  });
+
+  if (falta) {
+    alert("No hay suficiente stock de " + falta.nombre);
+    return;
+  }
+
+  const total = sumarLineas(presupuesto.lineas, "precio");
+  const pregunta = "¿Terminar el " + trabajo + " de " + presupuesto.cliente + "?\n"
+    + "Total: $" + total.toFixed(2) + "\n"
+    + forma + (forma === "Pagado" ? " - " + metodo : "");
+
+  if (!confirm(pregunta)) {
+    return;
+  }
+
+  // "" = pagado; un número = la posición del cliente que queda debiendo
+  let pago = "";
+  if (forma === "Por pagar") {
+    pago = clientes.findIndex(function (cliente) {
+      return cliente.nombre === presupuesto.cliente;
+    });
+  }
+
+  presupuesto.lineas.forEach(function (linea) {
+    if (linea.tipo === "Mano de obra") {
+      registrarServicio(linea.nombre + " (" + trabajo + ")", presupuesto.cliente,
+        linea.cantidad * linea.precio, pago, metodo);
+    } else if (linea.tipo === "Repuesto") {
+      const repuesto = buscar(linea.nombre);
+      repuesto.cantidad -= linea.cantidad;
+      anotarMovimiento(repuesto, -linea.cantidad, "Servicio", trabajo);
+      registrarVenta(repuesto, linea.cantidad, linea.precio, trabajo, pago, metodo);
+    } else {
+      // Pieza de afuera: se vende, pero nunca estuvo en el inventario
+      registrarVenta(linea, linea.cantidad, linea.precio, trabajo, pago, metodo);
+    }
+  });
+
+  cambiarEstado(i, "Terminado");
+  mostrarVentas();
+  mostrarServicios();
+  mostrarResumen();
+  mostrarHistorial();
+}
+
 // Dibuja la lista de presupuestos
 function mostrarPresupuestos() {
   const tabla = document.getElementById("tablaPresupuestos");
@@ -237,6 +304,9 @@ function mostrarPresupuestos() {
   presupuestos.forEach(function (presupuesto, i) {
     const fila = document.createElement("tr");
         let botones = `<button class="btn-mini" onclick="verPresupuesto(${i})">Ver</button>`;
+    if (presupuesto.estado === "Aprobado") {
+      botones += `<button class="btn-mini" onclick="terminar(${i})">Terminar</button>`;
+    }
     if (presupuesto.estado === "Pendiente") {
       botones += `<button class="btn-mini" onclick="aprobar(${i})">Aprobar</button>`;
     }

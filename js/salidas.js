@@ -13,7 +13,7 @@ function llenarSelectSalida() {
     const opcion = document.createElement("option");
     opcion.value = i;
     opcion.textContent = repuesto.nombre + " (quedan " + disponibleDe(repuesto) + ")";
-    opcion.disabled = disponibleDe(repuesto) === 0;
+    opcion.disabled = disponibleDe(repuesto) <= 0;
     selectSalida.appendChild(opcion);
   });
 }

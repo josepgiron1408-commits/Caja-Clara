@@ -9,6 +9,7 @@ function llenarSelect() {
     const opcion = document.createElement("option");
     opcion.value = i;
     opcion.textContent = repuesto.nombre + " (quedan " + disponibleDe(repuesto) + ")";
+    opcion.disabled = disponibleDe(repuesto) <= 0;
     selectVenta.appendChild(opcion);
   });
   ponerPrecioVenta();

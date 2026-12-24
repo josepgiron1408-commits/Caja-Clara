@@ -33,32 +33,38 @@ function mostrarServicios() {
   document.getElementById("totalServicios").textContent =
     "Total servicios hoy: $" + totalHoy.toFixed(2) + "  (Bs " + totalHoyBs.toFixed(2) + ")";
 }
+// Guarda un servicio en la lista (sirve para el formulario y los presupuestos)
+function registrarServicio(descripcion, cliente, total, pago, metodo) {
+  servicios.push({
+    fecha: new Date().toISOString(),
+    descripcion: descripcion,
+    cliente: cliente,
+    total: total,
+    tasa: tasa,
+    porPagar: pago !== "",
+    metodo: metodo
+  });
+  localStorage.setItem("servicios", JSON.stringify(servicios));
+
+  // Si quedó por pagar, va a la cuenta del cliente
+  if (pago !== "") {
+    anotarDeuda(Number(pago), total, descripcion);
+  }
+}
 
 // Registrar un servicio (no toca el inventario)
 formServicio.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
-   const pago = document.getElementById("servicioPago").value;
+  registrarServicio(
+    document.getElementById("servicioDescripcion").value,
+    document.getElementById("servicioCliente").value,
+    Number(document.getElementById("servicioPrecio").value),
+    document.getElementById("servicioPago").value,
+    document.getElementById("servicioMetodo").value
+  );
 
-   const servicio = {
-    fecha: new Date().toISOString(),
-    descripcion: document.getElementById("servicioDescripcion").value,
-    cliente: document.getElementById("servicioCliente").value,
-    total: Number(document.getElementById("servicioPrecio").value),
-    tasa: tasa,
-    porPagar: pago !== "",
-    metodo: document.getElementById("servicioMetodo").value
-   };
-
-   servicios.push(servicio);
-   localStorage.setItem("servicios", JSON.stringify(servicios));
-
-   // Si quedó por pagar, va a la cuenta del cliente
-   if (pago !== "") {
-    anotarDeuda(Number(pago), servicio.total, servicio.descripcion);
-   }
-
-   mostrarServicios();
-   mostrarResumen();
-   formServicio.reset();
- });
+  mostrarServicios();
+  mostrarResumen();
+  formServicio.reset();
+});
