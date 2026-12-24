@@ -12,8 +12,8 @@ function llenarSelectSalida() {
   inventario.forEach(function (repuesto, i) {
     const opcion = document.createElement("option");
     opcion.value = i;
-    opcion.textContent = repuesto.nombre + " (quedan " + repuesto.cantidad + ")";
-    opcion.disabled = repuesto.cantidad === 0;
+    opcion.textContent = repuesto.nombre + " (quedan " + disponibleDe(repuesto) + ")";
+    opcion.disabled = disponibleDe(repuesto) === 0;
     selectSalida.appendChild(opcion);
   });
 }
@@ -74,8 +74,8 @@ formSalida.addEventListener("submit", function (evento) {
     return;
   }
 
-  if (cantidad > repuesto.cantidad) {
-    alert("No hay suficiente stock. Quedan " + repuesto.cantidad);
+  if (cantidad > disponibleDe(repuesto)) {
+    alert("No hay suficiente stock. Quedan " + disponibleDe(repuesto));
     return;
   }
 

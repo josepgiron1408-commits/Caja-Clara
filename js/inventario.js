@@ -30,6 +30,7 @@ function mostrarInventario() {
       <td>
         ${repuesto.cantidad}
         <button class="btn-mini" onclick="ajustar(${i})">Ajustar</button>
+        ${apartadosDe(repuesto.nombre) > 0 ? `<span class="precio-bs">Apartados: ${apartadosDe(repuesto.nombre)}</span>` : ""}
       </td>
       <td>
         $${repuesto.precio.toFixed(2)}

@@ -158,6 +158,77 @@ function estadoDe(presupuesto) {
   return presupuesto.estado;
 }
 
+// Cuántas unidades de un repuesto pide un presupuesto
+function pedidosEn(presupuesto, nombre) {
+  let total = 0;
+  presupuesto.lineas.forEach(function (linea) {
+    if (linea.tipo === "Repuesto" && linea.nombre === nombre) {
+      total += linea.cantidad;
+    }
+  });
+  return total;
+}
+
+// Cuántas unidades están apartadas en presupuestos aprobados
+function apartadosDe(nombre) {
+  let total = 0;
+  presupuestos.forEach(function (presupuesto) {
+    if (presupuesto.estado === "Aprobado") {
+      total += pedidosEn(presupuesto, nombre);
+    }
+  });
+  return total;
+}
+
+// Lo que de verdad se puede vender o prestar
+function disponibleDe(repuesto) {
+  return repuesto.cantidad - apartadosDe(repuesto.nombre);
+}
+
+// Cambia el estado, guarda y redibuja
+function cambiarEstado(i, estado) {
+  presupuestos[i].estado = estado;
+  localStorage.setItem("presupuestos", JSON.stringify(presupuestos));
+  guardar();
+  mostrarInventario();
+  mostrarPresupuestos();
+}
+
+// El cliente dijo que sí: revisamos el stock y lo apartamos
+function aprobar(i) {
+  const presupuesto = presupuestos[i];
+
+  if (estadoDe(presupuesto) === "Vencido" &&
+      !confirm("Este presupuesto está vencido. ¿Aprobarlo con los mismos precios?")) {
+    return;
+  }
+
+  // Buscamos una línea que no se pueda cubrir con lo disponible
+  const falta = presupuesto.lineas.find(function (linea) {
+    if (linea.tipo !== "Repuesto") {
+      return false;
+    }
+    const repuesto = inventario.find(function (r) {
+      return r.nombre === linea.nombre;
+    });
+    return !repuesto || pedidosEn(presupuesto, linea.nombre) > disponibleDe(repuesto);
+  });
+
+  if (falta) {
+    alert("No hay suficiente stock disponible de " + falta.nombre);
+    return;
+  }
+
+  cambiarEstado(i, "Aprobado");
+}
+
+// El cliente dijo que no, o se arrepintió después de aprobar
+function rechazar(i) {
+  if (confirm("¿Rechazar el presupuesto N° " + presupuestos[i].numero + "?")) {
+    cambiarEstado(i, "Rechazado");
+  }
+}
+
 // Dibuja la lista de presupuestos
 function mostrarPresupuestos() {
   const tabla = document.getElementById("tablaPresupuestos");
@@ -165,13 +236,20 @@ function mostrarPresupuestos() {
 
   presupuestos.forEach(function (presupuesto, i) {
     const fila = document.createElement("tr");
+        let botones = `<button class="btn-mini" onclick="verPresupuesto(${i})">Ver</button>`;
+    if (presupuesto.estado === "Pendiente") {
+      botones += `<button class="btn-mini" onclick="aprobar(${i})">Aprobar</button>`;
+    }
+    if (presupuesto.estado === "Pendiente" || presupuesto.estado === "Aprobado") {
+      botones += `<button class="btn-mini" onclick="rechazar(${i})">Rechazar</button>`;
+    }
     fila.innerHTML = `
       <td>${presupuesto.numero}</td>
       <td>${new Date(presupuesto.fecha).toLocaleDateString()}</td>
       <td>${presupuesto.cliente}</td>
       <td>$${sumarLineas(presupuesto.lineas, "precio").toFixed(2)}</td>
       <td>${estadoDe(presupuesto)}</td>
-      <td><button class="btn-mini" onclick="verPresupuesto(${i})">Ver</button></td>
+      <td>${botones}</td>
     `;
     tabla.appendChild(fila);
   });

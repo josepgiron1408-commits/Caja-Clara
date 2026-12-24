@@ -8,10 +8,7 @@ function llenarSelect() {
   inventario.forEach(function (repuesto, i) {
     const opcion = document.createElement("option");
     opcion.value = i;
-    opcion.textContent = repuesto.nombre + " (quedan " + repuesto.cantidad + ")";
-        if (repuesto.cantidad === 0) {
-      opcion.disabled = true;
-    }
+    opcion.textContent = repuesto.nombre + " (quedan " + disponibleDe(repuesto) + ")";
     selectVenta.appendChild(opcion);
   });
   ponerPrecioVenta();
@@ -120,8 +117,8 @@ formVenta.addEventListener("submit", function (evento) {
   }
 
   // No dejamos vender más de lo que hay
-  if (cantidad > repuesto.cantidad) {
-    alert("No hay suficiente stock. Quedan " + repuesto.cantidad);
+  if (cantidad > disponibleDe(repuesto)) {
+    alert("No hay suficiente stock. Quedan " + disponibleDe(repuesto));
     return;
   }
     // No dejamos vender por debajo del mínimo
