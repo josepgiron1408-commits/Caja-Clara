@@ -9,3 +9,4 @@ llenarSelectCompra();
 mostrarSalidas();
 llenarSelectSalida();
 mostrarClientes();
+mostrarGastos();
