@@ -12,6 +12,7 @@ let cajas = JSON.parse(localStorage.getItem("cajas")) || [];
 let gastos = JSON.parse(localStorage.getItem("gastos")) || [];
 let gananciaGeneral = Number(localStorage.getItem("gananciaGeneral")) || 100;
 const STOCK_MINIMO = 3;
+const DIAS_AVISO = 7;
 
 // Guarda el inventario y actualiza la lista de ventas
 function guardar() {

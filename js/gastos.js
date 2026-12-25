@@ -47,6 +47,7 @@ function mostrarGastos() {
     `;
     tabla.appendChild(fila);
   });
+   mostrarAvisos();
 }
 
 // Elimina un gasto programado
@@ -162,4 +163,24 @@ function deshacerPago(i) {
   gasto.vence = pago.vencia;
   guardarGastos();
   mostrarGastos();
+}
+
+// Muestra en Inicio lo vencido y lo que vence pronto
+function mostrarAvisos() {
+  const lista = document.getElementById("listaAvisos");
+  lista.innerHTML = "";
+
+  const avisos = gastos.filter(function (gasto) {
+    return diasPara(gasto.vence) <= DIAS_AVISO;
+  });
+
+  avisos.forEach(function (gasto) {
+    const dias = diasPara(gasto.vence);
+    const aviso = document.createElement("li");
+    aviso.classList.toggle("vencido", dias < 0);
+    aviso.textContent = gasto.nombre + ": " + textoMonto(gasto.monto, gasto.moneda) + " - " + textoVence(dias);
+    lista.appendChild(aviso);
+  });
+
+  document.getElementById("sinAvisos").hidden = avisos.length > 0;
 }

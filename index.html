@@ -25,9 +25,17 @@
   <button data-ir="historial">Historial</button>
 </nav>
 <main>
+      <!-- Aviso de gastos por vencer -->
+    <section class="tarjeta" data-seccion="inicio">
+      <h2>Gastos por vencer</h2>
+      <p id="sinAvisos">No hay gastos por vencer en los próximos 7 días.</p>
+      <ul id="listaAvisos"></ul>
+      <button onclick="irA('gastos')">Ir a Gastos</button>
+    </section>
       <!-- Gastos programados -->
     <section class="tarjeta" data-seccion="gastos">
       <h2>Nuevo gasto programado</h2>
+            <p class="origen-pago">Al pagar, el dinero sale de:
         <select id="gastoOrigen">
           <option>Caja</option>
           <option>Dueño aparte</option>

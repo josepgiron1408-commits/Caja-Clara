@@ -199,4 +199,18 @@ nav button.activo {
 }
 .origen-pago {
   margin-bottom: 20px;
+  margin-top: -10px;
+}
+/* Avisos de gastos en Inicio */
+#listaAvisos {
+  list-style: none;
+}
+
+#sinAvisos, #listaAvisos {
+  margin-bottom: 15px;
+}
+
+#listaAvisos li {
+  padding: 10px;
+  border-bottom: 1px solid #1e3d6b;
 }
