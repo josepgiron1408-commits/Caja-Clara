@@ -1,6 +1,8 @@
 const formCliente = document.getElementById("formCliente");
 const formMovimiento = document.getElementById("formMovimiento");
 const selectCliente = document.getElementById("movimientoCliente");
+const tipoMovimiento = document.getElementById("movimientoTipo");
+const selectDeuda = document.getElementById("movimientoDeuda");
 const tablaClientes = document.getElementById("tablaClientes");
 const tablaMovimientos = document.getElementById("tablaMovimientos");
 
@@ -20,29 +22,38 @@ function saldoDe(cliente) {
   });
   return Number(saldo.toFixed(2));
 }
-// Deudas sin pagar: cada abono cubre primero la más vieja
+// Deudas sin pagar: primero los abonos a un trabajo, después el resto a la más vieja
 function deudasPendientes(cliente) {
-  let abonado = 0;
+  // Lo que falta de cada deuda, en la misma posición que en movimientos
+  const faltas = cliente.movimientos.map(function (mov) {
+    return mov.tipo === "Deuda" ? mov.monto : 0;
+  });
+  let libre = 0;
+
   cliente.movimientos.forEach(function (mov) {
-    if (mov.tipo !== "Deuda") {
-      abonado += mov.monto;
+    if (mov.tipo === "Deuda") {
+      return;
     }
+    let resto = mov.monto;
+    if (mov.deuda !== undefined) {
+      const cubierto = Math.min(resto, faltas[mov.deuda]);
+      faltas[mov.deuda] -= cubierto;
+      resto -= cubierto;
+    }
+    libre += resto;
   });
 
   const pendientes = [];
-  cliente.movimientos.forEach(function (mov) {
-    if (mov.tipo === "Deuda") {
-      const cubierto = Math.min(abonado, mov.monto);
-      abonado -= cubierto;
-      const falta = Number((mov.monto - cubierto).toFixed(2));
-      if (falta > 0) {
-        pendientes.push({ fecha: mov.fecha, detalle: mov.detalle, falta: falta });
-      }
+  cliente.movimientos.forEach(function (mov, i) {
+    const cubierto = Math.min(libre, faltas[i]);
+    libre -= cubierto;
+    const falta = Number((faltas[i] - cubierto).toFixed(2));
+    if (falta > 0) {
+      pendientes.push({ posicion: i, fecha: mov.fecha, detalle: mov.detalle, falta: falta });
     }
   });
   return pendientes;
 }
-
 // Fecha de la deuda más vieja y cuántos días lleva
 function textoDesde(cliente) {
   const pendientes = deudasPendientes(cliente);
@@ -100,6 +111,27 @@ function llenarSelectPago() {
   });
 }
 
+// Llena la lista de trabajos que se pueden abonar
+function llenarSelectDeuda() {
+  selectDeuda.hidden = tipoMovimiento.value !== "Abono";
+  selectDeuda.innerHTML = '<option value="">A la deuda más vieja</option>';
+
+  const cliente = clientes[selectCliente.value];
+  if (!cliente) {
+    return;
+  }
+
+  deudasPendientes(cliente).forEach(function (deuda) {
+    const opcion = document.createElement("option");
+    opcion.value = deuda.posicion;
+    opcion.textContent = (deuda.detalle || "Sin detalle") + " (falta $" + deuda.falta.toFixed(2) + ")";
+    selectDeuda.appendChild(opcion);
+  });
+}
+
+selectCliente.addEventListener("change", llenarSelectDeuda);
+tipoMovimiento.addEventListener("change", llenarSelectDeuda);
+
 // Dibuja la lista de clientes y llena el select
 function mostrarClientes() {
   const elegido = selectCliente.value;
@@ -135,6 +167,7 @@ function mostrarClientes() {
   }
   
     llenarSelectPago();
+    llenarSelectDeuda();
 
   document.getElementById("totalDeudas").textContent =
     "Total por cobrar: $" + totalDeudas.toFixed(2);
@@ -181,15 +214,25 @@ formMovimiento.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
   const i = Number(selectCliente.value);
-
-  clientes[i].movimientos.push({
+  
+  const movimiento = {
     fecha: new Date().toISOString(),
-    tipo: document.getElementById("movimientoTipo").value,
+    tipo: tipoMovimiento.value,
     monto: Number(document.getElementById("movimientoMonto").value),
     detalle: document.getElementById("movimientoDetalle").value,
     metodo: document.getElementById("movimientoMetodo").value,
     tasa: tasa
-  });
+  };
+
+  // Si es un abono a un trabajo, guardamos a cuál
+  if (movimiento.tipo === "Abono" && selectDeuda.value !== "") {
+    movimiento.deuda = Number(selectDeuda.value);
+    if (movimiento.detalle === "") {
+      movimiento.detalle = clientes[i].movimientos[movimiento.deuda].detalle;
+    }
+  }
+
+  clientes[i].movimientos.push(movimiento);
 
   guardarClientes();
   formMovimiento.reset();
