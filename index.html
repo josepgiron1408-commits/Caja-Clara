@@ -28,6 +28,11 @@
       <!-- Gastos programados -->
     <section class="tarjeta" data-seccion="gastos">
       <h2>Nuevo gasto programado</h2>
+        <select id="gastoOrigen">
+          <option>Caja</option>
+          <option>Dueño aparte</option>
+        </select>
+      </p>
       <form id="formGasto">
         <input type="text" id="gastoNombre" placeholder="Nombre (ej: Internet)" required>
         <input type="number" id="gastoMonto" placeholder="Monto" min="0.01" step="0.01" required>
@@ -48,6 +53,7 @@
       </form>
 
       <h2>Gastos programados</h2>
+      <p class="origen-pago">Al pagar, el dinero sale de:
       <table>
         <thead>
           <tr>

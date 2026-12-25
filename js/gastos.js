@@ -39,7 +39,11 @@ function mostrarGastos() {
       <td>${gasto.frecuencia}</td>
       <td>${new Date(gasto.vence + "T00:00:00").toLocaleDateString()}</td>
       <td>${textoVence(dias)}</td>
-      <td><button class="btn-eliminar" onclick="eliminarGasto(${i})">Eliminar</button></td>
+            <td>
+        <button class="btn-mini" onclick="pagarGasto(${i})">Pagar</button>
+        ${gasto.pagos.length > 0 ? `<button class="btn-mini" onclick="deshacerPago(${i})">Deshacer pago</button>` : ""}
+        <button class="btn-eliminar" onclick="eliminarGasto(${i})">Eliminar</button>
+      </td>
     `;
     tabla.appendChild(fila);
   });
@@ -75,3 +79,87 @@ formGasto.addEventListener("submit", function (evento) {
   mostrarGastos();
   formGasto.reset();
 });
+// Calcula el próximo vencimiento según la frecuencia
+function proximaFecha(gasto) {
+  const fecha = new Date(gasto.vence + "T00:00:00");
+
+  if (gasto.frecuencia === "Semanal") {
+    fecha.setDate(fecha.getDate() + 7);
+  } else if (gasto.frecuencia === "Quincenal") {
+    fecha.setDate(fecha.getDate() + 15);
+  } else {
+    // Mensual o anual: mismo día, o el último si el mes es más corto
+    const meses = gasto.frecuencia === "Mensual" ? 1 : 12;
+    const mes = fecha.getMonth() + meses;
+    const ultimoDia = new Date(fecha.getFullYear(), mes + 1, 0).getDate();
+    fecha.setMonth(mes, Math.min(gasto.dia, ultimoDia));
+  }
+  return fecha.toLocaleDateString("sv");
+}
+
+// Paga un gasto y pasa la fecha al próximo vencimiento
+function pagarGasto(i) {
+  const gasto = gastos[i];
+  const origen = document.getElementById("gastoOrigen").value;
+  const monto = textoMonto(gasto.monto, gasto.moneda);
+
+  if (!confirm("¿Pagar " + gasto.nombre + " (" + monto + ")? Sale de: " + origen)) {
+    return;
+  }
+
+  let fecha = new Date().toISOString();
+  if (origen === "Caja") {
+    const anotado = anotarSalidaCaja("Gasto", gasto.moneda, gasto.monto, gasto.nombre, true);
+    if (!anotado) {
+      return;
+    }
+    fecha = anotado.fecha;
+  }
+
+  gasto.pagos.push({
+    fecha: fecha,
+    monto: gasto.monto,
+    moneda: gasto.moneda,
+    tasa: tasa,
+    origen: origen,
+    vencia: gasto.vence
+  });
+  gasto.vence = proximaFecha(gasto);
+
+  guardarGastos();
+  mostrarGastos();
+}
+
+// Deshace el último pago y devuelve la fecha anterior
+function deshacerPago(i) {
+  const gasto = gastos[i];
+  const pago = gasto.pagos[gasto.pagos.length - 1];
+
+  if (!confirm("¿Deshacer el último pago de " + gasto.nombre + "?")) {
+    return;
+  }
+
+  // Si salió de la caja, también lo quitamos de la caja
+  if (pago.origen === "Caja") {
+    if (cajaCerrada()) {
+      return;
+    }
+    const caja = cajaDeHoy();
+    const posicion = caja ? caja.movimientos.findIndex(function (mov) {
+      return mov.programado && mov.fecha === pago.fecha;
+    }) : -1;
+
+    if (posicion === -1) {
+      alert("Ese pago salió de la caja de otro día y ya no se puede deshacer.");
+      return;
+    }
+    caja.movimientos.splice(posicion, 1);
+    localStorage.setItem("cajas", JSON.stringify(cajas));
+    mostrarEfectivo();
+  }
+
+  gasto.pagos.pop();
+  gasto.vence = pago.vencia;
+  guardarGastos();
+  mostrarGastos();
+}

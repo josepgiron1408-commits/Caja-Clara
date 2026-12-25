@@ -117,6 +117,10 @@ function eliminarSalidaCaja(i) {
        if (cajaCerrada()) {
     return;
   }
+    if (cajaDeHoy().movimientos[i].programado) {
+    alert("Es un gasto programado. Deshaz el pago desde Gastos.");
+    return;
+  }
   if (!confirm("¿Eliminar este movimiento?")) {
     return;
   }
@@ -125,41 +129,56 @@ function eliminarSalidaCaja(i) {
   mostrarEfectivo();
 }
 
-// Registrar un gasto o un retiro
-formSalidaCaja.addEventListener("submit", function (evento) {
-  evento.preventDefault();
-    if (cajaCerrada()) {
-    return;
+// Anota una salida de dinero. Devuelve lo anotado, o null si no se pudo
+function anotarSalidaCaja(tipo, moneda, monto, detalle, programado) {
+  if (cajaCerrada()) {
+    return null;
   }
-
   const caja = cajaDeHoy();
   if (!caja) {
-    alert("Primero guarda el fondo inicial de hoy");
-    return;
+    alert("Primero guarda el fondo inicial de hoy en Caja");
+    return null;
   }
-
-  const moneda = document.getElementById("salidaCajaMoneda").value;
-  const monto = Number(document.getElementById("salidaCajaMonto").value);
 
   // No puede salir más dinero del que hay
   if (monto > debeHaber(moneda)) {
     alert("No hay suficiente efectivo. Hay " + textoMonto(debeHaber(moneda), moneda));
-    return;
+    return null;
   }
 
-  caja.movimientos.push({
+  const movimiento = {
     fecha: new Date().toISOString(),
-    tipo: document.getElementById("salidaCajaTipo").value,
+    tipo: tipo,
     moneda: moneda,
     monto: monto,
-    detalle: document.getElementById("salidaCajaDetalle").value,
+    detalle: detalle,
+    programado: programado,
     tasa: tasa
-  });
-
+  };
+  caja.movimientos.push(movimiento);
   localStorage.setItem("cajas", JSON.stringify(cajas));
   mostrarEfectivo();
-  formSalidaCaja.reset();
+  return movimiento;
+}
+
+// Registrar un gasto o un retiro
+formSalidaCaja.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const anotado = anotarSalidaCaja(
+    document.getElementById("salidaCajaTipo").value,
+    document.getElementById("salidaCajaMoneda").value,
+    Number(document.getElementById("salidaCajaMonto").value),
+    document.getElementById("salidaCajaDetalle").value,
+    false
+  );
+
+  // Si no se pudo anotar, dejamos el formulario como está
+  if (anotado) {
+    formSalidaCaja.reset();
+  }
 });
+
 // Avisa si la caja de hoy ya se cerró
 function cajaCerrada() {
   const caja = cajaDeHoy();

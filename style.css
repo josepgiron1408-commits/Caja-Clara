@@ -197,3 +197,6 @@ nav button.activo {
 .vencido {
   background: rgba(255, 70, 70, 0.15);
 }
+.origen-pago {
+  margin-bottom: 20px;
+}
