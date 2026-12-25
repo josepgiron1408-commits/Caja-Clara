@@ -184,4 +184,8 @@ nav button.activo {
   body, .tarjeta {
     background: #ffffff;
   }
+} 
+/* Lo que tiene hidden siempre se esconde */
+[hidden] {
+  display: none !important;
 }

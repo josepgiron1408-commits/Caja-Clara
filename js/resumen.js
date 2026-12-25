@@ -64,6 +64,7 @@ function mostrarResumen() {
    return item.porPagar; 
   });
   mostrarCaja();
+  mostrarEfectivo();
   document.getElementById("resumenRepuestos").textContent = formato(repuestos);
   document.getElementById("resumenServicios").textContent = formato(serv);
   document.getElementById("resumenTotal").textContent = formato(sumarTotales(repuestos, serv));

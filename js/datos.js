@@ -8,6 +8,7 @@ let salidas = JSON.parse(localStorage.getItem("salidas")) || [];
 let clientes = JSON.parse(localStorage.getItem("clientes")) || [];
 let movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
 let presupuestos = JSON.parse(localStorage.getItem("presupuestos")) || [];
+let cajas = JSON.parse(localStorage.getItem("cajas")) || [];
 let gananciaGeneral = Number(localStorage.getItem("gananciaGeneral")) || 100;
 const STOCK_MINIMO = 3;
 

@@ -20,9 +20,80 @@
   <button data-ir="servicios">Servicios</button>
   <button data-ir="presupuestos">Presupuestos</button>
   <button data-ir="clientes">Clientes</button>
+  <button data-ir="caja">Caja</button>
   <button data-ir="historial">Historial</button>
 </nav>
-   <main>
+<main>
+    <!-- Caja: fondo inicial y efectivo -->
+    <section class="tarjeta" data-seccion="caja">
+      <h2>Fondo inicial</h2>
+      <p id="estadoCaja"></p>
+      <form id="formFondo">
+        <input type="number" id="fondoUsd" placeholder="Efectivo en $" min="0" step="0.01" required>
+        <input type="number" id="fondoBs" placeholder="Efectivo en Bs" min="0" step="0.01" required>
+        <button type="submit">Guardar fondo</button>
+      </form>
+
+      <h2>Efectivo en caja</h2>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Dólares</th>
+            <th>Bolívares</th>
+          </tr>
+        </thead>
+        <tbody id="tablaEfectivo"></tbody>
+      </table>
+      
+      <h2>Gastos y retiros</h2>
+      <form id="formSalidaCaja">
+        <select id="salidaCajaTipo">
+          <option value="Gasto">Gasto</option>
+          <option value="Retiro">Retiro del dueño</option>
+        </select>
+        <select id="salidaCajaMoneda">
+          <option value="usd">Dólares</option>
+          <option value="bs">Bolívares</option>
+        </select>
+        <input type="number" id="salidaCajaMonto" placeholder="Monto" min="0.01" step="0.01" required>
+        <input type="text" id="salidaCajaDetalle" placeholder="Detalle (ej: Bolsas)">
+        <button type="submit">Registrar</button>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Tipo</th>
+            <th>Detalle</th>
+            <th>Monto</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tablaSalidasCaja"></tbody>
+      </table>
+       
+      <h2>Cierre del día</h2>
+      <form id="formCierre">
+        <input type="number" id="contadoUsd" placeholder="Contado en $" min="0" step="0.01" required>
+        <input type="number" id="contadoBs" placeholder="Contado en Bs" min="0" step="0.01" required>
+        <button type="submit">Cerrar caja</button>
+      </form>
+      <div id="resultadoCierre" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Dólares</th>
+              <th>Bolívares</th>
+            </tr>
+          </thead>
+          <tbody id="tablaCierre"></tbody>
+        </table>
+        <p id="avisoCierre" class="total"></p>
+        <button id="reabrirCaja">Reabrir caja</button>
+      </div>
+    </section>
         <!-- Presupuestos -->
     <section class="tarjeta" data-seccion="presupuestos">
       <h2 id="tituloPresupuesto">Nuevo presupuesto</h2>
@@ -106,7 +177,6 @@
         <input type="text" id="movimientoDetalle" placeholder="Detalle (ej: Reparación nevera)">
         <button type="submit">Registrar</button>
       </form>
-
       <h2>Clientes</h2>
       <table>
         <thead>
@@ -387,6 +457,7 @@
   <script src="js/pagos.js"></script>
   <script src="js/movimientos.js"></script>
   <script src="js/presupuestos.js"></script>
+  <script src="js/caja.js"></script>
   <script src="js/app.js"></script>
   
 </body>
