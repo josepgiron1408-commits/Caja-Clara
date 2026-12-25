@@ -20,6 +20,48 @@ function saldoDe(cliente) {
   });
   return Number(saldo.toFixed(2));
 }
+// Deudas sin pagar: cada abono cubre primero la más vieja
+function deudasPendientes(cliente) {
+  let abonado = 0;
+  cliente.movimientos.forEach(function (mov) {
+    if (mov.tipo !== "Deuda") {
+      abonado += mov.monto;
+    }
+  });
+
+  const pendientes = [];
+  cliente.movimientos.forEach(function (mov) {
+    if (mov.tipo === "Deuda") {
+      const cubierto = Math.min(abonado, mov.monto);
+      abonado -= cubierto;
+      const falta = Number((mov.monto - cubierto).toFixed(2));
+      if (falta > 0) {
+        pendientes.push({ fecha: mov.fecha, detalle: mov.detalle, falta: falta });
+      }
+    }
+  });
+  return pendientes;
+}
+
+// Fecha de la deuda más vieja y cuántos días lleva
+function textoDesde(cliente) {
+  const pendientes = deudasPendientes(cliente);
+  if (pendientes.length === 0) {
+    return "-";
+  }
+
+  const fecha = new Date(pendientes[0].fecha);
+  const texto = fecha.toLocaleDateString();
+  const hoy = new Date();
+  fecha.setHours(0, 0, 0, 0);
+  hoy.setHours(0, 0, 0, 0);
+  const dias = Math.round((hoy - fecha) / (1000 * 60 * 60 * 24));
+
+  if (dias === 0) {
+    return texto + " (hoy)";
+  }
+  return texto + " (" + dias + (dias === 1 ? " día)" : " días)");
+}
 
 // Convierte el saldo en palabras
 function textoSaldo(saldo) {
@@ -76,6 +118,7 @@ function mostrarClientes() {
       <td>${cliente.nombre}</td>
       <td>${cliente.telefono || "-"}</td>
       <td>${textoSaldo(saldo)}</td>
+      <td>${textoDesde(cliente)}</td>
       <td><button class="btn-mini" onclick="verCliente(${i})">Ver</button></td>
     `;
     tablaClientes.appendChild(fila);
