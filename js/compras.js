@@ -77,7 +77,7 @@ function mostrarCompras() {
   tablaCompras.innerHTML = "";
   const hoy = new Date().toDateString();
 
-  compras.forEach(function (compra) {
+  compras.forEach(function (compra, i) {
     const fecha = new Date(compra.fecha);
 
     if (fecha.toDateString() !== hoy) {
@@ -96,6 +96,7 @@ function mostrarCompras() {
         <span class="precio-bs">Bs ${(compra.total * compra.tasa).toFixed(2)}</span>
       </td>
       <td>${compra.pago || "-"}</td>
+      <td><button class="btn-eliminar" onclick="anularCompra(${i})">Anular</button></td>
     `;
     tablaCompras.appendChild(fila);
   });
@@ -168,9 +169,19 @@ formCompra.addEventListener("submit", function (evento) {
   repuesto.costo = costo;
   repuesto.precio = Number(inputPrecioVenta.value);
 
+// Si salió de la caja, la compra y el gasto llevan la misma fecha
+let fecha = new Date().toISOString();
+if (pago === "Caja $" || pago === "Caja Bs") {
+  const salidasDeHoy = cajaDeHoy().movimientos;
+  const gasto = salidasDeHoy[salidasDeHoy.length - 1];
+  gasto.compra = true;
+  fecha = gasto.fecha;
+  localStorage.setItem("cajas", JSON.stringify(cajas));
+}
+
   // Guardamos la compra
   compras.push({
-    fecha: new Date().toISOString(),
+    fecha: fecha,
     nombre: repuesto.nombre,
     cantidad: cantidad,
     proveedor: proveedor,
@@ -191,3 +202,60 @@ formCompra.addEventListener("submit", function (evento) {
   mostrarCamposNuevo();
   revisarPagoCompra();
 });
+// Anula una compra: saca los repuestos y devuelve el dinero
+function anularCompra(i) {
+  const compra = compras[i];
+  const repuesto = inventario.find(function (r) {
+    return r.nombre === compra.nombre;
+  });
+
+  // Si ya se vendieron, no se pueden sacar del inventario
+  if (!repuesto || repuesto.cantidad < compra.cantidad) {
+    alert("Ya no quedan suficientes en el inventario para anular esta compra.");
+    return;
+  }
+
+  // Si es a crédito, no puede quedar abonado más de lo que se debe
+  if (compra.pago === "A crédito") {
+    const deuda = deudasProveedores().find(function (d) {
+      return d.nombre.toLowerCase() === compra.proveedor.toLowerCase();
+    });
+    if (!deuda || deuda.total < compra.total) {
+      alert("Esta compra ya tiene abonos. Primero deshazlos en Proveedores.");
+      return;
+    }
+  }
+
+  if (!confirm("¿Anular la compra de " + compra.cantidad + " " + compra.nombre + "?")) {
+    return;
+  }
+
+  // Si salió de la caja, quitamos el gasto
+  if (compra.pago === "Caja $" || compra.pago === "Caja Bs") {
+    if (cajaCerrada()) {
+      return;
+    }
+    const caja = cajaDeHoy();
+    const posicion = caja ? caja.movimientos.findIndex(function (mov) {
+      return mov.compra && mov.fecha === compra.fecha;
+    }) : -1;
+
+    if (posicion === -1) {
+      alert("No encontré ese pago en la caja de hoy, así que no se puede anular.");
+      return;
+    }
+    caja.movimientos.splice(posicion, 1);
+    localStorage.setItem("cajas", JSON.stringify(cajas));
+    mostrarEfectivo();
+  }
+
+  repuesto.cantidad -= compra.cantidad;
+  anotarMovimiento(repuesto, -compra.cantidad, "Compra anulada");
+  guardar();
+
+  compras.splice(i, 1);
+  localStorage.setItem("compras", JSON.stringify(compras));
+  mostrarInventario();
+  mostrarCompras();
+  mostrarProveedores();
+}

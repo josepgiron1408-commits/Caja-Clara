@@ -125,6 +125,10 @@ function eliminarSalidaCaja(i) {
   alert("Es un abono a un proveedor. Deshazlo desde Proveedores.");
   return;
 }
+if (cajaDeHoy().movimientos[i].compra) {
+  alert("Es el pago de una compra. Anúlala desde Compras.");
+  return;
+}
   if (!confirm("¿Eliminar este movimiento?")) {
     return;
   }
