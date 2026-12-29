@@ -61,6 +61,7 @@ function mostrarBancos() {
     "Total en bancos: " + textoMonto(totalUsd, "usd") + " y " + textoMonto(totalBs, "bs");
 
   mostrarMovBanco();
+  mostrarMetodos();
 }
 
 // Dibuja los movimientos de la cuenta elegida
@@ -145,3 +146,79 @@ function eliminarMovBanco(i) {
 
 // La fecha empieza en hoy
 inputFechaBanco.value = diaDeHoy();
+// Busca la cuenta que recibe una forma de pago (puede no haber ninguna)
+function cuentaDe(metodo) {
+  return bancos.find(function (banco) {
+    return (banco.metodos || []).includes(metodo);
+  });
+}
+
+// Dibuja cada forma de pago con un select de cuentas de su misma moneda
+function mostrarMetodos() {
+  const tabla = document.getElementById("tablaMetodos");
+  tabla.innerHTML = "";
+
+  Object.keys(METODOS).forEach(function (grupo) {
+    const moneda = grupo === "Dólares" ? "usd" : "bs";
+
+    METODOS[grupo].forEach(function (metodo) {
+      // El efectivo va a la caja, no al banco
+      if (metodo.startsWith("Efectivo")) {
+        return;
+      }
+
+      let opciones = '<option value="">No anotar</option>';
+      bancos.forEach(function (banco, i) {
+        if (banco.moneda === moneda) {
+          const elegida = banco === cuentaDe(metodo) ? "selected" : "";
+          opciones += `<option value="${i}" ${elegida}>${banco.nombre}</option>`;
+        }
+      });
+
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td>${metodo}</td>
+        <td><select onchange="elegirCuenta('${metodo}', this.value)">${opciones}</select></td>
+      `;
+      tabla.appendChild(fila);
+    });
+  });
+}
+
+// Guarda qué cuenta recibe una forma de pago
+function elegirCuenta(metodo, i) {
+  // Primero la quitamos de todas: solo puede estar en una
+  bancos.forEach(function (banco) {
+    banco.metodos = (banco.metodos || []).filter(function (m) {
+      return m !== metodo;
+    });
+  });
+
+  if (i !== "") {
+    bancos[i].metodos.push(metodo);
+  }
+  guardarBancos();
+}
+
+// Anota un cobro en la cuenta que le toca
+function anotarCobro(metodo, dolares, detalle) {
+  const banco = cuentaDe(metodo);
+  if (!banco) {
+    return;
+  }
+
+  const monto = banco.moneda === "usd" ? dolares : dolares * tasa;
+  if (monto <= 0) {
+    alert("No se anotó en " + banco.nombre + ": revisa el monto y la tasa de cambio");
+    return;
+  }
+
+  banco.movimientos.push({
+    fecha: diaDeHoy(),
+    tipo: "Depósito",
+    monto: Number(monto.toFixed(2)),
+    detalle: detalle + " (" + metodo + ")"
+  });
+  guardarBancos();
+  mostrarBancos();
+}

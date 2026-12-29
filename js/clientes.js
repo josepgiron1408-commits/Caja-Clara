@@ -233,6 +233,10 @@ formMovimiento.addEventListener("submit", function (evento) {
   }
 
   clientes[i].movimientos.push(movimiento);
+    // Un abono es dinero que entra; una deuda no
+  if (movimiento.tipo === "Abono") {
+    anotarCobro(movimiento.metodo, movimiento.monto, "Abono de " + clientes[i].nombre);
+  }
 
   guardarClientes();
   formMovimiento.reset();

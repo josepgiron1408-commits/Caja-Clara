@@ -47,8 +47,10 @@ function registrarServicio(descripcion, cliente, total, pago, metodo) {
   localStorage.setItem("servicios", JSON.stringify(servicios));
 
   // Si quedó por pagar, va a la cuenta del cliente
-  if (pago !== "") {
+    if (pago !== "") {
     anotarDeuda(Number(pago), total, descripcion);
+  } else {
+    anotarCobro(metodo, total, "Servicio: " + descripcion);
   }
 }
 

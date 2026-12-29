@@ -100,8 +100,10 @@ function registrarVenta(repuesto, cantidad, precio, trabajo, pago,metodo) {
   localStorage.setItem("ventas", JSON.stringify(ventas));
 
   // Si quedó por pagar, va a la cuenta del cliente
-  if (pago !== "") {
+    if (pago !== "") {
     anotarDeuda(Number(pago), total, cantidad + " x " + repuesto.nombre);
+  } else {
+    anotarCobro(metodo, total, "Venta: " + cantidad + " x " + repuesto.nombre);
   }
 }
 
