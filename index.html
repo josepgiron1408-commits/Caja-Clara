@@ -41,6 +41,30 @@
     <tbody id="tablaProveedores"></tbody>
   </table>
   <p id="totalProveedores" class="total"></p>
+  <h2>Registrar abono</h2>
+<form id="formAbonoProveedor">
+  <select id="abonoProveedor" required></select>
+  <input type="number" id="abonoMonto" placeholder="Monto ($)" min="0.01" step="0.01" required>
+  <select id="abonoOrigen">
+    <option value="Caja $">Caja en dólares</option>
+    <option value="Caja Bs">Caja en bolívares</option>
+    <option value="Dueño aparte">Dueño aparte</option>
+  </select>
+  <button type="submit">Abonar</button>
+</form>
+
+<h2>Abonos hechos</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Proveedor</th>
+      <th>Monto</th>
+      <th>Salió de</th>
+    </tr>
+  </thead>
+  <tbody id="tablaAbonos"></tbody>
+</table>
 </section>
   <!-- Configuración -->
 <section class="tarjeta" data-seccion="configuracion">
