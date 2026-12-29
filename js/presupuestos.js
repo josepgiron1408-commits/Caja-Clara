@@ -391,7 +391,8 @@ function verPresupuesto(i) {
   });
 
   document.getElementById("hojaCliente").innerHTML = `
-    <h2>❄ Caja Clara</h2>
+    <h2>${negocio.nombre || "Presupuesto"}</h2>
+<p>${negocio.telefono ? "Teléfono: " + negocio.telefono : ""}</p>
     <p>Presupuesto N° ${presupuesto.numero}</p>
     <p>Cliente: ${presupuesto.cliente}</p>
     <p>Fecha: ${new Date(presupuesto.fecha).toLocaleDateString()}</p>

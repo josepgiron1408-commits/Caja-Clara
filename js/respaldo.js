@@ -15,7 +15,8 @@ botonDescargar.addEventListener("click", function () {
     movimientos: movimientos,
     presupuestos: presupuestos,
     cajas: cajas,
-    gastos: gastos
+    gastos: gastos,
+    negocio: negocio
   };
 
   const archivo = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
@@ -56,6 +57,10 @@ inputRespaldo.addEventListener("change", async function () {
   });
   localStorage.setItem("tasa", datos.tasa || 0);
   localStorage.setItem("gananciaGeneral", datos.gananciaGeneral || 100);
+
+  if (datos.negocio) {
+  localStorage.setItem("negocio", JSON.stringify(datos.negocio));
+}
 
   location.reload();
 });

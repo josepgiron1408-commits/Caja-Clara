@@ -23,8 +23,18 @@
   <button data-ir="caja">Caja</button>
   <button data-ir="gastos">Gastos</button>
   <button data-ir="historial">Historial</button>
+  <button data-ir="configuracion">Configuración</button>
 </nav>
 <main>
+  <!-- Configuración -->
+<section class="tarjeta" data-seccion="configuracion">
+  <h2>Datos del negocio</h2>
+  <form id="formNegocio">
+    <input type="text" id="negocioNombre" placeholder="Nombre del negocio" required>
+    <input type="tel" id="negocioTelefono" placeholder="Teléfono">
+    <button type="submit">Guardar</button>
+  </form>
+</section>
       <!-- Aviso de gastos por vencer -->
     <section class="tarjeta" data-seccion="inicio">
       <h2>Gastos por vencer</h2>
@@ -510,6 +520,7 @@
   <script src="js/presupuestos.js"></script>
   <script src="js/caja.js"></script>
   <script src="js/gastos.js"></script>
+  <script src="js/configuracion.js"></script>
   <script src="js/app.js"></script>
   
 </body>
