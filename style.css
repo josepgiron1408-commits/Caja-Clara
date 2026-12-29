@@ -214,3 +214,6 @@ nav button.activo {
   padding: 10px;
   border-bottom: 1px solid #1e3d6b;
 }
+#formBanco, #formMovBanco {
+  margin-bottom: 25px;
+}

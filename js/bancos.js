@@ -1,0 +1,147 @@
+const formBanco = document.getElementById("formBanco");
+const formMovBanco = document.getElementById("formMovBanco");
+const selectBanco = document.getElementById("movBancoCuenta");
+const inputFechaBanco = document.getElementById("movBancoFecha");
+const tablaBancos = document.getElementById("tablaBancos");
+const tablaMovBanco = document.getElementById("tablaMovBanco");
+
+function guardarBancos() {
+  localStorage.setItem("bancos", JSON.stringify(bancos));
+}
+
+// Saldo de una cuenta: saldo inicial + depósitos - retiros - comisiones
+function saldoBanco(banco) {
+  let saldo = banco.saldoInicial;
+  banco.movimientos.forEach(function (mov) {
+    if (mov.tipo === "Depósito") {
+      saldo += mov.monto;
+    } else {
+      saldo -= mov.monto;
+    }
+  });
+  return Number(saldo.toFixed(2));
+}
+
+// Dibuja las cuentas y llena el select
+function mostrarBancos() {
+  const elegido = selectBanco.value;
+  tablaBancos.innerHTML = "";
+  selectBanco.innerHTML = "";
+  let totalUsd = 0;
+  let totalBs = 0;
+
+  bancos.forEach(function (banco, i) {
+    const saldo = saldoBanco(banco);
+    if (banco.moneda === "usd") {
+      totalUsd += saldo;
+    } else {
+      totalBs += saldo;
+    }
+
+    const fila = document.createElement("tr");
+    fila.innerHTML = `
+      <td>${banco.nombre}</td>
+      <td>${banco.moneda === "usd" ? "Dólares" : "Bolívares"}</td>
+      <td>${textoMonto(saldo, banco.moneda)}</td>
+    `;
+    tablaBancos.appendChild(fila);
+
+    const opcion = document.createElement("option");
+    opcion.value = i;
+    opcion.textContent = banco.nombre;
+    selectBanco.appendChild(opcion);
+  });
+
+  // Dejamos elegida la misma cuenta de antes
+  if (elegido !== "") {
+    selectBanco.value = elegido;
+  }
+
+  document.getElementById("totalBancos").textContent =
+    "Total en bancos: " + textoMonto(totalUsd, "usd") + " y " + textoMonto(totalBs, "bs");
+
+  mostrarMovBanco();
+}
+
+// Dibuja los movimientos de la cuenta elegida
+function mostrarMovBanco() {
+  tablaMovBanco.innerHTML = "";
+  const banco = bancos[selectBanco.value];
+  document.getElementById("tituloMovBanco").textContent =
+    banco ? "Movimientos de " + banco.nombre : "Movimientos";
+  if (!banco) {
+    return;
+  }
+
+  banco.movimientos.forEach(function (mov, i) {
+    const fila = document.createElement("tr");
+    fila.innerHTML = `
+      <td>${new Date(mov.fecha + "T00:00:00").toLocaleDateString()}</td>
+      <td>${mov.tipo}</td>
+      <td>${mov.detalle || "-"}</td>
+      <td>${mov.tipo === "Depósito" ? "+" : "-"} ${textoMonto(mov.monto, banco.moneda)}</td>
+      <td><button class="btn-eliminar" onclick="eliminarMovBanco(${i})">Eliminar</button></td>
+    `;
+    tablaMovBanco.appendChild(fila);
+  });
+}
+
+// Al cambiar de cuenta, mostramos sus movimientos
+selectBanco.addEventListener("change", mostrarMovBanco);
+
+// Agregar una cuenta
+formBanco.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  bancos.push({
+    nombre: document.getElementById("bancoNombre").value.trim(),
+    moneda: document.getElementById("bancoMoneda").value,
+    saldoInicial: Number(document.getElementById("bancoSaldo").value),
+    movimientos: []
+  });
+
+  guardarBancos();
+  mostrarBancos();
+  formBanco.reset();
+});
+
+// Registrar un movimiento
+formMovBanco.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const banco = bancos[selectBanco.value];
+  const tipo = document.getElementById("movBancoTipo").value;
+  const monto = Number(document.getElementById("movBancoMonto").value);
+
+  if (tipo === "Retiro" && monto > saldoBanco(banco)) {
+    alert("No hay suficiente saldo. Hay " + textoMonto(saldoBanco(banco), banco.moneda));
+    return;
+  }
+
+  banco.movimientos.push({
+    fecha: inputFechaBanco.value,
+    tipo: tipo,
+    monto: monto,
+    detalle: document.getElementById("movBancoDetalle").value.trim()
+  });
+
+  guardarBancos();
+  mostrarBancos();
+
+  // Limpiamos solo el monto y el detalle: la cuenta y la fecha se quedan
+  document.getElementById("movBancoMonto").value = "";
+  document.getElementById("movBancoDetalle").value = "";
+});
+
+// Borra un movimiento anotado por error
+function eliminarMovBanco(i) {
+  if (!confirm("¿Eliminar este movimiento?")) {
+    return;
+  }
+  bancos[selectBanco.value].movimientos.splice(i, 1);
+  guardarBancos();
+  mostrarBancos();
+}
+
+// La fecha empieza en hoy
+inputFechaBanco.value = diaDeHoy();

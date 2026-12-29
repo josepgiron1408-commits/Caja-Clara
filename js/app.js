@@ -11,3 +11,4 @@ llenarSelectSalida();
 mostrarClientes();
 mostrarGastos();
 mostrarProveedores();
+mostrarBancos();
