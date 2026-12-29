@@ -12,3 +12,4 @@ mostrarClientes();
 mostrarGastos();
 mostrarProveedores();
 mostrarBancos();
+mostrarEmpleados();

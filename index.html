@@ -24,10 +24,38 @@
   <button data-ir="caja">Caja</button>
   <button data-ir="gastos">Gastos</button>
   <button data-ir="bancos">Bancos</button>
+  <button data-ir="empleados">Empleados</button>
   <button data-ir="historial">Historial</button>
   <button data-ir="configuracion">Configuración</button>
 </nav>
 <main>
+    <!-- Empleados -->
+<section class="tarjeta" data-seccion="empleados">
+  <h2 id="tituloEmpleado">Nuevo empleado</h2>
+  <form id="formEmpleado">
+    <input type="text" id="empleadoNombre" placeholder="Nombre" required>
+    <input type="text" id="empleadoCargo" placeholder="Cargo (ej: Técnico)" required>
+    <input type="number" id="empleadoSueldo" placeholder="Sueldo semanal ($)" min="0" step="0.01">
+    <input type="number" id="empleadoComision" placeholder="Comisión %" min="0" max="100" step="0.01">
+    <button type="submit" id="guardarEmpleado">Agregar empleado</button>
+    <button type="button" id="cancelarEmpleado" class="btn-eliminar" hidden>Cancelar</button>
+  </form>
+
+  <h2>Empleados</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Cargo</th>
+        <th>Sueldo semanal</th>
+        <th>Comisión</th>
+        <th>Estado</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaEmpleados"></tbody>
+  </table>
+</section>
   <!-- Bancos -->
 <section class="tarjeta" data-seccion="bancos">
   <h2>Nueva cuenta</h2>
@@ -648,6 +676,7 @@
   <script src="js/configuracion.js"></script>
   <script src="js/proveedores.js"></script>
   <script src="js/bancos.js"></script>
+  <script src="js/empleados.js"></script>
   <script src="js/app.js"></script>
   
 </body>

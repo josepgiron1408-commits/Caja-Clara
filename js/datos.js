@@ -14,6 +14,7 @@ let gananciaGeneral = Number(localStorage.getItem("gananciaGeneral")) || 100;
 let negocio = JSON.parse(localStorage.getItem("negocio")) || { nombre: "", telefono: "" };
 let abonosProveedores = JSON.parse(localStorage.getItem("abonosProveedores")) || [];
 let bancos = JSON.parse(localStorage.getItem("bancos")) || [];
+let empleados = JSON.parse(localStorage.getItem("empleados")) || [];
 const STOCK_MINIMO = 3;
 const DIAS_AVISO = 7;
 
