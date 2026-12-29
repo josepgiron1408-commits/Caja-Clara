@@ -109,13 +109,14 @@ function llenarSelectAbono() {
 // Dibuja los abonos hechos
 function mostrarAbonos() {
   tablaAbonos.innerHTML = "";
-  abonosProveedores.forEach(function (abono) {
+  abonosProveedores.forEach(function (abono,i) {
     const fila = document.createElement("tr");
     fila.innerHTML = `
       <td>${new Date(abono.fecha).toLocaleDateString()}</td>
       <td>${abono.proveedor}</td>
       <td>$${abono.monto.toFixed(2)}</td>
       <td>${abono.origen}</td>
+      <td><button class="btn-eliminar" onclick="deshacerAbono(${i})">Deshacer</button></td>
     `;
     tablaAbonos.appendChild(fila);
   });
@@ -142,8 +143,18 @@ formAbono.addEventListener("submit", function (evento) {
     return;
   }
 
+  // Si salió de la caja, el abono y el gasto llevan la misma fecha
+  let fecha = new Date().toISOString();
+  if (origen !== "Dueño aparte") {
+  const salidasDeHoy = cajaDeHoy().movimientos;
+  const gasto = salidasDeHoy[salidasDeHoy.length - 1];
+  gasto.abono = true;
+  fecha = gasto.fecha;
+  localStorage.setItem("cajas", JSON.stringify(cajas));
+}
+
   abonosProveedores.push({
-    fecha: new Date().toISOString(),
+    fecha: fecha,
     proveedor: nombre,
     monto: monto,
     origen: origen,
@@ -154,3 +165,34 @@ formAbono.addEventListener("submit", function (evento) {
   formAbono.reset();
   mostrarProveedores();
 });
+// Deshace un abono y devuelve el dinero a la caja
+function deshacerAbono(i) {
+  const abono = abonosProveedores[i];
+
+  if (!confirm("¿Deshacer el abono de $" + abono.monto.toFixed(2) + " a " + abono.proveedor + "?")) {
+    return;
+  }
+
+  // Si salió de la caja, también quitamos el gasto
+  if (abono.origen !== "Dueño aparte") {
+    if (cajaCerrada()) {
+      return;
+    }
+    const caja = cajaDeHoy();
+    const posicion = caja ? caja.movimientos.findIndex(function (mov) {
+      return mov.abono && mov.fecha === abono.fecha;
+    }) : -1;
+
+    if (posicion === -1) {
+      alert("No encontré ese pago en la caja de hoy, así que no se puede deshacer.");
+      return;
+    }
+    caja.movimientos.splice(posicion, 1);
+    localStorage.setItem("cajas", JSON.stringify(cajas));
+    mostrarEfectivo();
+  }
+
+  abonosProveedores.splice(i, 1);
+  localStorage.setItem("abonosProveedores", JSON.stringify(abonosProveedores));
+  mostrarProveedores();
+}

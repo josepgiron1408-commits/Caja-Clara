@@ -121,6 +121,10 @@ function eliminarSalidaCaja(i) {
     alert("Es un gasto programado. Deshaz el pago desde Gastos.");
     return;
   }
+  if (cajaDeHoy().movimientos[i].abono) {
+  alert("Es un abono a un proveedor. Deshazlo desde Proveedores.");
+  return;
+}
   if (!confirm("¿Eliminar este movimiento?")) {
     return;
   }
