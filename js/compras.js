@@ -50,9 +50,8 @@ function pagarCompra(pago, total, detalle, marca) {
 // Devuelve el dinero de un pago. Da false si no se pudo
 function devolverPago(origen, fecha, marca) {
   const banco = bancoDeOrigen(origen);
-  if (banco) {
-    devolverAlBanco(banco, fecha);
-    return true;
+    if (banco) {
+    return devolverAlBanco(banco, fecha);
   }
 
   // Si no salió de la caja, no hay nada que devolver

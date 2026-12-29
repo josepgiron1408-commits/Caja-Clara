@@ -81,6 +81,7 @@
   <table>
     <thead>
       <tr>
+        <th>✓</th>
         <th>Fecha</th>
         <th>Tipo</th>
         <th>Detalle</th>
@@ -90,6 +91,17 @@
     </thead>
     <tbody id="tablaMovBanco"></tbody>
   </table>
+    <h2>Conciliación</h2>
+  <p id="ultimaConciliacion"></p>
+  <form id="formConciliacion">
+    <label>Fecha del extracto:
+      <input type="date" id="extractoFecha" required>
+    </label>
+    <input type="number" id="extractoSaldo" placeholder="Saldo final del extracto" step="0.01" required>
+    <button type="submit">Cerrar conciliación</button>
+  </form>
+  <p id="textoConciliacion" class="total"></p>
+  <button id="reabrirConciliacion" class="btn-mini">Reabrir la última</button>
 </section>
   <!-- Deudas con proveedores -->
 <section class="tarjeta" data-seccion="proveedores">

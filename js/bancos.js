@@ -71,13 +71,18 @@ function mostrarMovBanco() {
   const banco = bancos[selectBanco.value];
   document.getElementById("tituloMovBanco").textContent =
     banco ? "Movimientos de " + banco.nombre : "Movimientos";
+  mostrarConciliacion();
   if (!banco) {
     return;
   }
 
   banco.movimientos.forEach(function (mov, i) {
+    const marca = mov.conciliado ? "✓"
+      : `<input type="checkbox" onchange="marcarMov(${i})" ${mov.marcado ? "checked" : ""}>`;
+
     const fila = document.createElement("tr");
     fila.innerHTML = `
+      <td>${marca}</td>
       <td>${new Date(mov.fecha + "T00:00:00").toLocaleDateString()}</td>
       <td>${mov.tipo}</td>
       <td>${mov.detalle || "-"}</td>
@@ -141,6 +146,10 @@ formMovBanco.addEventListener("submit", function (evento) {
 
 // Borra un movimiento anotado por error
 function eliminarMovBanco(i) {
+    if (bancos[selectBanco.value].movimientos[i].conciliado) {
+    alert("Ya está conciliado. Primero reabre la conciliación.");
+    return;
+  }
     if (bancos[selectBanco.value].movimientos[i].pago) {
     alert("Es un pago. Deshazlo desde Compras, Proveedores o Gastos.");
     return;
@@ -291,11 +300,138 @@ function pagarConBanco(banco, monto, moneda, detalle) {
   return pago;
 }
 
-// Quita un pago de una cuenta: el dinero vuelve
+// Quita un pago de una cuenta: el dinero vuelve. Da false si no se pudo
 function devolverAlBanco(banco, pago) {
+  const conciliado = banco.movimientos.some(function (mov) {
+    return mov.pago === pago && mov.conciliado;
+  });
+  if (conciliado) {
+    alert("Ese pago ya está conciliado. Primero reabre la conciliación en Bancos.");
+    return false;
+  }
+
   banco.movimientos = banco.movimientos.filter(function (mov) {
     return mov.pago !== pago;
   });
   guardarBancos();
   mostrarBancos();
+  return true;
 }
+
+// ----- Conciliación -----
+const formConciliacion = document.getElementById("formConciliacion");
+const inputExtracto = document.getElementById("extractoSaldo");
+
+// Marca o desmarca un movimiento que aparece en el extracto
+function marcarMov(i) {
+  const mov = bancos[selectBanco.value].movimientos[i];
+  mov.marcado = !mov.marcado;
+  guardarBancos();
+  mostrarConciliacion();
+}
+
+// Saldo contando solo lo que ya apareció en un extracto
+function saldoMarcado(banco) {
+  return saldoBanco({
+    saldoInicial: banco.saldoInicial,
+    movimientos: banco.movimientos.filter(function (mov) {
+      return mov.marcado || mov.conciliado;
+    })
+  });
+}
+
+// Lo que falta para que el extracto y lo marcado sean iguales
+function diferenciaExtracto(banco) {
+  return Number((Number(inputExtracto.value) - saldoMarcado(banco)).toFixed(2));
+}
+
+// Escribe cómo va la conciliación de la cuenta elegida
+function mostrarConciliacion() {
+  const banco = bancos[selectBanco.value];
+  const texto = document.getElementById("textoConciliacion");
+  const hechas = banco ? banco.conciliaciones || [] : [];
+  const ultima = hechas[hechas.length - 1];
+
+  document.getElementById("reabrirConciliacion").hidden = !ultima;
+  document.getElementById("ultimaConciliacion").textContent = ultima
+    ? "Última: " + new Date(ultima.fecha + "T00:00:00").toLocaleDateString()
+      + " con saldo " + textoMonto(ultima.saldo, banco.moneda)
+    : "Esta cuenta todavía no se ha conciliado";
+
+  if (!banco) {
+    texto.textContent = "";
+    return;
+  }
+
+  const enTransito = banco.movimientos.filter(function (mov) {
+    return !mov.marcado && !mov.conciliado;
+  }).length;
+
+  let mensaje = "Marcado: " + textoMonto(saldoMarcado(banco), banco.moneda)
+    + "  |  En tránsito: " + enTransito;
+  if (inputExtracto.value !== "") {
+    mensaje += "  |  Diferencia: " + textoMonto(diferenciaExtracto(banco), banco.moneda);
+  }
+  texto.textContent = mensaje;
+}
+
+inputExtracto.addEventListener("input", mostrarConciliacion);
+
+// Al cambiar de cuenta, el saldo del extracto ya no sirve
+selectBanco.addEventListener("change", function () {
+  formConciliacion.reset();
+  mostrarConciliacion();
+});
+
+// Cerrar: solo si la diferencia es 0
+formConciliacion.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const banco = bancos[selectBanco.value];
+  if (!banco) {
+    return;
+  }
+
+  const diferencia = diferenciaExtracto(banco);
+  if (diferencia !== 0) {
+    alert("Todavía hay una diferencia de " + textoMonto(diferencia, banco.moneda));
+    return;
+  }
+
+  banco.conciliaciones = banco.conciliaciones || [];
+  banco.conciliaciones.push({
+    fecha: document.getElementById("extractoFecha").value,
+    saldo: Number(inputExtracto.value)
+  });
+
+  // Cada movimiento guarda en qué conciliación quedó: 1, 2, 3...
+  banco.movimientos.forEach(function (mov) {
+    if (mov.marcado) {
+      mov.conciliado = banco.conciliaciones.length;
+      delete mov.marcado;
+    }
+  });
+
+  guardarBancos();
+  formConciliacion.reset();
+  mostrarBancos();
+});
+
+// Reabrir la última: sus movimientos vuelven a quedar solo marcados
+document.getElementById("reabrirConciliacion").addEventListener("click", function () {
+  if (!confirm("¿Reabrir la última conciliación?")) {
+    return;
+  }
+
+  const banco = bancos[selectBanco.value];
+  banco.movimientos.forEach(function (mov) {
+    if (mov.conciliado === banco.conciliaciones.length) {
+      delete mov.conciliado;
+      mov.marcado = true;
+    }
+  });
+  banco.conciliaciones.pop();
+
+  guardarBancos();
+  mostrarBancos();
+});
