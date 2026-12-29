@@ -19,20 +19,63 @@ function revisarPagoCompra() {
 
 selectPagoCompra.addEventListener("change", revisarPagoCompra);
 
-// Saca el dinero de la caja. Devuelve false si no se pudo
-function pagarCompra(pago, total, detalle) {
-  if (pago === "Caja $") {
-    return Boolean(anotarSalidaCaja("Gasto", "usd", total, detalle, false));
+// Saca el dinero de donde toca. Devuelve la fecha del pago, o null si no se pudo
+// marca: "compra" o "abono", para saber de dónde viene el gasto de la caja
+function pagarCompra(pago, total, detalle, marca) {
+  const banco = bancoDeOrigen(pago);
+  if (banco) {
+    return pagarConBanco(banco, total, "usd", detalle);
   }
-  if (pago === "Caja Bs") {
-    if (tasa === 0) {
+
+  if (pago === "Caja $" || pago === "Caja Bs") {
+    const moneda = pago === "Caja $" ? "usd" : "bs";
+    if (moneda === "bs" && tasa === 0) {
       alert("Primero escribe la tasa de cambio");
-      return false;
+      return null;
     }
-    const totalBs = Number((total * tasa).toFixed(2));
-    return Boolean(anotarSalidaCaja("Gasto", "bs", totalBs, detalle, false));
+    const monto = moneda === "usd" ? total : Number((total * tasa).toFixed(2));
+    const gasto = anotarSalidaCaja("Gasto", moneda, monto, detalle, false);
+    if (!gasto) {
+      return null;
+    }
+    gasto[marca] = true;
+    localStorage.setItem("cajas", JSON.stringify(cajas));
+    return gasto.fecha;
   }
-  return true; // Dueño aparte o a crédito: la caja no se toca
+
+  // Dueño aparte o a crédito: no se toca ni la caja ni el banco
+  return new Date().toISOString();
+}
+
+// Devuelve el dinero de un pago. Da false si no se pudo
+function devolverPago(origen, fecha, marca) {
+  const banco = bancoDeOrigen(origen);
+  if (banco) {
+    devolverAlBanco(banco, fecha);
+    return true;
+  }
+
+  // Si no salió de la caja, no hay nada que devolver
+  if (!origen || !origen.startsWith("Caja")) {
+    return true;
+  }
+  if (cajaCerrada()) {
+    return false;
+  }
+
+  const caja = cajaDeHoy();
+  const posicion = caja ? caja.movimientos.findIndex(function (mov) {
+    return mov[marca] && mov.fecha === fecha;
+  }) : -1;
+
+  if (posicion === -1) {
+    alert("Ese pago no está en la caja de hoy, así que no se puede deshacer.");
+    return false;
+  }
+  caja.movimientos.splice(posicion, 1);
+  localStorage.setItem("cajas", JSON.stringify(cajas));
+  mostrarEfectivo();
+  return true;
 }
 
 // Llena la lista de repuestos del formulario de compra
@@ -146,7 +189,8 @@ formCompra.addEventListener("submit", function (evento) {
   }
 
   // Primero el dinero: si no se puede pagar, no tocamos el inventario
-  if (!pagarCompra(pago, total, "Compra: " + nombre)) {
+    const fecha = pagarCompra(pago, total, "Compra: " + nombre, "compra");
+  if (!fecha) {
     return;
   }
 
@@ -168,16 +212,6 @@ formCompra.addEventListener("submit", function (evento) {
   repuesto.cantidad += cantidad;
   repuesto.costo = costo;
   repuesto.precio = Number(inputPrecioVenta.value);
-
-// Si salió de la caja, la compra y el gasto llevan la misma fecha
-let fecha = new Date().toISOString();
-if (pago === "Caja $" || pago === "Caja Bs") {
-  const salidasDeHoy = cajaDeHoy().movimientos;
-  const gasto = salidasDeHoy[salidasDeHoy.length - 1];
-  gasto.compra = true;
-  fecha = gasto.fecha;
-  localStorage.setItem("cajas", JSON.stringify(cajas));
-}
 
   // Guardamos la compra
   compras.push({
@@ -229,24 +263,9 @@ function anularCompra(i) {
   if (!confirm("¿Anular la compra de " + compra.cantidad + " " + compra.nombre + "?")) {
     return;
   }
-
-  // Si salió de la caja, quitamos el gasto
-  if (compra.pago === "Caja $" || compra.pago === "Caja Bs") {
-    if (cajaCerrada()) {
-      return;
-    }
-    const caja = cajaDeHoy();
-    const posicion = caja ? caja.movimientos.findIndex(function (mov) {
-      return mov.compra && mov.fecha === compra.fecha;
-    }) : -1;
-
-    if (posicion === -1) {
-      alert("No encontré ese pago en la caja de hoy, así que no se puede anular.");
-      return;
-    }
-    caja.movimientos.splice(posicion, 1);
-    localStorage.setItem("cajas", JSON.stringify(cajas));
-    mostrarEfectivo();
+  // Devolvemos el dinero a la caja o al banco
+  if (!devolverPago(compra.pago, compra.fecha, "compra")) {
+    return;
   }
 
   repuesto.cantidad -= compra.cantidad;

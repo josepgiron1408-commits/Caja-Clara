@@ -108,8 +108,14 @@ function pagarGasto(i) {
     return;
   }
 
-  let fecha = new Date().toISOString();
-  if (origen === "Caja") {
+    let fecha = new Date().toISOString();
+  const banco = bancoDeOrigen(origen);
+  if (banco) {
+    fecha = pagarConBanco(banco, gasto.monto, gasto.moneda, "Gasto: " + gasto.nombre);
+    if (!fecha) {
+      return;
+    }
+  } else if (origen === "Caja") {
     const anotado = anotarSalidaCaja("Gasto", gasto.moneda, gasto.monto, gasto.nombre, true);
     if (!anotado) {
       return;
@@ -140,25 +146,11 @@ function deshacerPago(i) {
     return;
   }
 
-  // Si salió de la caja, también lo quitamos de la caja
-  if (pago.origen === "Caja") {
-    if (cajaCerrada()) {
-      return;
-    }
-    const caja = cajaDeHoy();
-    const posicion = caja ? caja.movimientos.findIndex(function (mov) {
-      return mov.programado && mov.fecha === pago.fecha;
-    }) : -1;
-
-    if (posicion === -1) {
-      alert("Ese pago salió de la caja de otro día y ya no se puede deshacer.");
-      return;
-    }
-    caja.movimientos.splice(posicion, 1);
-    localStorage.setItem("cajas", JSON.stringify(cajas));
-    mostrarEfectivo();
+    // Devolvemos el dinero a la caja o al banco
+  if (!devolverPago(pago.origen, pago.fecha, "programado")) {
+    return;
   }
-
+  
   gasto.pagos.pop();
   gasto.vence = pago.vencia;
   guardarGastos();

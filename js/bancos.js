@@ -62,6 +62,7 @@ function mostrarBancos() {
 
   mostrarMovBanco();
   mostrarMetodos();
+  llenarOrigenes();
 }
 
 // Dibuja los movimientos de la cuenta elegida
@@ -93,7 +94,11 @@ selectBanco.addEventListener("change", mostrarMovBanco);
 // Agregar una cuenta
 formBanco.addEventListener("submit", function (evento) {
   evento.preventDefault();
-
+    // El nombre identifica a la cuenta: no se puede repetir
+  if (bancoDeOrigen("Banco: " + document.getElementById("bancoNombre").value.trim())) {
+    alert("Ya hay una cuenta con ese nombre");
+    return;
+  }
   bancos.push({
     nombre: document.getElementById("bancoNombre").value.trim(),
     moneda: document.getElementById("bancoMoneda").value,
@@ -136,6 +141,10 @@ formMovBanco.addEventListener("submit", function (evento) {
 
 // Borra un movimiento anotado por error
 function eliminarMovBanco(i) {
+    if (bancos[selectBanco.value].movimientos[i].pago) {
+    alert("Es un pago. Deshazlo desde Compras, Proveedores o Gastos.");
+    return;
+  }
   if (!confirm("¿Eliminar este movimiento?")) {
     return;
   }
@@ -218,6 +227,74 @@ function anotarCobro(metodo, dolares, detalle) {
     tipo: "Depósito",
     monto: Number(monto.toFixed(2)),
     detalle: detalle + " (" + metodo + ")"
+  });
+  guardarBancos();
+  mostrarBancos();
+}
+// Agrega las cuentas a los select de "¿de dónde sale el dinero?"
+function llenarOrigenes() {
+  document.querySelectorAll(".select-origen").forEach(function (select) {
+    const elegido = select.value;
+
+    // Quitamos las cuentas viejas para no repetirlas
+    select.querySelectorAll(".opcion-banco").forEach(function (opcion) {
+      opcion.remove();
+    });
+
+    bancos.forEach(function (banco) {
+      const opcion = document.createElement("option");
+      opcion.className = "opcion-banco";
+      opcion.value = "Banco: " + banco.nombre;
+      opcion.textContent = "Banco: " + banco.nombre;
+      select.appendChild(opcion);
+    });
+
+    select.value = elegido;
+  });
+}
+
+// Busca la cuenta de un origen como "Banco: Banesco"
+function bancoDeOrigen(origen) {
+  return bancos.find(function (banco) {
+    return "Banco: " + banco.nombre === origen;
+  });
+}
+
+// Saca un pago de una cuenta. Devuelve su fecha, o null si no se pudo
+function pagarConBanco(banco, monto, moneda, detalle) {
+  // Si las monedas son distintas, convertimos con la tasa
+  if (banco.moneda !== moneda) {
+    if (tasa === 0) {
+      alert("Primero escribe la tasa de cambio");
+      return null;
+    }
+    monto = moneda === "usd" ? monto * tasa : monto / tasa;
+  }
+  monto = Number(monto.toFixed(2));
+
+  if (monto > saldoBanco(banco)) {
+    alert("No hay suficiente saldo. Hay " + textoMonto(saldoBanco(banco), banco.moneda));
+    return null;
+  }
+
+  // "pago" guarda la hora exacta: con ella lo encontramos al deshacer
+  const pago = new Date().toISOString();
+  banco.movimientos.push({
+    fecha: diaDeHoy(),
+    tipo: "Pago",
+    monto: monto,
+    detalle: detalle,
+    pago: pago
+  });
+  guardarBancos();
+  mostrarBancos();
+  return pago;
+}
+
+// Quita un pago de una cuenta: el dinero vuelve
+function devolverAlBanco(banco, pago) {
+  banco.movimientos = banco.movimientos.filter(function (mov) {
+    return mov.pago !== pago;
   });
   guardarBancos();
   mostrarBancos();
