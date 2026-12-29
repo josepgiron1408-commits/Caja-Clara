@@ -21,7 +21,7 @@ botonDescargar.addEventListener("click", function () {
   const archivo = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
   const enlace = document.createElement("a");
   enlace.href = URL.createObjectURL(archivo);
-  enlace.download = "respaldo-maxfrio-" + new Date().toLocaleDateString("sv") + ".json";
+  enlace.download = "respaldo-caja-clara-" + new Date().toLocaleDateString("sv") + ".json";
   enlace.click();
 });
 
@@ -41,7 +41,7 @@ inputRespaldo.addEventListener("change", async function () {
 
   // Revisamos que sea un respaldo de verdad ANTES de tocar nada
   if (!datos || !Array.isArray(datos.inventario)) {
-    alert("Ese archivo no es un respaldo de Max Frío");
+    alert("Ese archivo no es un respaldo de Caja Clara");
     inputRespaldo.value = "";
     return;
   }
