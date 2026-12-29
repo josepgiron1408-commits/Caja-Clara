@@ -10,3 +10,4 @@ mostrarSalidas();
 llenarSelectSalida();
 mostrarClientes();
 mostrarGastos();
+mostrarProveedores();

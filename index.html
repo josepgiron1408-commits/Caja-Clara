@@ -20,12 +20,28 @@
   <button data-ir="servicios">Servicios</button>
   <button data-ir="presupuestos">Presupuestos</button>
   <button data-ir="clientes">Clientes</button>
+  <button data-ir="proveedores">Proveedores</button>
   <button data-ir="caja">Caja</button>
   <button data-ir="gastos">Gastos</button>
   <button data-ir="historial">Historial</button>
   <button data-ir="configuracion">Configuración</button>
 </nav>
 <main>
+  <!-- Deudas con proveedores -->
+<section class="tarjeta" data-seccion="proveedores">
+  <h2>Deudas con proveedores</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Proveedor</th>
+        <th>Le debes</th>
+        <th>Desde</th>
+      </tr>
+    </thead>
+    <tbody id="tablaProveedores"></tbody>
+  </table>
+  <p id="totalProveedores" class="total"></p>
+</section>
   <!-- Configuración -->
 <section class="tarjeta" data-seccion="configuracion">
   <h2>Datos del negocio</h2>
@@ -357,7 +373,14 @@
         <label>Precio de venta $
           <input type="number" id="compraPrecioVenta" min="0" step="0.01" required>
         </label>
-        <input type="text" id="compraProveedor" placeholder="Proveedor (opcional)">
+        <input type="text" id="compraProveedor" list="listaProveedores" placeholder="Proveedor (opcional)">
+        <datalist id="listaProveedores"></datalist>
+        <select id="compraPago">
+      <option value="Caja $">Pagada: Caja en dólares</option>
+      <option value="Caja Bs">Pagada: Caja en bolívares</option>
+      <option value="Dueño aparte">Pagada: Dueño aparte</option>
+      <option value="A crédito">A crédito</option>
+</select>
         <button type="submit">Comprar</button>
       </form>
 
@@ -371,6 +394,7 @@
             <th>Cant.</th>
             <th>Costo</th>
             <th>Total</th>
+            <th>Pago</th>
           </tr>
         </thead>
         <tbody id="tablaCompras"></tbody>
@@ -521,6 +545,7 @@
   <script src="js/caja.js"></script>
   <script src="js/gastos.js"></script>
   <script src="js/configuracion.js"></script>
+  <script src="js/proveedores.js"></script>
   <script src="js/app.js"></script>
   
 </body>

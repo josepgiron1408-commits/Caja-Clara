@@ -7,6 +7,34 @@ const tablaCompras = document.getElementById("tablaCompras");
 const inputNombreNuevo = document.getElementById("compraNombre");
 const selectCategoriaNueva = document.getElementById("compraCategoria");
 
+const selectPagoCompra = document.getElementById("compraPago");
+const inputProveedor = document.getElementById("compraProveedor");
+
+// A crédito, el proveedor es obligatorio: hay que saber a quién se le debe
+function revisarPagoCompra() {
+  const esCredito = selectPagoCompra.value === "A crédito";
+  inputProveedor.required = esCredito;
+  inputProveedor.placeholder = esCredito ? "Proveedor (obligatorio)" : "Proveedor (opcional)";
+}
+
+selectPagoCompra.addEventListener("change", revisarPagoCompra);
+
+// Saca el dinero de la caja. Devuelve false si no se pudo
+function pagarCompra(pago, total, detalle) {
+  if (pago === "Caja $") {
+    return Boolean(anotarSalidaCaja("Gasto", "usd", total, detalle, false));
+  }
+  if (pago === "Caja Bs") {
+    if (tasa === 0) {
+      alert("Primero escribe la tasa de cambio");
+      return false;
+    }
+    const totalBs = Number((total * tasa).toFixed(2));
+    return Boolean(anotarSalidaCaja("Gasto", "bs", totalBs, detalle, false));
+  }
+  return true; // Dueño aparte o a crédito: la caja no se toca
+}
+
 // Llena la lista de repuestos del formulario de compra
 function llenarSelectCompra() {
   selectCompra.innerHTML = "";
@@ -67,6 +95,7 @@ function mostrarCompras() {
         $${compra.total.toFixed(2)}
         <span class="precio-bs">Bs ${(compra.total * compra.tasa).toFixed(2)}</span>
       </td>
+      <td>${compra.pago || "-"}</td>
     `;
     tablaCompras.appendChild(fila);
   });
@@ -104,6 +133,21 @@ formCompra.addEventListener("submit", function (evento) {
 
   const cantidad = Number(document.getElementById("compraCantidad").value);
   const costo = Number(inputCosto.value);
+  const total = Number((cantidad * costo).toFixed(2));
+  const pago = selectPagoCompra.value;
+  const proveedor = inputProveedor.value.trim();
+  const esNuevo = selectCompra.value === "nuevo";
+  const nombre = esNuevo ? inputNombreNuevo.value : inventario[Number(selectCompra.value)].nombre;
+
+  if (pago === "A crédito" && proveedor === "") {
+    alert("Escribe el proveedor");
+    return;
+  }
+
+  // Primero el dinero: si no se puede pagar, no tocamos el inventario
+  if (!pagarCompra(pago, total, "Compra: " + nombre)) {
+    return;
+  }
 
   let repuesto;
   if (selectCompra.value === "nuevo") {
@@ -129,9 +173,10 @@ formCompra.addEventListener("submit", function (evento) {
     fecha: new Date().toISOString(),
     nombre: repuesto.nombre,
     cantidad: cantidad,
-    proveedor: document.getElementById("compraProveedor").value,
+    proveedor: proveedor,
     costo: costo,
-    total: cantidad * costo,
+    total: total,
+    pago : pago,
     tasa: tasa
   });
   localStorage.setItem("compras", JSON.stringify(compras));
@@ -140,7 +185,9 @@ formCompra.addEventListener("submit", function (evento) {
   guardar();
   mostrarInventario();
   mostrarCompras();
+  mostrarProveedores();
   formCompra.reset();
   inputGanancia.value = gananciaGeneral;
   mostrarCamposNuevo();
+  revisarPagoCompra();
 });
