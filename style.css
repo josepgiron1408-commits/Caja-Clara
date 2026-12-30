@@ -305,3 +305,6 @@ input[type="checkbox"] {
 table + h2, .reportes p + h2 {
   margin-top: 25px;
 }
+#formContrato {
+  margin-bottom: 25px;
+}

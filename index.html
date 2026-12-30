@@ -14,11 +14,12 @@
 <nav>
   <button data-ir="inicio">Inicio</button>
   <button data-ir="inventario">Inventario</button>
-    <button data-ir="conteo">Conteo</button>
+  <button data-ir="conteo">Conteo</button>
   <button data-ir="compras">Compras</button>
   <button data-ir="ventas">Ventas</button>
   <button data-ir="salidas">Salidas</button>
   <button data-ir="agenda">Agenda</button>
+  <button data-ir="contratos">Contratos</button>
   <button data-ir="servicios">Servicios</button>
   <button data-ir="presupuestos">Presupuestos</button>
   <button data-ir="clientes">Clientes</button>
@@ -357,6 +358,44 @@
     </thead>
     <tbody id="tablaMeses"></tbody>
   </table>
+</section>
+  <!-- Contratos de mantenimiento -->
+<section class="tarjeta" data-seccion="contratos">
+  <h2 id="tituloContrato">Nuevo contrato</h2>
+  <form id="formContrato">
+    <input type="text" id="contratoCliente" list="listaClientes" placeholder="Cliente" required>
+    <input type="tel" id="contratoTelefono" placeholder="Teléfono">
+    <input type="text" id="contratoDireccion" placeholder="Dirección">
+    <input type="text" id="contratoTrabajo" placeholder="Trabajo (ej: Limpieza de 3 aires)" required>
+    <select id="contratoMeses">
+      <option value="1">Cada mes</option>
+      <option value="2">Cada 2 meses</option>
+      <option value="3">Cada 3 meses</option>
+      <option value="6">Cada 6 meses</option>
+      <option value="12">Cada año</option>
+    </select>
+    <input type="number" id="contratoPrecio" placeholder="Precio por visita ($)" min="0.01" step="0.01" required>
+    <label>Próxima visita: <input type="date" id="contratoProxima" required></label>
+    <div id="contratoTecnicos" class="lista-tecnicos"></div>
+    <button type="submit" id="guardarContrato">Agregar contrato</button>
+    <button type="button" id="salirContrato" class="btn-eliminar" hidden>No guardar</button>
+  </form>
+
+  <h2>Contratos</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Trabajo</th>
+        <th>Frecuencia</th>
+        <th>Por visita</th>
+        <th>Próxima visita</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaContratos"></tbody>
+  </table>
+  <p id="totalContratos" class="total"></p>
 </section>
   <!-- Bancos -->
 <section class="tarjeta" data-seccion="bancos">
@@ -997,7 +1036,8 @@
   <script src="js/agenda.js"></script>
   <script src="js/balance.js"></script>
   <script src="js/reportes.js"></script>
-    <script src="js/precios.js"></script>
+  <script src="js/precios.js"></script>
+  <script src="js/contratos.js"></script>
   <script src="js/app.js"></script>
   
 </body>

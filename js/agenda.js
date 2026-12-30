@@ -152,7 +152,8 @@ formAgenda.addEventListener("submit", function (evento) {
   if (agendaEditando === null) {
     agenda.push(trabajo);
   } else {
-    agenda[agendaEditando] = trabajo;
+        // Conserva lo que no está en el formulario: el contrato y su precio
+    agenda[agendaEditando] = Object.assign({}, agenda[agendaEditando], trabajo);
   }
 
   guardarAgenda();
@@ -246,6 +247,7 @@ function hacerTrabajo(i) {
   irA("servicios");
   document.getElementById("servicioDescripcion").value = trabajo.trabajo;
   document.getElementById("servicioCliente").value = trabajo.cliente;
+  document.getElementById("servicioPrecio").value = trabajo.precio || "";
   marcarTecnicos("servicioTecnicos", trabajo.tecnicos);
   document.getElementById("servicioPrecio").focus();
 }
