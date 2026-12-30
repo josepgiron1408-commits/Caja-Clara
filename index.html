@@ -29,6 +29,49 @@
   <button data-ir="configuracion">Configuración</button>
 </nav>
 <main>
+    <!-- Nómina -->
+<section class="tarjeta" data-seccion="empleados">
+  <h2>Nómina de la semana</h2>
+  <p>
+    <label>Semana del día: <input type="date" id="nominaDia"></label>
+    <label>Sale de:
+      <select id="nominaOrigen" class="select-origen">
+        <option value="Caja $">Caja en dólares</option>
+        <option value="Caja Bs">Caja en bolívares</option>
+        <option value="Dueño aparte">Dueño aparte</option>
+      </select>
+    </label>
+  </p>
+  <p id="textoSemana"></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Empleado</th>
+        <th>Sueldo</th>
+        <th>Comisiones</th>
+        <th>Pagado</th>
+        <th>Por pagar</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaNomina"></tbody>
+  </table>
+  <p id="totalNomina" class="total"></p>
+
+  <h2>Pagos de esa semana</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Empleado</th>
+        <th>Monto</th>
+        <th>Salió de</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaPagosNomina"></tbody>
+  </table>
+</section>
     <!-- Empleados -->
 <section class="tarjeta" data-seccion="empleados">
   <h2 id="tituloEmpleado">Nuevo empleado</h2>
@@ -680,6 +723,7 @@
   <script src="js/proveedores.js"></script>
   <script src="js/bancos.js"></script>
   <script src="js/empleados.js"></script>
+   <script src="js/nomina.js"></script>
   <script src="js/app.js"></script>
   
 </body>

@@ -27,7 +27,8 @@ function mostrarEmpleados() {
     `;
     tablaEmpleados.appendChild(fila);
   });
-  llenarTecnicos();  
+  llenarTecnicos();
+  mostrarNomina();  
 }
 
 // Agregar un empleado o guardar la corrección

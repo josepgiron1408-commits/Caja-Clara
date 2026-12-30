@@ -15,6 +15,7 @@ let negocio = JSON.parse(localStorage.getItem("negocio")) || { nombre: "", telef
 let abonosProveedores = JSON.parse(localStorage.getItem("abonosProveedores")) || [];
 let bancos = JSON.parse(localStorage.getItem("bancos")) || [];
 let empleados = JSON.parse(localStorage.getItem("empleados")) || [];
+let nominas = JSON.parse(localStorage.getItem("nominas")) || [];
 const STOCK_MINIMO = 3;
 const DIAS_AVISO = 7;
 

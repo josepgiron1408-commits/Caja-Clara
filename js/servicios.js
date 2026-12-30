@@ -33,6 +33,7 @@ function mostrarServicios() {
 
   document.getElementById("totalServicios").textContent =
     "Total servicios hoy: $" + totalHoy.toFixed(2) + "  (Bs " + totalHoyBs.toFixed(2) + ")";
+    mostrarNomina();
 }
 // Guarda un servicio en la lista (sirve para el formulario y los presupuestos)
 function registrarServicio(descripcion, cliente, total, pago, metodo,elegidos) {

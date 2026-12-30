@@ -129,6 +129,10 @@ if (cajaDeHoy().movimientos[i].compra) {
   alert("Es el pago de una compra. Anúlala desde Compras.");
   return;
 }
+  if (cajaDeHoy().movimientos[i].nomina) {
+    alert("Es un pago de nómina. Deshazlo desde Empleados.");
+    return;
+  }
   if (!confirm("¿Eliminar este movimiento?")) {
     return;
   }

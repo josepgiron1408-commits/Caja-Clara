@@ -235,3 +235,6 @@ input[type="checkbox"] {
   gap: 15px;
   margin: 5px 0;
 }
+#formEmpleado {
+  margin-bottom: 25px;
+}
