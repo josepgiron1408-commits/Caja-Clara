@@ -22,6 +22,7 @@
   <button data-ir="contratos">Contratos</button>
   <button data-ir="servicios">Servicios</button>
   <button data-ir="presupuestos">Presupuestos</button>
+  <button data-ir="seguimiento">Seguimiento</button>
   <button data-ir="clientes">Clientes</button>
   <button data-ir="proveedores">Proveedores</button>
   <button data-ir="caja">Caja</button>
@@ -396,6 +397,64 @@
     <tbody id="tablaContratos"></tbody>
   </table>
   <p id="totalContratos" class="total"></p>
+</section>
+  <!-- Seguimiento de clientes -->
+<section class="tarjeta" data-seccion="inicio">
+  <h2>Clientes por llamar hoy</h2>
+  <p id="sinLlamadas" class="aviso-conteo">No hay llamadas para hoy.</p>
+  <ul id="listaLlamadas"></ul>
+  <button onclick="irA('seguimiento')">Ir a Seguimiento</button>
+</section>
+
+<section class="tarjeta" data-seccion="seguimiento">
+  <h2>Anotar a un interesado</h2>
+  <form id="formSeguimiento">
+    <input type="text" id="seguimientoCliente" list="listaClientes" placeholder="Nombre" required>
+    <input type="tel" id="seguimientoTelefono" placeholder="Teléfono">
+    <input type="text" id="seguimientoInteres" placeholder="¿Qué pidió?" required>
+    <input type="number" id="seguimientoMonto" placeholder="Monto ($, opcional)" min="0" step="0.01">
+    <label>Llamar el: <input type="date" id="seguimientoProxima" required></label>
+    <button type="submit">Anotar</button>
+  </form>
+
+  <div id="cajaLlamada" hidden>
+    <h2 id="tituloLlamada"></h2>
+    <form id="formLlamada">
+      <input type="text" id="llamadaTexto" placeholder="¿Qué dijo? (ej: lo piensa)" required>
+      <label>Volver a llamar el: <input type="date" id="llamadaProxima" required></label>
+      <button type="submit">Guardar llamada</button>
+      <button type="button" id="salirLlamada" class="btn-eliminar">No guardar</button>
+    </form>
+  </div>
+
+  <h2>Por llamar</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Cuándo</th>
+        <th>Cliente</th>
+        <th>Interés</th>
+        <th>Lo último que dijo</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaSeguimiento"></tbody>
+  </table>
+</section>
+
+<section class="tarjeta" data-seccion="seguimiento">
+  <h2>Por qué no compraron</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Motivo</th>
+        <th>Clientes</th>
+        <th>Se perdió</th>
+      </tr>
+    </thead>
+    <tbody id="tablaMotivos"></tbody>
+  </table>
+  <p id="totalSeguimiento" class="total"></p>
 </section>
   <!-- Bancos -->
 <section class="tarjeta" data-seccion="bancos">
@@ -1038,6 +1097,7 @@
   <script src="js/reportes.js"></script>
   <script src="js/precios.js"></script>
   <script src="js/contratos.js"></script>
+  <script src="js/seguimiento.js"></script>
   <script src="js/app.js"></script>
   
 </body>

@@ -308,3 +308,17 @@ table + h2, .reportes p + h2 {
 #formContrato {
   margin-bottom: 25px;
 }
+/* Seguimiento */
+#formSeguimiento, #formLlamada {
+  margin-bottom: 25px;
+}
+
+#listaLlamadas {
+  list-style: none;
+  margin-bottom: 15px;
+}
+
+#listaLlamadas li {
+  padding: 10px;
+  border-bottom: 1px solid #1e3d6b;
+}
