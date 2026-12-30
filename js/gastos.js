@@ -29,7 +29,11 @@ function mostrarGastos() {
   const tabla = document.getElementById("tablaGastos");
   tabla.innerHTML = "";
 
+  
   gastos.forEach(function (gasto, i) {
+    if (gasto.eliminado) {
+      return;
+    }
     const dias = diasPara(gasto.vence);
     const fila = document.createElement("tr");
     fila.classList.toggle("vencido", dias < 0);
@@ -55,7 +59,13 @@ function eliminarGasto(i) {
   if (!confirm("¿Eliminar " + gastos[i].nombre + "?")) {
     return;
   }
-  gastos.splice(i, 1);
+  // Si ya tiene pagos, solo lo escondemos: esos pagos cuentan en la ganancia
+  if (gastos[i].pagos.length > 0) {
+    gastos[i].eliminado = true;
+  } else {
+    gastos.splice(i, 1);
+  }
+
   guardarGastos();
   mostrarGastos();
 }
@@ -163,7 +173,7 @@ function mostrarAvisos() {
   lista.innerHTML = "";
 
   const avisos = gastos.filter(function (gasto) {
-    return diasPara(gasto.vence) <= DIAS_AVISO;
+   return !gasto.eliminado && diasPara(gasto.vence) <= DIAS_AVISO;
   });
 
   avisos.forEach(function (gasto) {

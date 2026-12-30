@@ -27,6 +27,7 @@
   <button data-ir="empleados">Empleados</button>
   <button data-ir="garantias">Garantías</button>
   <button data-ir="notas">Notas</button>
+  <button data-ir="ganancia">Ganancia</button>
   <button data-ir="historial">Historial</button>
   <button data-ir="configuracion">Configuración</button>
 </nav>
@@ -102,6 +103,7 @@
       <tr>
         <th>Fecha</th>
         <th>Empleado</th>
+        <th>Tipo</th>
         <th>Monto</th>
         <th>Salió de</th>
         <th></th>
@@ -181,6 +183,16 @@
     <div id="hojaNota"></div>
     <button onclick="window.print()">Imprimir o guardar PDF</button>
   </div>
+</section>
+  <!-- Ganancia del mes -->
+<section class="tarjeta" data-seccion="ganancia">
+  <h2>Ganancia del mes</h2>
+  <p><label>Mes: <input type="month" id="gananciaMes"></label></p>
+  <table>
+    <tbody id="tablaGanancia"></tbody>
+  </table>
+  <p id="resultadoMes" class="total"></p>
+  <p id="avisoGanancia"></p>
 </section>
   <!-- Bancos -->
 <section class="tarjeta" data-seccion="bancos">
@@ -811,6 +823,7 @@
   <script src="js/nomina.js"></script>
   <script src="js/garantias.js"></script>
   <script src="js/notas.js"></script>
+  <script src="js/ganancia.js"></script>
   <script src="js/app.js"></script>
   
 </body>

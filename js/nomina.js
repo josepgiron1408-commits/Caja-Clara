@@ -57,7 +57,7 @@ function cuentaNomina(i, semana) {
 
 // Dibuja la nómina de la semana elegida
 function mostrarNomina() {
-  const semana = lunesDe(inputNominaDia.value || diaDeHoy());
+  const semana = semanaElegida();
   const domingo = new Date(semana + "T00:00:00");
   domingo.setDate(domingo.getDate() + 6);
   document.getElementById("textoSemana").textContent =
@@ -70,11 +70,20 @@ function mostrarNomina() {
   empleados.forEach(function (empleado, i) {
     const cuenta = cuentaNomina(i, semana);
 
-    // Si no ganó nada esa semana, no mostramos la fila
-    if (cuenta.sueldo + cuenta.comisiones + cuenta.pagado === 0) {
+    // Los inactivos solo aparecen si ganaron o cobraron algo esa semana
+    if (!empleado.activo && cuenta.comisiones + cuenta.pagado === 0) {
       return;
     }
-    total += cuenta.falta;
+
+    // Si el adelanto fue mayor que lo ganado, falta es negativo y no suma
+    total += Math.max(cuenta.falta, 0);
+
+    let estado = "Al día";
+    if (cuenta.falta > 0) {
+      estado = `<button class="btn-mini" onclick="pagarNomina(${i})">Pagar</button>`;
+    } else if (cuenta.falta < 0) {
+      estado = "Adelantado de más: " + textoMonto(-cuenta.falta, "usd");
+    }
 
     const fila = document.createElement("tr");
     fila.innerHTML = `
@@ -82,8 +91,11 @@ function mostrarNomina() {
       <td>${textoMonto(cuenta.sueldo, "usd")}</td>
       <td>${textoMonto(cuenta.comisiones, "usd")}</td>
       <td>${textoMonto(cuenta.pagado, "usd")}</td>
-      <td>${textoMonto(cuenta.falta, "usd")}</td>
-      <td>${cuenta.falta > 0 ? `<button class="btn-mini" onclick="pagarNomina(${i})">Pagar</button>` : "Al día"}</td>
+      <td>${textoMonto(Math.max(cuenta.falta, 0), "usd")}</td>
+      <td>
+        ${estado}
+        <button class="btn-mini" onclick="adelantarNomina(${i})">Adelanto</button>
+      </td>
     `;
     tablaNomina.appendChild(fila);
   });
@@ -104,6 +116,7 @@ function mostrarPagosNomina(semana) {
     fila.innerHTML = `
       <td>${new Date(pago.fecha).toLocaleDateString()}</td>
       <td>${pago.nombre}</td>
+      <td>${pago.tipo || "Pago"}</td>
       <td>${textoMonto(pago.monto, "usd")}</td>
       <td>${pago.origen}</td>
       <td><button class="btn-eliminar" onclick="deshacerNomina(${i})">Deshacer</button></td>
@@ -112,19 +125,54 @@ function mostrarPagosNomina(semana) {
   });
 }
 
+// La semana que se está viendo
+function semanaElegida() {
+  return lunesDe(inputNominaDia.value || diaDeHoy());
+}
+
 // Paga lo que falta de la semana a un empleado
 function pagarNomina(i) {
-  const semana = lunesDe(inputNominaDia.value || diaDeHoy());
-  const cuenta = cuentaNomina(i, semana);
-  const nombre = empleados[i].nombre;
-  const origen = document.getElementById("nominaOrigen").value;
+  registrarNomina(i, cuentaNomina(i, semanaElegida()).falta, "Pago");
+}
 
-  if (!confirm("¿Pagar " + textoMonto(cuenta.falta, "usd") + " a " + nombre + "? Sale de: " + origen)) {
+// Da una parte antes de tiempo: después se resta sola de lo que falta
+function adelantarNomina(i) {
+  const respuesta = prompt("¿Cuánto se le adelanta a " + empleados[i].nombre + "? ($)");
+  if (respuesta === null) {
     return;
   }
 
+  // Aceptamos 10,50 y 10.50
+  const monto = Number(Number(respuesta.replace(",", ".")).toFixed(2));
+  if (!(monto > 0)) {
+    alert("Escribe un monto mayor que 0");
+    return;
+  }
+
+  const falta = Math.max(cuentaNomina(i, semanaElegida()).falta, 0);
+  if (monto > falta &&
+      !confirm("Hasta ahora solo le faltan por cobrar " + textoMonto(falta, "usd") + ". ¿Adelantar más?")) {
+    return;
+  }
+
+  registrarNomina(i, monto, "Adelanto");
+}
+
+// Saca el dinero y guarda el pago (sirve para pagos y adelantos)
+function registrarNomina(i, monto, tipo) {
+  const semana = semanaElegida();
+  const nombre = empleados[i].nombre;
+  const origen = document.getElementById("nominaOrigen").value;
+
+  if (!confirm(tipo + " de " + textoMonto(monto, "usd") + " a " + nombre + ". Sale de: " + origen + ". ¿Continuar?")) {
+    return;
+  }
+
+  // El sueldo se lee antes de guardar el pago
+  const sueldo = cuentaNomina(i, semana).sueldo;
+
   // Primero el dinero, con la misma función de las compras
-  const fecha = pagarCompra(origen, cuenta.falta, "Nómina: " + nombre, "nomina");
+  const fecha = pagarCompra(origen, monto, (tipo === "Pago" ? "Nómina: " : "Adelanto: ") + nombre, "nomina");
   if (!fecha) {
     return;
   }
@@ -134,8 +182,9 @@ function pagarNomina(i) {
     semana: semana,
     empleado: i,
     nombre: nombre,
-    sueldo: cuenta.sueldo,
-    monto: cuenta.falta,
+    tipo: tipo,
+    sueldo: sueldo,
+    monto: monto,
     origen: origen,
     tasa: tasa
   });
@@ -147,7 +196,7 @@ function pagarNomina(i) {
 function deshacerNomina(i) {
   const pago = nominas[i];
 
-  if (!confirm("¿Deshacer el pago de " + textoMonto(pago.monto, "usd") + " a " + pago.nombre + "?")) {
+  if (!confirm("¿Deshacer el " + (pago.tipo || "Pago").toLowerCase() + " de " + textoMonto(pago.monto, "usd") + " a " + pago.nombre + "?")) {
     return;
   }
   if (!devolverPago(pago.origen, pago.fecha, "nomina")) {
