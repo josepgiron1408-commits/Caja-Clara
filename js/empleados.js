@@ -27,6 +27,7 @@ function mostrarEmpleados() {
     `;
     tablaEmpleados.appendChild(fila);
   });
+  llenarTecnicos();  
 }
 
 // Agregar un empleado o guardar la corrección
@@ -91,4 +92,52 @@ function cambiarActivo(i) {
   empleados[i].activo = !empleados[i].activo;
   guardarEmpleados();
   mostrarEmpleados();
+}
+// ----- Técnicos de un trabajo -----
+
+// Dibuja un ✓ por cada empleado activo que cobra comisión
+function llenarTecnicos() {
+  document.querySelectorAll(".lista-tecnicos").forEach(function (lista) {
+    lista.innerHTML = "Técnicos: ";
+    empleados.forEach(function (empleado, i) {
+      if (!empleado.activo || empleado.comision === 0) {
+        return;
+      }
+      const etiqueta = document.createElement("label");
+      etiqueta.innerHTML = `<input type="checkbox" value="${i}"> ${empleado.nombre} `;
+      lista.appendChild(etiqueta);
+    });
+  });
+}
+
+// Devuelve las posiciones de los técnicos marcados en una lista
+function tecnicosElegidos(id) {
+  const marcados = document.querySelectorAll("#" + id + " input:checked");
+  return Array.from(marcados).map(function (casilla) {
+    return Number(casilla.value);
+  });
+}
+
+// Divide la mano de obra en partes iguales; cada uno cobra su % sobre su parte
+function repartirComision(total, elegidos) {
+  const parte = total / elegidos.length;
+  return elegidos.map(function (i) {
+    const empleado = empleados[i];
+    return {
+      empleado: i,
+      nombre: empleado.nombre,
+      comision: empleado.comision,
+      monto: Number((parte * empleado.comision / 100).toFixed(2))
+    };
+  });
+}
+
+// Escribe los técnicos de un servicio: "Luis $20.00, Pedro $20.00"
+function textoTecnicos(tecnicos) {
+  if (!tecnicos || tecnicos.length === 0) {
+    return "-";
+  }
+  return tecnicos.map(function (tecnico) {
+    return tecnico.nombre + " " + textoMonto(tecnico.monto, "usd");
+  }).join(", ");
 }

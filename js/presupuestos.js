@@ -278,6 +278,10 @@ function terminar(i) {
   const trabajo = "Presupuesto N° " + presupuesto.numero;
   const forma = document.getElementById("terminarPago").value;
   const metodo = document.getElementById("terminarMetodo").value;
+  const elegidos = tecnicosElegidos("terminarTecnicos");
+  const nombres = elegidos.map(function (e) {
+    return empleados[e].nombre;
+  }).join(", ");
 
   // Busca un repuesto del inventario por su nombre
   function buscar(nombre) {
@@ -303,7 +307,8 @@ function terminar(i) {
   const total = sumarLineas(presupuesto.lineas, "precio");
   const pregunta = "¿Terminar el " + trabajo + " de " + presupuesto.cliente + "?\n"
     + "Total: $" + total.toFixed(2) + "\n"
-    + forma + (forma === "Pagado" ? " - " + metodo : "");
+        + forma + (forma === "Pagado" ? " - " + metodo : "") + "\n"
+    + "Técnicos: " + (nombres || "ninguno");
 
   if (!confirm(pregunta)) {
     return;
@@ -320,7 +325,7 @@ function terminar(i) {
   presupuesto.lineas.forEach(function (linea) {
     if (linea.tipo === "Mano de obra") {
       registrarServicio(linea.nombre + " (" + trabajo + ")", presupuesto.cliente,
-        linea.cantidad * linea.precio, pago, metodo);
+        linea.cantidad * linea.precio, pago, metodo,elegidos);
     } else if (linea.tipo === "Repuesto") {
       const repuesto = buscar(linea.nombre);
       repuesto.cantidad -= linea.cantidad;
@@ -333,6 +338,7 @@ function terminar(i) {
   });
 
   cambiarEstado(i, "Terminado");
+  llenarTecnicos();
   mostrarVentas();
   mostrarServicios();
   mostrarResumen();

@@ -20,6 +20,7 @@ function mostrarServicios() {
       <td>${fecha.toLocaleTimeString()}</td>
       <td>${servicio.descripcion}</td>
       <td>${servicio.cliente || "-"}</td>
+      <td>${textoTecnicos(servicio.tecnicos)}</td>
       <td>
         $${servicio.total.toFixed(2)}
         <span class="precio-bs">Bs ${(servicio.total * servicio.tasa).toFixed(2)}</span>
@@ -34,7 +35,7 @@ function mostrarServicios() {
     "Total servicios hoy: $" + totalHoy.toFixed(2) + "  (Bs " + totalHoyBs.toFixed(2) + ")";
 }
 // Guarda un servicio en la lista (sirve para el formulario y los presupuestos)
-function registrarServicio(descripcion, cliente, total, pago, metodo) {
+function registrarServicio(descripcion, cliente, total, pago, metodo,elegidos) {
   servicios.push({
     fecha: new Date().toISOString(),
     descripcion: descripcion,
@@ -42,8 +43,10 @@ function registrarServicio(descripcion, cliente, total, pago, metodo) {
     total: total,
     tasa: tasa,
     porPagar: pago !== "",
-    metodo: metodo
+    metodo: metodo,
+    tecnicos: repartirComision(total, elegidos)
   });
+
   localStorage.setItem("servicios", JSON.stringify(servicios));
 
   // Si quedó por pagar, va a la cuenta del cliente
@@ -63,7 +66,8 @@ formServicio.addEventListener("submit", function (evento) {
     document.getElementById("servicioCliente").value,
     Number(document.getElementById("servicioPrecio").value),
     document.getElementById("servicioPago").value,
-    document.getElementById("servicioMetodo").value
+    document.getElementById("servicioMetodo").value,
+    tecnicosElegidos("servicioTecnicos")
   );
 
   mostrarServicios();

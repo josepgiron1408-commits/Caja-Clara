@@ -217,3 +217,21 @@ nav button.activo {
 #formBanco, #formMovBanco {
   margin-bottom: 25px;
 }
+/* Los ✓ no deben medir como los demás campos */
+input[type="checkbox"] {
+  flex: none;
+  min-width: 0;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+/* Técnicos de un trabajo: en su propia línea */
+.lista-tecnicos {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin: 5px 0;
+}
