@@ -14,7 +14,7 @@ function mostrarInventario() {
     totalGeneral += repuesto.cantidad * repuesto.precio;
 
     // Si el nombre no contiene lo que se escribió, saltamos este repuesto
-    if (!repuesto.nombre.toLowerCase().includes(texto)) {
+        if (!(repuesto.nombre + " " + (repuesto.codigo || "")).toLowerCase().includes(texto))  {
       return;
     }
 
@@ -25,7 +25,10 @@ function mostrarInventario() {
     }
 
     fila.innerHTML = `
-      <td>${repuesto.nombre}</td>
+          <td>
+        ${repuesto.nombre}
+        <span class="precio-bs">${repuesto.codigo || ""}</span>
+      </td>
       <td>${repuesto.categoria}</td>
       <td>
         ${repuesto.cantidad}
@@ -41,6 +44,7 @@ function mostrarInventario() {
       <td>
         <button class="btn-mini" onclick="cambiarMinimo(${i})">Mínimo</button>
         <button class="btn-mini" onclick="cambiarMayor(${i})">Mayor</button>
+        <button class="btn-mini" onclick="cambiarCodigo(${i})">Código</button>
         <button class="btn-eliminar" onclick="eliminar(${i})">Eliminar</button>
       </td>
     `;

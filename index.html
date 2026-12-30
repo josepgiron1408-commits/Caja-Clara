@@ -212,6 +212,8 @@
 <section class="tarjeta" data-seccion="conteo">
   <h2>Contar el inventario</h2>
   <p><label>Categoría: <select id="conteoCategoria"></select></label></p>
+  <input type="text" id="conteoCodigo" class="buscador" placeholder="Escanear: cada pieza suma 1">
+  <p id="ultimoEscaneado" class="total"></p>
   <table>
     <thead>
       <tr>
@@ -1043,6 +1045,8 @@
         <!-- Registrar compras -->
     	<section class="tarjeta" data-seccion="compras">
       <h2>Registrar compra</h2>
+      
+        <input type="text" id="compraCodigo" class="buscador" placeholder="Escanear código de barras">
       <form id="formCompra">
         <select id="compraRepuesto" required></select>
         <input type="text" id="compraNombre" placeholder="Nombre del repuesto" hidden>
@@ -1091,6 +1095,7 @@
         <!-- Registrar ventas -->
     <section class="tarjeta" data-seccion="ventas">
       <h2>Registrar venta</h2>
+        <input type="text" id="ventaCodigo" class="buscador" placeholder="Escanear código de barras">
       <form id="formVenta">
         <select id="ventaRepuesto" required></select>
         <input type="number" id="ventaCantidad" placeholder="Cantidad" min="1" required>
@@ -1254,6 +1259,7 @@
   <script src="js/seguimiento.js"></script>
   <script src="js/equipos.js"></script>
   <script src="js/personal.js"></script>
+  <script src="js/codigos.js"></script>
   <script src="js/app.js"></script>
   
 </body>
