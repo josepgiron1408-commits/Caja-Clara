@@ -30,6 +30,8 @@
   <button data-ir="garantias">Garantías</button>
   <button data-ir="notas">Notas</button>
   <button data-ir="ganancia">Ganancia</button>
+  <button data-ir="balance">Balance</button>
+  <button data-ir="reportes">Reportes</button>
   <button data-ir="historial">Historial</button>
   <button data-ir="configuracion">Configuración</button>
 </nav>
@@ -286,6 +288,74 @@
       </tr>
     </thead>
     <tbody id="tablaAgenda"></tbody>
+  </table>
+</section>
+  <!-- Balance -->
+<section class="tarjeta" data-seccion="balance">
+  <h2>Lo que tiene el negocio</h2>
+  <table>
+    <tbody id="tablaTiene"></tbody>
+  </table>
+
+  <h2>Lo que debe</h2>
+  <table>
+    <tbody id="tablaDebe"></tbody>
+  </table>
+  <p id="patrimonio" class="total"></p>
+  <p id="avisosBalance"></p>
+</section>
+
+  <!-- Reportes -->
+<section class="tarjeta reportes" data-seccion="reportes">
+  <p>
+    <label>Mes: <input type="month" id="reporteMes"></label>
+    <button id="reporteTodo" class="btn-mini">Ver todo</button>
+  </p>
+  <h2>Lo más vendido</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Repuesto</th>
+        <th>Cantidad</th>
+        <th>Vendido</th>
+        <th>Ganancia</th>
+      </tr>
+    </thead>
+    <tbody id="tablaMasVendidos"></tbody>
+  </table>
+  <h2>Mejores clientes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Compras</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="tablaMejoresClientes"></tbody>
+  </table>
+  <h2>Trabajos por técnico</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Técnico</th>
+        <th>Trabajos</th>
+        <th>Comisión</th>
+      </tr>
+    </thead>
+    <tbody id="tablaTecnicos"></tbody>
+  </table>
+  <h2>Ganancia de los últimos 6 meses</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Mes</th>
+        <th>Vendido</th>
+        <th>Costos y gastos</th>
+        <th>Ganancia</th>
+      </tr>
+    </thead>
+    <tbody id="tablaMeses"></tbody>
   </table>
 </section>
   <!-- Bancos -->
@@ -920,6 +990,8 @@
   <script src="js/conteo.js"></script>
   <script src="js/ganancia.js"></script>
   <script src="js/agenda.js"></script>
+  <script src="js/balance.js"></script>
+  <script src="js/reportes.js"></script>
   <script src="js/app.js"></script>
   
 </body>

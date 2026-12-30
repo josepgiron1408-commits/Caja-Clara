@@ -301,3 +301,7 @@ input[type="checkbox"] {
   padding: 10px;
   border-bottom: 1px solid #1e3d6b;
 }
+/* Balance y reportes: aire entre las tablas */
+table + h2, .reportes p + h2 {
+  margin-top: 25px;
+}
