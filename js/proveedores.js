@@ -151,7 +151,7 @@ formAbono.addEventListener("submit", function (evento) {
     origen: origen,
     tasa: tasa
   });
-  localStorage.setItem("abonosProveedores", JSON.stringify(abonosProveedores));
+  guardarDato("abonosProveedores", abonosProveedores);
 
   formAbono.reset();
   mostrarProveedores();
@@ -168,6 +168,6 @@ function deshacerAbono(i) {
     return;
   }
   abonosProveedores.splice(i, 1);
-  localStorage.setItem("abonosProveedores", JSON.stringify(abonosProveedores));
+  guardarDato("abonosProveedores", abonosProveedores);
   mostrarProveedores();
 }

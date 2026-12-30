@@ -972,3 +972,53 @@ table + h2, .reportes p + h2 {
     white-space: normal;
   }
 }
+/* Pantalla para entrar */
+.entrar {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(var(--degrade), var(--fondo));
+}
+
+.entrar form {
+  display: grid;
+  gap: 16px;
+  width: min(380px, 100%);
+}
+
+.boton-salir {
+  flex: none;
+  margin: 0 16px 20px;
+  background: transparent;
+  color: #eaf4ff;
+  border: 1px solid #3f6ca8;
+}
+
+.boton-salir:hover {
+  background: #154784;
+}
+
+.entrar {
+  align-content: center;
+  gap: 16px;
+}
+
+/* Aviso de datos nuevos */
+.aviso-nube {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px 10px 20px;
+  border-radius: 999px;
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  font-weight: 600;
+}

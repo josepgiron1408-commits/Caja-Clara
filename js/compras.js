@@ -39,7 +39,7 @@ function pagarCompra(pago, total, detalle, marca) {
       return null;
     }
     gasto[marca] = true;
-    localStorage.setItem("cajas", JSON.stringify(cajas));
+    guardarDato("cajas", cajas);
     return gasto.fecha;
   }
 
@@ -72,7 +72,7 @@ function devolverPago(origen, fecha, marca) {
     return false;
   }
   caja.movimientos.splice(posicion, 1);
-  localStorage.setItem("cajas", JSON.stringify(cajas));
+  guardarDato("cajas", cajas);
   mostrarEfectivo();
   return true;
 }
@@ -166,7 +166,7 @@ inputGanancia.value = gananciaGeneral;
 
 inputGananciaGeneral.addEventListener("input", function () {
   gananciaGeneral = Number(inputGananciaGeneral.value) || 100;
-  localStorage.setItem("gananciaGeneral", gananciaGeneral);
+  guardarDato("gananciaGeneral", gananciaGeneral);
   inputGanancia.value = gananciaGeneral;
 });
 
@@ -223,7 +223,7 @@ formCompra.addEventListener("submit", function (evento) {
     pago : pago,
     tasa: tasa
   });
-  localStorage.setItem("compras", JSON.stringify(compras));
+  guardarDato("compras", compras);
 
   anotarMovimiento(repuesto, cantidad, "Compra");
   guardar();
@@ -272,7 +272,7 @@ function anularCompra(i) {
   guardar();
 
   compras.splice(i, 1);
-  localStorage.setItem("compras", JSON.stringify(compras));
+  guardarDato("compras", compras);
   mostrarInventario();
   mostrarCompras();
   mostrarProveedores();

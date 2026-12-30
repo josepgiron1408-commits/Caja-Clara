@@ -151,7 +151,7 @@ function registrarVenta(repuesto, cantidad, precio, trabajo, pago,metodo) {
     porPagar: pago !== "",
     metodo: metodo
   });
-  localStorage.setItem("ventas", JSON.stringify(ventas));
+  guardarDato("ventas", ventas);
 
   // Si quedó por pagar, va a la cuenta del cliente
     if (pago !== "") {

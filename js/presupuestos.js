@@ -231,7 +231,7 @@ function disponibleDe(repuesto) {
 // Cambia el estado, guarda y redibuja
 function cambiarEstado(i, estado) {
   presupuestos[i].estado = estado;
-  localStorage.setItem("presupuestos", JSON.stringify(presupuestos));
+  guardarDato("presupuestos", presupuestos);
   guardar();
   mostrarInventario();
   mostrarPresupuestos();

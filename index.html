@@ -8,6 +8,27 @@
     <script src="js/tema.js"></script>
 </head>
 <body><!-- Menú lateral -->
+  <!-- Pantalla para entrar: tapa la app hasta que haya sesión -->
+<div id="pantallaEntrar" class="entrar">
+  <form id="formEntrar" class="tarjeta" hidden>
+    <h2>❄ Caja Clara</h2>
+    <label class="campo">Correo
+      <input type="email" id="entrarCorreo" autocomplete="username" required>
+    </label>
+    <label class="campo">Contraseña
+      <input type="password" id="entrarClave" autocomplete="current-password" required>
+    </label>
+    <p id="entrarError" class="texto-alerta" role="alert" hidden></p>
+    <button id="botonEntrar">Entrar</button>
+  </form>
+  <p id="entrarCargando" hidden>Cargando tus datos...</p>
+  <button type="button" id="botonReintentar" hidden>Intentar de nuevo</button>
+</div>
+<!-- Aviso cuando otra persona guardó algo -->
+<div id="avisoNube" class="aviso-nube" role="status" hidden>
+  Hay datos nuevos.
+  <button type="button" id="botonActualizar">Actualizar</button>
+</div>
 <aside class="lateral">
   <div class="logo">❄ Caja Clara</div>
 
@@ -84,7 +105,7 @@
       Configuración
     </button>
   </nav>
-
+  <button type="button" id="botonSalir" class="boton-salir">Cerrar sesión</button>
   <!-- La montaña y las olas -->
   <svg class="montana" viewBox="0 0 256 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path fill="#14509a" d="M0 118L38 74l24 26 46-60 42 56 32-30 74 68v66H0z"/>
@@ -1368,6 +1389,7 @@
 </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/nube.js"></script>
+  <script src="js/sesion.js"></script>
   <script src="js/datos.js"></script>
   <script src="js/tasa.js"></script>
   <script src="js/inventario.js"></script>

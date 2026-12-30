@@ -2,9 +2,13 @@
 const inputTasa = document.getElementById("tasa");
 inputTasa.value = tasa || "";
 
-// Cuando cambia la tasa, la guardamos y redibujamos
+// Cuando cambia la tasa, redibujamos
 inputTasa.addEventListener("input", function () {
   tasa = Number(inputTasa.value) || 0;
-  localStorage.setItem("tasa", tasa);
   mostrarInventario();
+});
+
+// Al terminar de escribirla, la guardamos
+inputTasa.addEventListener("change", function () {
+  guardarDato("tasa", tasa);
 });

@@ -3,7 +3,7 @@ const tablaGarantias = document.getElementById("tablaGarantias");
 const tablaReclamos = document.getElementById("tablaReclamos");
 
 function guardarReclamos() {
-  localStorage.setItem("reclamos", JSON.stringify(reclamos));
+  guardarDato("reclamos", reclamos);
 }
 
 // Hasta qué día vale la garantía de algo vendido en una fecha

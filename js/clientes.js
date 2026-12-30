@@ -7,7 +7,7 @@ const tablaClientes = document.getElementById("tablaClientes");
 const tablaMovimientos = document.getElementById("tablaMovimientos");
 
 function guardarClientes() {
-  localStorage.setItem("clientes", JSON.stringify(clientes));
+  guardarDato("clientes", clientes);
 }
 
 // Lo que debe un cliente: suma las deudas y resta los abonos

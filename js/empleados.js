@@ -5,7 +5,7 @@ const tablaEmpleados = document.getElementById("tablaEmpleados");
 let empleadoEditando = null;
 
 function guardarEmpleados() {
-  localStorage.setItem("empleados", JSON.stringify(empleados));
+  guardarDato("empleados", empleados);
 }
 
 // Dibuja la lista de empleados

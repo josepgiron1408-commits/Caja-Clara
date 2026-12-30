@@ -86,7 +86,7 @@ formFondo.addEventListener("submit", function (evento) {
   caja.fondoUsd = Number(document.getElementById("fondoUsd").value);
   caja.fondoBs = Number(document.getElementById("fondoBs").value);
 
-  localStorage.setItem("cajas", JSON.stringify(cajas));
+  guardarDato("cajas", cajas);
   mostrarEfectivo();
   formFondo.reset();
 });
@@ -141,7 +141,7 @@ if (cajaDeHoy().movimientos[i].compra) {
     return;
   }
   cajaDeHoy().movimientos.splice(i, 1);
-  localStorage.setItem("cajas", JSON.stringify(cajas));
+  guardarDato("cajas", cajas);
   mostrarEfectivo();
 }
 
@@ -172,7 +172,7 @@ function anotarSalidaCaja(tipo, moneda, monto, detalle, programado) {
     tasa: tasa
   };
   caja.movimientos.push(movimiento);
-  localStorage.setItem("cajas", JSON.stringify(cajas));
+  guardarDato("cajas", cajas);
   mostrarEfectivo();
   return movimiento;
 }
@@ -259,7 +259,7 @@ formCierre.addEventListener("submit", function (evento) {
     contadoBs: Number(document.getElementById("contadoBs").value)
   };
 
-  localStorage.setItem("cajas", JSON.stringify(cajas));
+  guardarDato("cajas", cajas);
   mostrarEfectivo();
   formCierre.reset();
 });
@@ -270,7 +270,7 @@ document.getElementById("reabrirCaja").addEventListener("click", function () {
     return;
   }
   delete cajaDeHoy().cierre;
-  localStorage.setItem("cajas", JSON.stringify(cajas));
+  guardarDato("cajas", cajas);
   mostrarEfectivo();
 });
 

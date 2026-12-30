@@ -31,7 +31,7 @@ const DIAS_GARANTIA = 30;
 
 // Guarda el inventario y actualiza la lista de ventas
 function guardar() {
-  localStorage.setItem("inventario", JSON.stringify(inventario));
+  guardarDato("inventario", inventario);
   llenarSelect();
   llenarSelectCompra();
   llenarSelectSalida();

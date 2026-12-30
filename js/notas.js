@@ -66,9 +66,9 @@ function sumarNota() {
 
 // Guarda las tres listas que cambia una nota
 function guardarNotas() {
-  localStorage.setItem("notas", JSON.stringify(notas));
-  localStorage.setItem("ventas", JSON.stringify(ventas));
-  localStorage.setItem("servicios", JSON.stringify(servicios));
+  guardarDato("notas", notas);
+  guardarDato("ventas", ventas);
+  guardarDato("servicios", servicios);
 }
 
 // Crear la nota

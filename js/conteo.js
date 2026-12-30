@@ -167,7 +167,7 @@ document.getElementById("guardarConteo").addEventListener("click", function () {
       };
     })
   });
-  localStorage.setItem("conteos", JSON.stringify(conteos));
+  guardarDato("conteos", conteos);
 
   // El stock pasa a ser lo que contaste, y queda anotado en movimientos
   lineas.forEach(function (linea) {

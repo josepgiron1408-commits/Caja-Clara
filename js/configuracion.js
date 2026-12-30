@@ -18,6 +18,6 @@ formNegocio.addEventListener("submit", function (evento) {
   negocio.rif = negocioRif.value.trim();
   negocio.direccion = negocioDireccion.value.trim();
   negocio.telefono = negocioTelefono.value.trim();
-  localStorage.setItem("negocio", JSON.stringify(negocio));
+  guardarDato("negocio", negocio);
   alert("Datos guardados");
 });

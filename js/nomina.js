@@ -213,7 +213,7 @@ function registrarNomina(i, monto, tipo) {
     origen: origen,
     tasa: tasa
   });
-  localStorage.setItem("nominas", JSON.stringify(nominas));
+  guardarDato("nominas", nominas);
   mostrarNomina();
 }
 
@@ -229,7 +229,7 @@ function deshacerNomina(i) {
   }
 
   nominas.splice(i, 1);
-  localStorage.setItem("nominas", JSON.stringify(nominas));
+  guardarDato("nominas", nominas);
   mostrarNomina();
 }
 

@@ -7,7 +7,7 @@ const FRECUENCIAS = { 1: "Cada mes", 2: "Cada 2 meses", 3: "Cada 3 meses", 6: "C
 let contratoEditando = null;
 
 function guardarContratos() {
-  localStorage.setItem("contratos", JSON.stringify(contratos));
+  guardarDato("contratos", contratos);
 }
 
 // Suma meses a una fecha. Si el mes es más corto, usa su último día:

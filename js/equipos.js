@@ -8,7 +8,7 @@ let equipoEditando = null;
 let equipoEnMantenimiento = null;
 
 function guardarEquipos() {
-  localStorage.setItem("equipos", JSON.stringify(equipos));
+  guardarDato("equipos", equipos);
 }
 
 // Lista de empleados para elegir quién tiene el equipo

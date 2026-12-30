@@ -66,14 +66,14 @@ inputRespaldo.addEventListener("change", async function () {
   }
 
     ["inventario", "ventas", "servicios", "compras", "salidas", "clientes", "movimientos", "presupuestos","cajas","gastos","abonosProveedores","bancos","empleados","nominas","reclamos","notas","conteos","agenda","contratos","seguimientos","equipos","asistencias","ausencias"].forEach(function (nombre) {
-    localStorage.setItem(nombre, JSON.stringify(datos[nombre] || []));
+    guardarDato(nombre, datos[nombre] || []);
   });
-  localStorage.setItem("tasa", datos.tasa || 0);
-  localStorage.setItem("gananciaGeneral", datos.gananciaGeneral || 100);
+  guardarDato("tasa", datos.tasa || 0);
+  guardarDato("gananciaGeneral", datos.gananciaGeneral || 100);
 
   if (datos.negocio) {
-  localStorage.setItem("negocio", JSON.stringify(datos.negocio));
-}
-
+  guardarDato("negocio", datos.negocio);
+} 
+  await subirPendientes();
   location.reload();
 });

@@ -13,7 +13,7 @@ let agendaPresupuesto = null;
 let trabajoEnCurso = null;
 
 function guardarAgenda() {
-  localStorage.setItem("agenda", JSON.stringify(agenda));
+  guardarDato("agenda", agenda);
 }
 
 // ¿Todavía falta hacerlo?

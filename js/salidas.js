@@ -19,7 +19,7 @@ function llenarSelectSalida() {
 }
 
 function guardarSalidas() {
-  localStorage.setItem("salidas", JSON.stringify(salidas));
+  guardarDato("salidas", salidas);
 }
 
 // Cuántos faltan por volver de un préstamo

@@ -48,7 +48,7 @@ function registrarServicio(descripcion, cliente, total, pago, metodo,elegidos) {
     tecnicos: repartirComision(total, elegidos)
   });
 
-  localStorage.setItem("servicios", JSON.stringify(servicios));
+  guardarDato("servicios", servicios);
 
   // Si quedó por pagar, va a la cuenta del cliente
     if (pago !== "") {

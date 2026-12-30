@@ -5,7 +5,7 @@ function guardarGastos() {
   gastos.sort(function (a, b) {
     return a.vence.localeCompare(b.vence);
   });
-  localStorage.setItem("gastos", JSON.stringify(gastos));
+  guardarDato("gastos", gastos);
 }
 
 // Cuántos días faltan para una fecha (negativo si ya pasó)

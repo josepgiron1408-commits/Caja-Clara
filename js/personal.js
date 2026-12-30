@@ -43,7 +43,7 @@ function marcarDia(i, dia, estado) {
     // Guardamos los días de trabajo de hoy: si cambian, las faltas viejas no
     asistencias.push({ dia: dia, empleado: i, estado: estado, dias: diasDeTrabajo() });
   }
-  localStorage.setItem("asistencias", JSON.stringify(asistencias));
+  guardarDato("asistencias", asistencias);
 }
 
 function cambiarDia(i, estado) {
@@ -123,7 +123,7 @@ formAusencia.addEventListener("submit", function (evento) {
     hasta: hasta,
     nota: document.getElementById("ausenciaNota").value.trim()
   });
-  localStorage.setItem("ausencias", JSON.stringify(ausencias));
+  guardarDato("ausencias", ausencias);
   formAusencia.reset();
   mostrarPersonal();
 });
@@ -151,7 +151,7 @@ function eliminarAusencia(i) {
     return;
   }
   ausencias.splice(i, 1);
-  localStorage.setItem("ausencias", JSON.stringify(ausencias));
+  guardarDato("ausencias", ausencias);
   mostrarPersonal();
 }
 
@@ -258,7 +258,7 @@ diasSemana.addEventListener("change", function () {
     return;
   }
   negocio.diasSemana = dias;
-  localStorage.setItem("negocio", JSON.stringify(negocio));
+  guardarDato("negocio", negocio);
 });
 
 asistenciaDia.value = diaDeHoy();

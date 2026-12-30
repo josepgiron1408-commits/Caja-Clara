@@ -9,7 +9,7 @@ function anotarMovimiento(repuesto, cantidad, motivo, detalle) {
     detalle: detalle || "",
     quedan: repuesto.cantidad
   });
-  localStorage.setItem("movimientos", JSON.stringify(movimientos));
+  guardarDato("movimientos", movimientos);
   mostrarHistorial();
 }
 

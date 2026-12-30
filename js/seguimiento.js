@@ -9,7 +9,7 @@ const MOTIVOS = ["Precio", "Demora", "Compró en otro lado", "Ya no lo necesita"
 let llamando = null;
 
 function guardarSeguimientos() {
-  localStorage.setItem("seguimientos", JSON.stringify(seguimientos));
+  guardarDato("seguimientos", seguimientos);
 }
 
 // Suma días a una fecha

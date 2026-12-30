@@ -6,7 +6,7 @@ const tablaBancos = document.getElementById("tablaBancos");
 const tablaMovBanco = document.getElementById("tablaMovBanco");
 
 function guardarBancos() {
-  localStorage.setItem("bancos", JSON.stringify(bancos));
+  guardarDato("bancos", bancos);
 }
 
 // Saldo de una cuenta: saldo inicial + depósitos - retiros - comisiones
