@@ -86,7 +86,9 @@ async function volverALaNube(error) {
   pendientes.clear();
   nubeLista = false;
 
-  if (error.message.includes("CONFLICTO")) {
+  if (error.message.includes("SIN_PERMISO")) {
+    alert("Tu usuario no tiene permiso para cambiar eso. No se guardó.");
+  } else if (error.message.includes("CONFLICTO")) {
     alert("Otra persona guardó cambios al mismo tiempo. Lo último que hiciste no se guardó: revísalo y repítelo.");
   } else {
     alert("No se pudo guardar lo último. Revisa tu internet y si quedó anotado; si no, repítelo.\n\n" + error.message);
@@ -98,7 +100,7 @@ async function volverALaNube(error) {
 
 // Pregunta qué listas tienen una versión más nueva que la nuestra
 async function buscarNuevas() {
-  const { data, error } = await nube.from("datos").select("nombre, version");
+  const { data, error } = await nube.rpc("leer_datos");
   if (error) {
     throw error;
   }
@@ -114,7 +116,7 @@ async function buscarNuevas() {
 
 // Descarga esas listas y abre la app de nuevo con ellas
 async function traer(nombres) {
-  const { data, error } = await nube.from("datos").select("nombre, version, valor").in("nombre", nombres);
+  const { data, error } = await nube.rpc("leer_datos", { pedidos: nombres });
   if (error) {
     throw error;
   }
@@ -135,12 +137,26 @@ async function abrirNube() {
   if (perfil.error) {
     throw perfil.error;
   }
-  if (!perfil.data || perfil.data.rol !== "dueño") {
+  if (!perfil.data) {
     throw new Error("Tu usuario todavía no tiene permiso");
   }
 
+  // Si cambió tu rol, la copia de este navegador ya no sirve: se baja de nuevo
+  const rol = perfil.data.rol;
+  const rolAnterior = localStorage.getItem("rol");
+  if (rolAnterior !== null && rolAnterior !== rol) {
+    borrarCopia();
+    location.reload();
+    return false;
+  }
+  localStorage.setItem("rol", rol);
+  prepararPantalla(rol);
+
   const nuevas = await buscarNuevas();
 
+  if (nuevas.vacia && rol !== "dueño") {
+    throw new Error("El dueño todavía no ha subido los datos");
+  }
   if (nuevas.vacia) {
     await subirPrimeraVez();
   } else if (nuevas.nombres.length > 0) {
@@ -152,6 +168,17 @@ async function abrirNube() {
   subirPendientes();
   escucharCambios();
   return true;
+}
+
+// style.css esconde lo del dueño cuando el rol es "empleado"
+function prepararPantalla(rol) {
+  document.documentElement.dataset.rol = rol;
+
+  // Si quedó abierta una sección que no puede ver, vuelve a Inicio
+  const abierta = document.querySelector("nav button.activo");
+  if (!abierta || getComputedStyle(abierta).display === "none") {
+    irA("inicio");
+  }
 }
 
 // La nube está vacía: subimos lo que hay en este navegador
@@ -245,7 +272,7 @@ function borrarCopia() {
   if (Object.keys(versiones).length === 0) {
     return;
   }
-  NOMBRES.concat("versiones").forEach(function (nombre) {
+  NOMBRES.concat("versiones", "rol").forEach(function (nombre) {
     localStorage.removeItem(nombre);
   });
 }

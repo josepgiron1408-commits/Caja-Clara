@@ -9,6 +9,13 @@ botonReintentar.addEventListener("click", function () {
   location.reload();
 });
 
+const botonOtroUsuario = document.getElementById("botonOtroUsuario");
+
+// Hace lo mismo que el botón "Cerrar sesión" del menú
+botonOtroUsuario.addEventListener("click", function () {
+  document.getElementById("botonSalir").click();
+});
+
 // Al abrir: si ya hay sesión mostramos la app; si no, el formulario
 async function revisarSesion() {
   const { data } = await nube.auth.getSession();
@@ -25,6 +32,7 @@ async function revisarSesion() {
   } catch (error) {
     entrarCargando.textContent = "No se pudo abrir: " + error.message;
     botonReintentar.hidden = false;
+    botonOtroUsuario.hidden = false;
   }
 }
 
