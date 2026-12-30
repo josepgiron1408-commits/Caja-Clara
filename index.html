@@ -7,40 +7,99 @@
   <link rel="stylesheet" href="style.css">
     <script src="js/tema.js"></script>
 </head>
-<body>
+<body><!-- Menú lateral -->
+<aside class="lateral">
+  <div class="logo">❄ Caja Clara</div>
+
+  <nav aria-label="Menú principal">
+    <button data-ir="inicio">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>
+      Inicio
+    </button>
+
+    <details name="menu">
+      <summary>
+        <svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13zM8.5 8a3.5 3.5 0 0 1 7 0"/></svg>
+        Vender
+      </summary>
+      <button data-ir="ventas">Ventas</button>
+      <button data-ir="presupuestos">Presupuestos</button>
+      <button data-ir="notas">Notas</button>
+      <button data-ir="seguimiento">Seguimiento</button>
+      <button data-ir="clientes">Clientes</button>
+    </details>
+
+    <details name="menu">
+      <summary>
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>
+        Trabajos
+      </summary>
+      <button data-ir="agenda">Agenda</button>
+      <button data-ir="servicios">Servicios</button>
+      <button data-ir="contratos">Contratos</button>
+      <button data-ir="garantias">Garantías</button>
+    </details>
+
+    <details name="menu">
+      <summary>
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+        Inventario
+      </summary>
+      <button data-ir="inventario">Repuestos</button>
+      <button data-ir="conteo">Conteo</button>
+      <button data-ir="compras">Compras</button>
+      <button data-ir="proveedores">Proveedores</button>
+      <button data-ir="salidas">Salidas</button>
+    </details>
+
+    <details name="menu">
+      <summary>
+        <svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M16 15h2"/></svg>
+        Dinero
+      </summary>
+      <button data-ir="caja">Caja</button>
+      <button data-ir="bancos">Bancos</button>
+      <button data-ir="gastos">Gastos</button>
+      <button data-ir="ganancia">Ganancia</button>
+      <button data-ir="balance">Balance</button>
+      <button data-ir="reportes">Reportes</button>
+    </details>
+
+    <details name="menu">
+      <summary>
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.2.8 3.5 2.7 3.5 5.5"/></svg>
+        Equipo
+      </summary>
+      <button data-ir="empleados">Empleados</button>
+      <button data-ir="personal">Personal</button>
+      <button data-ir="equipos">Vehículos y herramientas</button>
+    </details>
+
+    <button data-ir="historial">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      Historial
+    </button>
+    <button data-ir="configuracion">
+      <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      Configuración
+    </button>
+  </nav>
+
+  <!-- La montaña y las olas -->
+  <svg class="montana" viewBox="0 0 256 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#14509a" d="M0 118L38 74l24 26 46-60 42 56 32-30 74 68v66H0z"/>
+    <path fill="#ddf0ff" d="M108 40L90 64l12-4 8 12 10-14 8 9zM182 66l-12 12 10-2 6 8 10-5z"/>
+    <path fill="#0f4284" d="M0 150l54-38 42 34 50-30 58 40 52-28v72H0z"/>
+    <path fill="#1d6bc2" d="M0 172c50-16 90 16 140 0s80-12 116 4v24H0z"/>
+    <path fill="#ddf0ff" d="M0 184c60-12 100 14 156 0s74-6 100 4v12H0z"/>
+  </svg>
+</aside>
+
+<!-- Arriba: el nombre de la sección abierta y el botón de estilo -->
 <header>
-    <h1>❄ Caja Clara</h1>
-    <p>Control de inventario</p>
-        <button type="button" id="botonTema">☾ Modo oscuro</button>
+  <h1 id="tituloSeccion">Inicio</h1>
+  <button type="button" id="botonTema">☾ Modo oscuro</button>
 </header>
-<nav>
-  <button data-ir="inicio">Inicio</button>
-  <button data-ir="inventario">Inventario</button>
-  <button data-ir="conteo">Conteo</button>
-  <button data-ir="compras">Compras</button>
-  <button data-ir="ventas">Ventas</button>
-  <button data-ir="salidas">Salidas</button>
-  <button data-ir="agenda">Agenda</button>
-  <button data-ir="contratos">Contratos</button>
-  <button data-ir="servicios">Servicios</button>
-  <button data-ir="presupuestos">Presupuestos</button>
-  <button data-ir="seguimiento">Seguimiento</button>
-  <button data-ir="clientes">Clientes</button>
-  <button data-ir="proveedores">Proveedores</button>
-  <button data-ir="caja">Caja</button>
-  <button data-ir="gastos">Gastos</button>
-  <button data-ir="bancos">Bancos</button>
-  <button data-ir="personal">Personal</button>
-  <button data-ir="empleados">Empleados</button>
-  <button data-ir="garantias">Garantías</button>
-  <button data-ir="notas">Notas</button>
-  <button data-ir="ganancia">Ganancia</button>
-  <button data-ir="balance">Balance</button>
-  <button data-ir="reportes">Reportes</button>
-  <button data-ir="equipos">Equipos</button>
-  <button data-ir="historial">Historial</button>
-  <button data-ir="configuracion">Configuración</button>
-</nav>
 <main>
     <!-- Garantías -->
 <section class="tarjeta" data-seccion="garantias">

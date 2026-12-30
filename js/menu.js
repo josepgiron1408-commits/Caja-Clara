@@ -1,5 +1,6 @@
 const botonesMenu = document.querySelectorAll("nav button");
 const secciones = document.querySelectorAll("main section");
+const tituloSeccion = document.getElementById("tituloSeccion");
 
 // Muestra solo las tarjetas de una sección y esconde las demás
 function irA(nombre) {
@@ -9,7 +10,17 @@ function irA(nombre) {
 
   // Pinta el botón de la sección abierta
   botonesMenu.forEach(function (boton) {
-    boton.classList.toggle("activo", boton.dataset.ir === nombre);
+    const esEste = boton.dataset.ir === nombre;
+    boton.classList.toggle("activo", esEste);
+
+    if (esEste) {
+      // Escribe su nombre arriba y abre el grupo donde está
+      tituloSeccion.textContent = boton.textContent.trim();
+      const grupo = boton.closest("details");
+      if (grupo) {
+        grupo.open = true;
+      }
+    }
   });
 
   localStorage.setItem("seccion", nombre);
@@ -19,6 +30,7 @@ function irA(nombre) {
 botonesMenu.forEach(function (boton) {
   boton.addEventListener("click", function () {
     irA(boton.dataset.ir);
+    window.scrollTo(0, 0);
   });
 });
 

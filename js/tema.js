@@ -1,31 +1,38 @@
-// Estilo claro u oscuro.
-// Este archivo va en el <head>, para que la página ya nazca con su color.
+const botonesMenu = document.querySelectorAll("nav button");
+const secciones = document.querySelectorAll("main section");
+const tituloSeccion = document.getElementById("tituloSeccion");
 
-// Pone el estilo: "claro" u "oscuro"
-function ponerTema(tema) {
-  document.documentElement.dataset.tema = tema;
-  localStorage.setItem("tema", tema);
-}
-
-// La primera vez abre en claro. Después, en el último que usaste
-ponerTema(localStorage.getItem("tema") || "claro");
-
-// El botón todavía no existe cuando se lee este archivo:
-// esperamos a que la página termine de cargar
-document.addEventListener("DOMContentLoaded", function () {
-  const botonTema = document.getElementById("botonTema");
-
-  // El botón dice a qué estilo vas a cambiar
-  function escribirBoton() {
-    const esOscuro = document.documentElement.dataset.tema === "oscuro";
-    botonTema.textContent = esOscuro ? "☀ Modo claro" : "☾ Modo oscuro";
-  }
-
-  botonTema.addEventListener("click", function () {
-    const esOscuro = document.documentElement.dataset.tema === "oscuro";
-    ponerTema(esOscuro ? "claro" : "oscuro");
-    escribirBoton();
+// Muestra solo las tarjetas de una sección y esconde las demás
+function irA(nombre) {
+  secciones.forEach(function (seccion) {
+    seccion.hidden = seccion.dataset.seccion !== nombre;
   });
 
-  escribirBoton();
+  // Pinta el botón de la sección abierta
+  botonesMenu.forEach(function (boton) {
+    const esEste = boton.dataset.ir === nombre;
+    boton.classList.toggle("activo", esEste);
+
+    if (esEste) {
+      // Escribe su nombre arriba y abre el grupo donde está
+      tituloSeccion.textContent = boton.textContent.trim();
+      const grupo = boton.closest("details");
+      if (grupo) {
+        grupo.open = true;
+      }
+    }
+  });
+
+  localStorage.setItem("seccion", nombre);
+}
+
+// Cada botón abre su sección
+botonesMenu.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    irA(boton.dataset.ir);
+    window.scrollTo(0, 0);
+  });
 });
+
+// Al abrir, volvemos a la última sección usada
+irA(localStorage.getItem("seccion") || "inicio");
