@@ -16,6 +16,19 @@ botonOtroUsuario.addEventListener("click", function () {
   document.getElementById("botonSalir").click();
 });
 
+const botonMostrar = document.getElementById("botonMostrar");
+const entrarClave = document.getElementById("entrarClave");
+
+// Muestra u oculta la contraseña
+function verClave(visible) {
+  entrarClave.type = visible ? "text" : "password";
+  botonMostrar.textContent = visible ? "Ocultar" : "Mostrar";
+}
+
+botonMostrar.addEventListener("click", function () {
+  verClave(entrarClave.type === "password");
+});
+
 // Al abrir: si ya hay sesión mostramos la app; si no, el formulario
 async function revisarSesion() {
   const { data } = await nube.auth.getSession();
@@ -58,6 +71,7 @@ formEntrar.addEventListener("submit", async function (evento) {
   }
 
   formEntrar.reset();
+  verClave(false); // queda oculta para la próxima vez
   revisarSesion();
 });
 

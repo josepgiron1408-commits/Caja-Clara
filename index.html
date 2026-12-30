@@ -10,20 +10,41 @@
 <body><!-- Menú lateral -->
   <!-- Pantalla para entrar: tapa la app hasta que haya sesión -->
 <div id="pantallaEntrar" class="entrar">
-  <form id="formEntrar" class="tarjeta" hidden>
-    <h2>❄ Caja Clara</h2>
-    <label class="campo">Correo
-      <input type="email" id="entrarCorreo" autocomplete="username" required>
-    </label>
-    <label class="campo">Contraseña
-      <input type="password" id="entrarClave" autocomplete="current-password" required>
-    </label>
-    <p id="entrarError" class="texto-alerta" role="alert" hidden></p>
-    <button id="botonEntrar">Entrar</button>
-  </form>
-  <p id="entrarCargando" hidden>Cargando tus datos...</p>
-  <button type="button" id="botonReintentar" hidden>Intentar de nuevo</button>
-  <button type="button" id="botonOtroUsuario" hidden>Entrar con otro usuario</button>
+  <!-- La montaña -->
+  <div class="entrar-paisaje">
+    <p class="entrar-marca">❄ Caja Clara</p>
+    <p class="entrar-frase">Ventas, inventario y caja en un solo lugar.</p>
+    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#14509a" d="M0 330L90 236l60 56 112-142 94 120L470 96l126 172 72-72 132 134v170H0z"/>
+      <path fill="#ddf0ff" d="M262 150l-40 51 24-7 16 22 20-26 20 11zM470 96l-52 80 28-10 20 28 26-34 38 18zM668 196l-28 28 20-5 12 17 22-14z"/>
+      <path fill="#0f4284" d="M0 392l120-74 116 66 136-82 148 90 120-62 160 68v102H0z"/>
+      <path fill="#1d6bc2" d="M0 432c130-36 240 30 390-2s250-32 410 6v64H0z"/>
+      <path fill="#ddf0ff" d="M0 462c160-26 290 26 450-4s240-14 350 10v32H0z"/>
+    </svg>
+  </div>
+
+  <!-- El formulario -->
+  <div class="entrar-lado">
+    <form id="formEntrar" hidden>
+      <h2>Hola de nuevo</h2>
+      <p class="suave">Entra con tu correo para abrir tu negocio.</p>
+      <label class="campo">Correo
+        <input type="email" id="entrarCorreo" autocomplete="username" required>
+      </label>
+      <div class="campo">
+        <label for="entrarClave">Contraseña</label>
+        <div class="entrar-clave">
+          <input type="password" id="entrarClave" autocomplete="current-password" required>
+          <button type="button" id="botonMostrar">Mostrar</button>
+        </div>
+      </div>
+      <p id="entrarError" class="texto-alerta" role="alert" hidden></p>
+      <button id="botonEntrar">Entrar</button>
+    </form>
+    <p id="entrarCargando" hidden>Cargando tus datos...</p>
+    <button type="button" id="botonReintentar" hidden>Intentar de nuevo</button>
+    <button type="button" id="botonOtroUsuario" hidden>Entrar con otro usuario</button>
+  </div>
 </div>
 <!-- Aviso cuando otra persona guardó algo -->
 <div id="avisoNube" class="aviso-nube" role="status" hidden>

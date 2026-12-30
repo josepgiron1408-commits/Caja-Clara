@@ -972,23 +972,7 @@ table + h2, .reportes p + h2 {
     white-space: normal;
   }
 }
-/* Pantalla para entrar */
-.entrar {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: linear-gradient(var(--degrade), var(--fondo));
-}
-
-.entrar form {
-  display: grid;
-  gap: 16px;
-  width: min(380px, 100%);
-}
-
+/* Botón para cerrar sesión */
 .boton-salir {
   flex: none;
   margin: 0 16px 20px;
@@ -1001,10 +985,6 @@ table + h2, .reportes p + h2 {
   background: #154784;
 }
 
-.entrar {
-  align-content: center;
-  gap: 16px;
-}
 
 /* Aviso de datos nuevos */
 .aviso-nube {
@@ -1032,4 +1012,116 @@ table + h2, .reportes p + h2 {
   .tarjeta:has(#inicioGanancia), .tarjeta:has(#tasa), .bloque-hoy:has(#listaAvisos)
 ) {
   display: none !important;
+}
+/* Pantalla para entrar: la montaña a la izquierda y el formulario a la derecha */
+.entrar {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  overflow-y: auto;
+  background: linear-gradient(var(--degrade), var(--fondo) 320px);
+}
+
+.entrar-paisaje {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 56px;
+  border-radius: 0 44px 44px 0;
+  background: linear-gradient(#0b3a78, #0a2c5e 45%, #08234b);
+  color: #eaf4ff;
+}
+
+.entrar-paisaje svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 58%;
+  overflow: visible;
+}
+
+.entrar-marca {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.entrar-frase {
+  max-width: 460px;
+  margin-top: 48px;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.entrar-lado {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  padding: 32px;
+}
+
+.entrar form {
+  display: grid;
+  gap: 18px;
+  width: min(380px, 100%);
+}
+
+.entrar h2 {
+  margin-bottom: -10px;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+#botonEntrar {
+  min-height: 52px;
+  font-size: 17px;
+}
+
+/* El botón "Mostrar" va dentro del campo */
+.entrar-clave {
+  position: relative;
+}
+
+.entrar-clave input {
+  padding-right: 100px;
+}
+
+#botonMostrar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--texto);
+  font-size: 14px;
+}
+
+/* En el teléfono la montaña va arriba */
+@media (max-width: 800px) {
+  .entrar {
+    display: block;
+  }
+
+  .entrar-paisaje {
+    height: 260px;
+    padding: 24px;
+    border-radius: 0 0 32px 32px;
+  }
+
+  .entrar-paisaje svg {
+    height: 180px;
+  }
+
+  .entrar-frase {
+    display: none;
+  }
+
+  .entrar h2 {
+    font-size: 30px;
+  }
 }
