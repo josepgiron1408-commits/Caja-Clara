@@ -282,3 +282,8 @@ input[type="checkbox"] {
   text-align: center;
   font-size: 13px;
 }
+/* Aviso del conteo en Inicio */
+.aviso-conteo {
+  padding: 10px;
+  margin-bottom: 15px;
+}

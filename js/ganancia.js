@@ -89,12 +89,14 @@ function calcularMes(mes) {
     banco: comisionesBanco(mes),
     garantias: sumarCon(delMes(reclamos, mes), function (reclamo) { return reclamo.costo; }),
     danos: sumarCon(danos, function (salida) { return (salida.costo || 0) * salida.cantidad; }),
+    // Al revés que en el conteo: positivo = faltó mercancía
+    conteo: -sumarCon(delMes(conteos, mes), function (conteo) { return valorConteo(conteo.lineas); }),
     sinCosto: ventasMes.filter(function (venta) { return !venta.costo; }).length
   };
 
   cuenta.entro = cuenta.ventas + cuenta.servicios;
   cuenta.salio = cuenta.costo + cuenta.gastos + cuenta.programados + cuenta.nomina
-    + cuenta.banco + cuenta.garantias + cuenta.danos;
+    + cuenta.banco + cuenta.garantias + cuenta.danos + cuenta.conteo;
   cuenta.ganancia = Number((cuenta.entro - cuenta.salio).toFixed(2));
   return cuenta;
 }
@@ -118,6 +120,7 @@ function mostrarGanancia() {
     + fila("Comisiones del banco", cuenta.banco, "-")
     + fila("Garantías", cuenta.garantias, "-")
     + fila("Daños", cuenta.danos, "-")
+    + fila("Diferencias del conteo", Math.abs(cuenta.conteo), cuenta.conteo < 0 ? "+" : "-")
     + `<tr><th>Total de costos y gastos</th><th>${textoMonto(cuenta.salio, "usd")}</th></tr>`;
 
   const perdio = cuenta.ganancia < 0;

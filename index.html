@@ -14,6 +14,7 @@
 <nav>
   <button data-ir="inicio">Inicio</button>
   <button data-ir="inventario">Inventario</button>
+    <button data-ir="conteo">Conteo</button>
   <button data-ir="compras">Compras</button>
   <button data-ir="ventas">Ventas</button>
   <button data-ir="salidas">Salidas</button>
@@ -193,6 +194,62 @@
   </table>
   <p id="resultadoMes" class="total"></p>
   <p id="avisoGanancia"></p>
+</section>
+  <!-- Conteo físico -->
+<section class="tarjeta" data-seccion="inicio">
+  <h2>Inventario físico</h2>
+  <p id="avisoConteo" class="aviso-conteo"></p>
+  <button onclick="irA('conteo')">Ir a Conteo</button>
+</section>
+
+<section class="tarjeta" data-seccion="conteo">
+  <h2>Contar el inventario</h2>
+  <p><label>Categoría: <select id="conteoCategoria"></select></label></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Repuesto</th>
+        <th>Categoría</th>
+        <th>Contado</th>
+      </tr>
+    </thead>
+    <tbody id="tablaConteo"></tbody>
+  </table>
+  <p class="total"><button id="revisarConteo">Ver diferencias</button></p>
+
+  <div id="resultadoConteo" hidden>
+    <h2>Diferencias</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Repuesto</th>
+          <th>App</th>
+          <th>Contado</th>
+          <th>Diferencia</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody id="tablaDiferencias"></tbody>
+    </table>
+    <p id="resumenConteo" class="total"></p>
+    <button id="guardarConteo">Guardar y corregir el stock</button>
+  </div>
+</section>
+
+<section class="tarjeta" data-seccion="conteo">
+  <h2>Conteos hechos</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Categoría</th>
+        <th>Contados</th>
+        <th>Con diferencia</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody id="tablaConteos"></tbody>
+  </table>
 </section>
   <!-- Bancos -->
 <section class="tarjeta" data-seccion="bancos">
@@ -823,6 +880,7 @@
   <script src="js/nomina.js"></script>
   <script src="js/garantias.js"></script>
   <script src="js/notas.js"></script>
+  <script src="js/conteo.js"></script>
   <script src="js/ganancia.js"></script>
   <script src="js/app.js"></script>
   
