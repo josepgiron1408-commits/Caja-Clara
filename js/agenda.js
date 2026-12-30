@@ -136,7 +136,10 @@ agendaCliente.addEventListener("change", function () {
 // Agendar un trabajo o guardar el cambio
 formAgenda.addEventListener("submit", function (evento) {
   evento.preventDefault();
-
+    // ¿Algún técnico está de vacaciones o de permiso ese día?
+  if (!tecnicosDisponibles(agendaDia.value, tecnicosElegidos("agendaTecnicos"))) {
+    return;
+  }
   const trabajo = {
     cliente: agendaCliente.value.trim(),
     telefono: agendaTelefono.value.trim(),

@@ -28,6 +28,25 @@ function comisionesDe(i, semana) {
   return suma;
 }
 
+// Faltas y descuento de un empleado en una semana
+function faltasDe(i, semana, sueldo) {
+  const faltas = asistencias.filter(function (asistencia) {
+    return asistencia.empleado === i && asistencia.estado === "Faltó"
+      && lunesDe(asistencia.dia) === semana;
+  });
+
+  let descuento = 0;
+  faltas.forEach(function (falta) {
+    descuento += sueldo / falta.dias;
+  });
+
+  // Nunca se descuenta más que el sueldo
+  return {
+    cantidad: faltas.length,
+    descuento: Number(Math.min(descuento, sueldo).toFixed(2))
+  };
+}
+
 // Calcula lo que ganó, lo que ya se le pagó y lo que falta
 function cuentaNomina(i, semana) {
   const empleado = empleados[i];
@@ -47,11 +66,14 @@ function cuentaNomina(i, semana) {
   });
 
   const comisiones = comisionesDe(i, semana);
+  const faltas = faltasDe(i, semana, sueldo);
   return {
     sueldo: sueldo,
+    faltas: faltas.cantidad,
+    descuento: faltas.descuento,
     comisiones: comisiones,
     pagado: pagado,
-    falta: Number((sueldo + comisiones - pagado).toFixed(2))
+    falta: Number((sueldo - faltas.descuento + comisiones - pagado).toFixed(2))
   };
 }
 
@@ -88,7 +110,10 @@ function mostrarNomina() {
     const fila = document.createElement("tr");
     fila.innerHTML = `
       <td>${empleado.nombre}</td>
-      <td>${textoMonto(cuenta.sueldo, "usd")}</td>
+      <td>
+        ${textoMonto(cuenta.sueldo, "usd")}
+        <span class="precio-bs">${cuenta.descuento > 0 ? "- " + textoMonto(cuenta.descuento, "usd") + " por faltas: " + cuenta.faltas : ""}</span>
+      </td>
       <td>${textoMonto(cuenta.comisiones, "usd")}</td>
       <td>${textoMonto(cuenta.pagado, "usd")}</td>
       <td>${textoMonto(Math.max(cuenta.falta, 0), "usd")}</td>

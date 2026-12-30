@@ -55,7 +55,8 @@ formEmpleado.addEventListener("submit", function (evento) {
     empleados.push(empleado);
   } else {
     empleado.activo = empleados[empleadoEditando].activo;
-    empleados[empleadoEditando] = empleado;
+        // Conserva lo que no está en este formulario: la ficha
+    empleados[empleadoEditando] = Object.assign({}, empleados[empleadoEditando], empleado);
   }
 
   guardarEmpleados();

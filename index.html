@@ -28,6 +28,7 @@
   <button data-ir="caja">Caja</button>
   <button data-ir="gastos">Gastos</button>
   <button data-ir="bancos">Bancos</button>
+  <button data-ir="personal">Personal</button>
   <button data-ir="empleados">Empleados</button>
   <button data-ir="garantias">Garantías</button>
   <button data-ir="notas">Notas</button>
@@ -530,6 +531,83 @@
       </thead>
       <tbody id="tablaHistorialEquipo"></tbody>
     </table>
+  </div>
+</section>
+  <!-- Personal -->
+<section class="tarjeta" data-seccion="personal">
+  <h2>Asistencia</h2>
+  <p class="form-aire">
+    <label>Día: <input type="date" id="asistenciaDia"></label>
+    <button id="todosVinieron">Todos vinieron</button>
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Empleado</th>
+        <th>Cargo</th>
+        <th>Ese día</th>
+      </tr>
+    </thead>
+    <tbody id="tablaAsistencia"></tbody>
+  </table>
+  <p class="total">
+    <label>Días de trabajo por semana: <input type="number" id="diasSemana" class="input-tasa" min="1" max="7"></label>
+  </p>
+</section>
+
+<section class="tarjeta" data-seccion="personal">
+  <h2>Vacaciones y permisos</h2>
+  <form id="formAusencia" class="form-aire">
+    <select id="ausenciaEmpleado" required></select>
+    <select id="ausenciaTipo">
+      <option>Vacaciones</option>
+      <option>Permiso</option>
+    </select>
+    <label>Desde: <input type="date" id="ausenciaDesde" required></label>
+    <label>Hasta: <input type="date" id="ausenciaHasta" required></label>
+    <input type="text" id="ausenciaNota" placeholder="Nota (opcional)">
+    <button type="submit">Anotar</button>
+  </form>
+  <table>
+    <thead>
+      <tr>
+        <th>Empleado</th>
+        <th>Tipo</th>
+        <th>Desde</th>
+        <th>Hasta</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaAusencias"></tbody>
+  </table>
+</section>
+
+<section class="tarjeta" data-seccion="personal">
+  <h2>Resumen del mes</h2>
+  <p><label>Mes: <input type="month" id="personalMes"></label></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Empleado</th>
+        <th>Vino</th>
+        <th>Tarde</th>
+        <th>Faltas</th>
+        <th>Permisos</th>
+        <th>Vacaciones</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaPersonal"></tbody>
+  </table>
+  <div id="cajaFicha" hidden>
+    <h2 id="tituloFicha"></h2>
+    <form id="formFicha">
+      <label>Entró el: <input type="date" id="fichaEntrada"></label>
+      <input type="tel" id="fichaTelefono" placeholder="Teléfono">
+      <input type="text" id="fichaNota" placeholder="Nota del contrato">
+      <button type="submit">Guardar ficha</button>
+      <button type="button" id="salirFicha" class="btn-eliminar">No guardar</button>
+    </form>
   </div>
 </section>
   <!-- Bancos -->
@@ -1175,6 +1253,7 @@
   <script src="js/contratos.js"></script>
   <script src="js/seguimiento.js"></script>
   <script src="js/equipos.js"></script>
+  <script src="js/personal.js"></script>
   <script src="js/app.js"></script>
   
 </body>
