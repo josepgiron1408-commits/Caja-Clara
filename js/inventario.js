@@ -36,9 +36,11 @@ function mostrarInventario() {
         $${repuesto.precio.toFixed(2)}
         <span class="precio-bs">${enBolivares(repuesto.precio)}</span>
          ${repuesto.minimo ? `<span class="precio-bs">Mínimo $${repuesto.minimo.toFixed(2)}</span>` : ""}
+          ${textoMayor(repuesto)}
       </td>
       <td>
         <button class="btn-mini" onclick="cambiarMinimo(${i})">Mínimo</button>
+        <button class="btn-mini" onclick="cambiarMayor(${i})">Mayor</button>
         <button class="btn-eliminar" onclick="eliminar(${i})">Eliminar</button>
       </td>
     `;

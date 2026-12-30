@@ -17,7 +17,14 @@ function llenarSelect() {
 // Escribe el precio del repuesto elegido
 function ponerPrecioVenta() {
   const repuesto = inventario[Number(selectVenta.value)];
-  document.getElementById("ventaPrecio").value = repuesto ? repuesto.precio : "";
+    if (!repuesto) {
+    document.getElementById("ventaPrecio").value = "";
+    return;
+  }
+
+  // Al mayor, si el repuesto tiene ese precio; si no, al detal
+  const esMayor = document.getElementById("ventaLista").value === "Al mayor";
+  document.getElementById("ventaPrecio").value = esMayor && repuesto.mayor ? repuesto.mayor : repuesto.precio;
 }
 
 selectVenta.addEventListener("change", ponerPrecioVenta);
@@ -128,6 +135,10 @@ formVenta.addEventListener("submit", function (evento) {
   const precio = Number(document.getElementById("ventaPrecio").value);
   if (repuesto.minimo && precio < repuesto.minimo) {
     alert("El precio mínimo es $" + repuesto.minimo.toFixed(2));
+    return;
+  }
+    // Si es por pagar, revisamos el límite del cliente
+  if (!puedeFiar(document.getElementById("ventaPago").value, cantidad * precio)) {
     return;
   }
 

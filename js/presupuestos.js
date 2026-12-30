@@ -321,6 +321,9 @@ function terminar(i) {
       return cliente.nombre === presupuesto.cliente;
     });
   }
+   if (!puedeFiar(pago, total)) {
+    return;
+  }
 
   presupuesto.lineas.forEach(function (linea) {
     if (linea.tipo === "Mano de obra") {

@@ -78,6 +78,11 @@ formSalida.addEventListener("submit", function (evento) {
     alert("No hay suficiente stock. Quedan " + disponibleDe(repuesto));
     return;
   }
+    // Un repuesto para un servicio se cobra: revisamos el límite del cliente
+  if (selectMotivo.value === "Servicio" &&
+      !puedeFiar(selectSalidaPago.value, cantidad * repuesto.precio)) {
+    return;
+  }
 
   // La salida RESTA del inventario
   repuesto.cantidad -= cantidad;
@@ -155,6 +160,9 @@ function venderPrestamo(i) {
     + "\n(El pago se cambia en el formulario de arriba)";
 
   if (!confirm(pregunta)) {
+    return;
+  }
+    if (!puedeFiar(selectSalidaPago.value, pendiente * salida.precio)) {
     return;
   }
 

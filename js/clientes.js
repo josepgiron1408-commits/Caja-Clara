@@ -146,11 +146,16 @@ function mostrarClientes() {
     }
 
     const fila = document.createElement("tr");
+    fila.classList.toggle("vencido", pasoElLimite(cliente));
     fila.innerHTML = `
       <td>${cliente.nombre}</td>
       <td>${cliente.telefono || "-"}</td>
       <td>${textoSaldo(saldo)}</td>
       <td>${textoDesde(cliente)}</td>
+      <td>
+        ${cliente.limite ? textoMonto(cliente.limite, "usd") : "Sin límite"}
+        <button class="btn-mini" onclick="cambiarLimite(${i})">Cambiar</button>
+      </td>
       <td><button class="btn-mini" onclick="verCliente(${i})">Ver</button></td>
     `;
     tablaClientes.appendChild(fila);
@@ -231,7 +236,11 @@ formMovimiento.addEventListener("submit", function (evento) {
       movimiento.detalle = clientes[i].movimientos[movimiento.deuda].detalle;
     }
   }
-
+  // Una deuda anotada a mano también respeta el límite
+  if (movimiento.tipo === "Deuda" && !puedeFiar(i, movimiento.monto)) {
+    return;
+  }
+  
   clientes[i].movimientos.push(movimiento);
     // Un abono es dinero que entra; una deuda no
   if (movimiento.tipo === "Abono") {

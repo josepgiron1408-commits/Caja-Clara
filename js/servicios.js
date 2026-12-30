@@ -61,6 +61,13 @@ function registrarServicio(descripcion, cliente, total, pago, metodo,elegidos) {
 // Registrar un servicio (no toca el inventario)
 formServicio.addEventListener("submit", function (evento) {
   evento.preventDefault();
+  
+  // Si no se puede fiar, paramos todo: la agenda tampoco lo marca como hecho
+  if (!puedeFiar(document.getElementById("servicioPago").value,
+      Number(document.getElementById("servicioPrecio").value))) {
+    evento.stopImmediatePropagation();
+    return;
+  }
 
   registrarServicio(
     document.getElementById("servicioDescripcion").value,
