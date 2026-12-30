@@ -36,6 +36,9 @@ function calcularBalance() {
     prestados: sumarCon(salidas, function (salida) {
       return pendienteDe(salida) * (salida.costo || 0);
     }),
+    equipos: sumarCon(equipos, function (equipo) {
+      return equipo.estado === "Activo" ? equipo.valor : 0;
+    }),
     // Saldo positivo: el cliente nos debe
     clientes: sumarCon(saldos, function (saldo) { return Math.max(saldo, 0); })
   };
@@ -53,7 +56,8 @@ function calcularBalance() {
     adelantos: sumarCon(saldos, function (saldo) { return Math.max(-saldo, 0); })
   };
 
-  const totalTiene = tiene.caja + tiene.bancos + tiene.inventario + tiene.prestados + tiene.clientes;
+  const totalTiene = tiene.caja + tiene.bancos + tiene.inventario + tiene.prestados
+    + tiene.equipos + tiene.clientes;
   const totalDebe = debe.proveedores + debe.nomina + debe.gastos + debe.adelantos;
 
   return {
@@ -87,6 +91,7 @@ function mostrarBalance() {
     + filaBalance("Bancos", balance.tiene.bancos)
     + filaBalance("Inventario al costo", balance.tiene.inventario)
     + filaBalance("Repuestos prestados", balance.tiene.prestados)
+    + filaBalance("Vehículos y herramientas", balance.tiene.equipos)
     + filaBalance("Deudas de clientes", balance.tiene.clientes)
     + totalBalance("Total que tiene", balance.totalTiene);
 

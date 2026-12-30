@@ -151,7 +151,7 @@ function eliminarMovBanco(i) {
     return;
   }
     if (bancos[selectBanco.value].movimientos[i].pago) {
-    alert("Es un pago. Deshazlo desde Compras, Proveedores o Gastos o Empleados según corresponda.");
+      alert("Es un pago. Deshazlo desde Compras, Proveedores, Gastos, Empleados o Equipos.");
     return;
   }
   if (!confirm("¿Eliminar este movimiento?")) {

@@ -322,3 +322,17 @@ table + h2, .reportes p + h2 {
   padding: 10px;
   border-bottom: 1px solid #1e3d6b;
 }
+/* Equipos */
+.form-aire {
+  margin-bottom: 25px;
+}
+
+.lista-avisos {
+  list-style: none;
+  margin-bottom: 15px;
+}
+
+.lista-avisos li {
+  padding: 10px;
+  border-bottom: 1px solid #1e3d6b;
+}

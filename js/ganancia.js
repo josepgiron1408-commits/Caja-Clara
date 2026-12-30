@@ -40,7 +40,8 @@ function gastosDeCaja(mes) {
   let lista = [];
   cajas.forEach(function (caja) {
     lista = lista.concat(caja.movimientos.filter(function (mov) {
-      return mov.tipo === "Gasto" && !mov.compra && !mov.abono && !mov.nomina && !mov.programado;
+      return mov.tipo === "Gasto" && !mov.compra && !mov.abono && !mov.nomina && !mov.programado
+        && !mov.mantenimiento;
     }));
   });
   return sumarCon(delMes(lista, mes), function (mov) {
@@ -57,6 +58,15 @@ function gastosProgramados(mes) {
   return sumarCon(delMes(lista, mes), function (pago) {
     return aDolares(pago.monto, pago.moneda, pago.tasa);
   });
+}
+
+// Mantenimiento de vehículos y herramientas
+function mantenimientosDe(mes) {
+  let lista = [];
+  equipos.forEach(function (equipo) {
+    lista = lista.concat(equipo.mantenimientos);
+  });
+  return sumarCon(delMes(lista, mes), function (mantenimiento) { return mantenimiento.costo; });
 }
 
 // Comisiones que cobró el banco
@@ -85,6 +95,7 @@ function calcularMes(mes) {
     costo: sumarCon(ventasMes, function (venta) { return (venta.costo || 0) * venta.cantidad; }),
     gastos: gastosDeCaja(mes),
     programados: gastosProgramados(mes),
+    mantenimiento: mantenimientosDe(mes),
     nomina: sumarCon(delMes(nominas, mes), function (pago) { return pago.monto; }),
     banco: comisionesBanco(mes),
     garantias: sumarCon(delMes(reclamos, mes), function (reclamo) { return reclamo.costo; }),
@@ -96,7 +107,8 @@ function calcularMes(mes) {
 
   cuenta.entro = cuenta.ventas + cuenta.servicios;
   cuenta.salio = cuenta.costo + cuenta.gastos + cuenta.programados + cuenta.nomina
-    + cuenta.banco + cuenta.garantias + cuenta.danos + cuenta.conteo;
+    + cuenta.banco + cuenta.garantias + cuenta.danos + cuenta.conteo
+    + cuenta.mantenimiento;
   cuenta.ganancia = Number((cuenta.entro - cuenta.salio).toFixed(2));
   return cuenta;
 }
@@ -116,6 +128,7 @@ function mostrarGanancia() {
     + fila("Costo de los repuestos", cuenta.costo, "-")
     + fila("Gastos de caja", cuenta.gastos, "-")
     + fila("Gastos programados", cuenta.programados, "-")
+    + fila("Mantenimiento de equipos", cuenta.mantenimiento, "-")
     + fila("Nómina pagada", cuenta.nomina, "-")
     + fila("Comisiones del banco", cuenta.banco, "-")
     + fila("Garantías", cuenta.garantias, "-")

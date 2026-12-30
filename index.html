@@ -34,6 +34,7 @@
   <button data-ir="ganancia">Ganancia</button>
   <button data-ir="balance">Balance</button>
   <button data-ir="reportes">Reportes</button>
+  <button data-ir="equipos">Equipos</button>
   <button data-ir="historial">Historial</button>
   <button data-ir="configuracion">Configuración</button>
 </nav>
@@ -455,6 +456,81 @@
     <tbody id="tablaMotivos"></tbody>
   </table>
   <p id="totalSeguimiento" class="total"></p>
+</section>
+  <!-- Vehículos y herramientas -->
+<section class="tarjeta" data-seccion="inicio">
+  <h2>Mantenimiento de equipos</h2>
+  <p id="sinEquipos" class="aviso-conteo">No toca ningún mantenimiento esta semana.</p>
+  <ul id="listaEquipos" class="lista-avisos"></ul>
+  <button onclick="irA('equipos')">Ir a Equipos</button>
+</section>
+
+<section class="tarjeta" data-seccion="equipos">
+  <h2 id="tituloEquipo">Nuevo vehículo o herramienta</h2>
+  <form id="formEquipo" class="form-aire">
+    <input type="text" id="equipoNombre" placeholder="Nombre (ej: Camioneta, Taladro)" required>
+    <select id="equipoTipo">
+      <option>Herramienta</option>
+      <option>Vehículo</option>
+      <option>Otro equipo</option>
+    </select>
+    <input type="number" id="equipoValor" placeholder="¿Cuánto vale? ($)" min="0" step="0.01" required>
+    <select id="equipoMeses">
+      <option value="0">Sin mantenimiento</option>
+      <option value="1">Cada mes</option>
+      <option value="3">Cada 3 meses</option>
+      <option value="6">Cada 6 meses</option>
+      <option value="12">Cada año</option>
+    </select>
+    <label>Próximo: <input type="date" id="equipoProximo"></label>
+    <button type="submit" id="guardarEquipo">Agregar</button>
+    <button type="button" id="salirEquipo" class="btn-eliminar" hidden>No guardar</button>
+  </form>
+
+  <div id="cajaMantenimiento" hidden>
+    <h2 id="tituloMantenimiento"></h2>
+    <form id="formMantenimiento" class="form-aire">
+      <input type="text" id="mantenimientoDetalle" placeholder="¿Qué se hizo? (ej: cambio de aceite)" required>
+      <input type="number" id="mantenimientoCosto" placeholder="Costo ($)" min="0" step="0.01" required>
+      <select id="mantenimientoOrigen" class="select-origen">
+        <option value="Caja $">Caja en dólares</option>
+        <option value="Caja Bs">Caja en bolívares</option>
+        <option value="Dueño aparte">Dueño aparte</option>
+      </select>
+      <button type="submit">Guardar</button>
+      <button type="button" id="salirMantenimiento" class="btn-eliminar">No guardar</button>
+    </form>
+  </div>
+
+  <h2>Vehículos y herramientas</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Valor</th>
+        <th>Quién lo tiene</th>
+        <th>Mantenimiento</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaEquipos"></tbody>
+  </table>
+  <p id="totalEquipos" class="total"></p>
+
+  <div id="historialEquipo" hidden>
+    <h2 id="tituloHistorialEquipo"></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Detalle</th>
+          <th>Costo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tablaHistorialEquipo"></tbody>
+    </table>
+  </div>
 </section>
   <!-- Bancos -->
 <section class="tarjeta" data-seccion="bancos">
@@ -1098,6 +1174,7 @@
   <script src="js/precios.js"></script>
   <script src="js/contratos.js"></script>
   <script src="js/seguimiento.js"></script>
+  <script src="js/equipos.js"></script>
   <script src="js/app.js"></script>
   
 </body>
