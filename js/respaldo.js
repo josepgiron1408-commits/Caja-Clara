@@ -21,7 +21,8 @@ botonDescargar.addEventListener("click", function () {
     bancos: bancos,
     empleados: empleados,
     nominas: nominas,
-    reclamos: reclamos
+    reclamos: reclamos,
+    notas: notas,
   };
 
   const archivo = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
@@ -57,7 +58,7 @@ inputRespaldo.addEventListener("change", async function () {
     return;
   }
 
-    ["inventario", "ventas", "servicios", "compras", "salidas", "clientes", "movimientos", "presupuestos","cajas","gastos","abonosProveedores","bancos","empleados","nominas","reclamos"].forEach(function (nombre) {
+    ["inventario", "ventas", "servicios", "compras", "salidas", "clientes", "movimientos", "presupuestos","cajas","gastos","abonosProveedores","bancos","empleados","nominas","reclamos","notas"].forEach(function (nombre) {
     localStorage.setItem(nombre, JSON.stringify(datos[nombre] || []));
   });
   localStorage.setItem("tasa", datos.tasa || 0);

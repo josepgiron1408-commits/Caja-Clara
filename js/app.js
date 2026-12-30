@@ -13,3 +13,4 @@ mostrarGastos();
 mostrarProveedores();
 mostrarBancos();
 mostrarEmpleados();
+mostrarNotas();

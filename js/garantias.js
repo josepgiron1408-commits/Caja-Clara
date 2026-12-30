@@ -22,7 +22,7 @@ function listaGarantias() {
       nombre: venta.nombre,
       cantidad: venta.cantidad,
       detalle: venta.cantidad + " x " + venta.nombre + (venta.trabajo ? " (" + venta.trabajo + ")" : ""),
-      cliente: ""
+      cliente:venta.cliente || ""
     };
   });
 

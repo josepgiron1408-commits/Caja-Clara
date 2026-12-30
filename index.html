@@ -26,6 +26,7 @@
   <button data-ir="bancos">Bancos</button>
   <button data-ir="empleados">Empleados</button>
   <button data-ir="garantias">Garantías</button>
+  <button data-ir="notas">Notas</button>
   <button data-ir="historial">Historial</button>
   <button data-ir="configuracion">Configuración</button>
 </nav>
@@ -135,6 +136,51 @@
     </thead>
     <tbody id="tablaEmpleados"></tbody>
   </table>
+</section>
+  <!-- Notas de entrega -->
+<section class="tarjeta" data-seccion="notas">
+  <h2>Nueva nota de entrega</h2>
+  <p><label>Mostrar desde: <input type="date" id="notaDesde"></label></p>
+  <table>
+    <thead>
+      <tr>
+        <th>✓</th>
+        <th>Fecha</th>
+        <th>Detalle</th>
+        <th>Cliente</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="tablaParaNota"></tbody>
+  </table>
+  <p id="totalParaNota" class="total"></p>
+  <form id="formNota">
+    <input type="text" id="notaCliente" list="listaClientes" placeholder="Cliente" required>
+    <datalist id="listaClientes"></datalist>
+    <input type="text" id="notaDocumento" placeholder="Cédula o RIF (opcional)">
+    <button type="submit">Crear nota</button>
+  </form>
+</section>
+
+<section class="tarjeta" data-seccion="notas">
+  <h2>Notas de entrega</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Total</th>
+        <th>Estado</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaNotas"></tbody>
+  </table>
+  <div id="vistaNota" hidden>
+    <div id="hojaNota"></div>
+    <button onclick="window.print()">Imprimir o guardar PDF</button>
+  </div>
 </section>
   <!-- Bancos -->
 <section class="tarjeta" data-seccion="bancos">
@@ -257,6 +303,8 @@
   <form id="formNegocio">
     <input type="text" id="negocioNombre" placeholder="Nombre del negocio" required>
     <input type="tel" id="negocioTelefono" placeholder="Teléfono">
+    <input type="text" id="negocioRif" placeholder="RIF">
+    <input type="text" id="negocioDireccion" placeholder="Dirección">
     <button type="submit">Guardar</button>
   </form>
 </section>
@@ -762,6 +810,7 @@
   <script src="js/empleados.js"></script>
   <script src="js/nomina.js"></script>
   <script src="js/garantias.js"></script>
+  <script src="js/notas.js"></script>
   <script src="js/app.js"></script>
   
 </body>

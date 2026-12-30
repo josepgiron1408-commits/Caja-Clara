@@ -178,7 +178,7 @@ nav button.activo {
 
 /* Al imprimir, solo sale la hoja del cliente */
 @media print {
-  header, nav, .tarjeta > *:not(#vistaCliente), #vistaCliente button {
+    header, nav, .tarjeta > *:not(#vistaCliente):not(#vistaNota), #vistaCliente button, #vistaNota button {
     display: none;
   }
   body, .tarjeta {
@@ -237,4 +237,48 @@ input[type="checkbox"] {
 }
 #formEmpleado {
   margin-bottom: 25px;
+}
+/* Nota de entrega */
+#hojaNota {
+  background: #ffffff;
+  color: #06142a;
+  padding: 25px;
+  margin: 25px 0 15px;
+  border-radius: 10px;
+}
+
+#hojaNota h2, #hojaNota th, #hojaNota .total {
+  color: #0b5cad;
+}
+
+#hojaNota h2 {
+  margin-bottom: 5px;
+}
+
+#hojaNota .titulo-nota {
+  margin-top: 20px;
+}
+
+#hojaNota table {
+  margin-top: 15px;
+}
+
+/* La línea de arriba de cada firma */
+.firmas {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 80px;
+}
+
+.firmas p {
+  width: 35%;
+  padding-top: 8px;
+  text-align: center;
+  border-top: 1px solid #06142a;
+}
+
+.aviso-nota {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 13px;
 }
