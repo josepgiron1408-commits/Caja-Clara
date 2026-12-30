@@ -101,6 +101,122 @@
   <button type="button" id="botonTema">☾ Modo oscuro</button>
 </header>
 <main>
+<!-- Inicio -->
+<section data-seccion="inicio">
+  <!-- Las cuatro tarjetas de arriba -->
+  <div class="tarjetas-inicio">
+    <div class="tarjeta destacada">
+      <p>Vendido hoy</p>
+      <p id="inicioVendido" class="numero"></p>
+      <p id="inicioVendidoBs"></p>
+    </div>
+    <div class="tarjeta">
+      <p class="suave">Efectivo en caja</p>
+      <p id="inicioCaja" class="numero"></p>
+      <p id="inicioCajaBs" class="suave"></p>
+    </div>
+    <div class="tarjeta">
+      <p class="suave">Te deben</p>
+      <p id="inicioDeben" class="numero"></p>
+      <p id="inicioDebenNota" class="suave"></p>
+    </div>
+    <div class="tarjeta">
+      <p id="inicioGananciaTitulo" class="suave"></p>
+      <p id="inicioGanancia" class="numero"></p>
+      <p class="suave">después de los gastos</p>
+    </div>
+  </div>
+
+  <div class="dos-columnas">
+    <div class="tarjeta">
+      <h2>Vendido en los últimos 7 días</h2>
+      <div id="graficoSemana" class="grafico"></div>
+    </div>
+
+    <!-- Cada bloque se esconde si no tiene nada -->
+    <div class="tarjeta">
+      <h2>Para hoy</h2>
+      <p id="nadaParaHoy" class="suave">No hay nada pendiente.</p>
+
+      <div class="bloque-hoy">
+        <h3>Trabajos</h3>
+        <button class="btn-mini" onclick="irA('agenda')">Agenda</button>
+        <p id="sinTrabajos" hidden></p>
+        <ul id="listaTrabajos"></ul>
+      </div>
+      <div class="bloque-hoy">
+        <h3>Clientes por llamar</h3>
+        <button class="btn-mini" onclick="irA('seguimiento')">Seguimiento</button>
+        <p id="sinLlamadas" hidden></p>
+        <ul id="listaLlamadas"></ul>
+      </div>
+      <div class="bloque-hoy">
+        <h3>Gastos por vencer</h3>
+        <button class="btn-mini" onclick="irA('gastos')">Gastos</button>
+        <p id="sinAvisos" hidden></p>
+        <ul id="listaAvisos"></ul>
+      </div>
+      <div class="bloque-hoy">
+        <h3>Mantenimiento</h3>
+        <button class="btn-mini" onclick="irA('equipos')">Vehículos</button>
+        <p id="sinEquipos" hidden></p>
+        <ul id="listaEquipos"></ul>
+      </div>
+      <div class="bloque-hoy">
+        <h3>Inventario físico</h3>
+        <button class="btn-mini" onclick="irA('conteo')">Conteo</button>
+        <p id="avisoConteo" class="aviso-conteo"></p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Entró hoy por forma de pago</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Forma de pago</th>
+            <th>Entró</th>
+          </tr>
+        </thead>
+        <tbody id="tablaCaja"></tbody>
+      </table>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Se está acabando</h2>
+      <ul id="listaAcabando" class="lista-acabando"></ul>
+      <p id="notaAcabando" class="suave"></p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Resumen del día</h2>
+      <p class="dato"><span>Repuestos</span> <span id="resumenRepuestos"></span></p>
+      <p class="dato"><span>Servicios</span> <span id="resumenServicios"></span></p>
+      <p class="dato"><strong>Total vendido</strong> <strong id="resumenTotal"></strong></p>
+      <p class="dato"><span>Quedó por pagar</span> <span id="resumenPorPagar"></span></p>
+      <p class="dato"><span>Abonos recibidos</span> <span id="resumenAbonos"></span></p>
+      <p class="dato"><strong>Entró en caja</strong> <strong id="resumenCaja"></strong></p>
+      <p class="dato"><span>Ganancia en repuestos</span> <span id="resumenGanancia"></span></p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Tasa y respaldo</h2>
+      <div class="ajustes-inicio">
+        <label class="campo">1 $ en bolívares
+          <input type="number" id="tasa" min="0" step="0.01" placeholder="Ej: 50">
+        </label>
+        <label class="campo">Ganancia general %
+          <input type="number" id="gananciaGeneral" min="1" step="0.01">
+        </label>
+        <label class="campo campo-ancho">Cargar un respaldo
+          <input type="file" id="cargarRespaldo" accept=".json">
+        </label>
+        <button id="descargarRespaldo" class="campo-ancho">Descargar respaldo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
     <!-- Garantías -->
 <section class="tarjeta" data-seccion="garantias">
   <h2>Garantías vigentes</h2>
@@ -262,12 +378,8 @@
   </table>
   <p id="resultadoMes" class="total"></p>
   <p id="avisoGanancia"></p>
-</section>
-  <!-- Conteo físico -->
-<section class="tarjeta" data-seccion="inicio">
-  <h2>Inventario físico</h2>
-  <p id="avisoConteo" class="aviso-conteo"></p>
-  <button onclick="irA('conteo')">Ir a Conteo</button>
+    <h2 class="titulo-grafico">En qué se fue el dinero</h2>
+  <div id="graficoCostos" class="grafico-acostado"></div>
 </section>
 
 <section class="tarjeta" data-seccion="conteo">
@@ -321,13 +433,6 @@
     <tbody id="tablaConteos"></tbody>
   </table>
 </section>
-  <!-- Agenda de trabajos -->
-<section class="tarjeta" data-seccion="inicio">
-  <h2>Trabajos de hoy</h2>
-  <p id="sinTrabajos" class="aviso-conteo">No hay trabajos para hoy.</p>
-  <ul id="listaTrabajos"></ul>
-  <button onclick="irA('agenda')">Ir a Agenda</button>
-</section>
 
 <section class="tarjeta" data-seccion="agenda">
   <h2 id="tituloAgenda">Nuevo trabajo</h2>
@@ -379,6 +484,7 @@
     <button id="reporteTodo" class="btn-mini">Ver todo</button>
   </p>
   <h2>Lo más vendido</h2>
+    <div id="graficoVendidos" class="grafico-acostado"></div>
   <table>
     <thead>
       <tr>
@@ -413,6 +519,8 @@
     <tbody id="tablaTecnicos"></tbody>
   </table>
   <h2>Ganancia de los últimos 6 meses</h2>
+  <p class="leyenda"><span class="es-vendido">Vendido</span> <span>Costos y gastos</span> El número es la ganancia</p>
+  <div id="graficoMeses" class="grafico grafico-meses"></div>
   <table>
     <thead>
       <tr>
@@ -462,13 +570,6 @@
     <tbody id="tablaContratos"></tbody>
   </table>
   <p id="totalContratos" class="total"></p>
-</section>
-  <!-- Seguimiento de clientes -->
-<section class="tarjeta" data-seccion="inicio">
-  <h2>Clientes por llamar hoy</h2>
-  <p id="sinLlamadas" class="aviso-conteo">No hay llamadas para hoy.</p>
-  <ul id="listaLlamadas"></ul>
-  <button onclick="irA('seguimiento')">Ir a Seguimiento</button>
 </section>
 
 <section class="tarjeta" data-seccion="seguimiento">
@@ -520,13 +621,6 @@
     <tbody id="tablaMotivos"></tbody>
   </table>
   <p id="totalSeguimiento" class="total"></p>
-</section>
-  <!-- Vehículos y herramientas -->
-<section class="tarjeta" data-seccion="inicio">
-  <h2>Mantenimiento de equipos</h2>
-  <p id="sinEquipos" class="aviso-conteo">No toca ningún mantenimiento esta semana.</p>
-  <ul id="listaEquipos" class="lista-avisos"></ul>
-  <button onclick="irA('equipos')">Ir a Equipos</button>
 </section>
 
 <section class="tarjeta" data-seccion="equipos">
@@ -799,13 +893,6 @@
     <button type="submit">Guardar</button>
   </form>
 </section>
-      <!-- Aviso de gastos por vencer -->
-    <section class="tarjeta" data-seccion="inicio">
-      <h2>Gastos por vencer</h2>
-      <p id="sinAvisos">No hay gastos por vencer en los próximos 7 días.</p>
-      <ul id="listaAvisos"></ul>
-      <button onclick="irA('gastos')">Ir a Gastos</button>
-    </section>
       <!-- Gastos programados -->
     <section class="tarjeta" data-seccion="gastos">
       <h2>Nuevo gasto programado</h2>
@@ -1034,36 +1121,6 @@
         <p id="saldoCliente" class="total"></p>
       </div>
     </section>
-        <!-- Caja de hoy -->
-    <section class="tarjeta" data-seccion="inicio">
-      <h2>Caja de hoy</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Forma de pago</th>
-            <th>Entró</th>
-          </tr>
-        </thead>
-        <tbody id="tablaCaja"></tbody>
-      </table>
-    </section>
-        <!-- Respaldo de datos -->
-    <section class="tarjeta" data-seccion="inicio">
-      <h2>Respaldo de datos</h2>
-      <button id="descargarRespaldo">Descargar respaldo</button>
-      <p class="total">Cargar un respaldo: <input type="file" id="cargarRespaldo" accept=".json"></p>
-    </section>
-    <!-- Tasa de cambio -->
-    <section class="tarjeta" data-seccion="inicio">
-      <h2>Tasa de cambio</h2>
-      <label>1 $ = 
-        <input type="number" id="tasa" min="0" step="0.01" placeholder="Ej: 50" class="input-tasa"> Bs
-      </label>
-      <p><label>Ganancia general %
-      <input type="number" id="gananciaGeneral" min="1" step="0.01" class="input-tasa">
-      </label></p>
-
-    </section>
     <!-- Formulario para agregar repuestos -->
     <section class="tarjeta" data-seccion="inventario">
       <h2>Agregar repuesto(sin nota)</h2>
@@ -1134,7 +1191,6 @@
 </select>
         <button type="submit">Comprar</button>
       </form>
-
       <h2>Compras de hoy</h2>
       <table>
         <thead>
@@ -1153,32 +1209,60 @@
       </table>
       <p id="totalCompras" class="total"></p>
     </section>
-        <!-- Registrar ventas -->
-    <section class="tarjeta" data-seccion="ventas">
-      <h2>Registrar venta</h2>
-        <input type="text" id="ventaCodigo" class="buscador" placeholder="Escanear código de barras">
+        <section data-seccion="ventas">
       <form id="formVenta">
-        <select id="ventaRepuesto" required></select>
-        <input type="number" id="ventaCantidad" placeholder="Cantidad" min="1" required>
-        <input type="number" id="ventaPrecio" placeholder="Precio ($)" min="0" step="0.01" required>
-        <select id="ventaLista">
-          <option>Al detal</option>
-          <option>Al mayor</option>
-        </select>
-        <select id="ventaPago" class="select-pago"></select>
-        <select id="ventaMetodo" class="select-metodo"></select>
-        <button type="submit">Vender</button>
-      </form>
+        <!-- A la izquierda: los datos de la venta -->
+        <div class="tarjeta campos-venta">
+          <label class="campo campo-ancho">Escanear código de barras
+            <input type="text" id="ventaCodigo" placeholder="Escanea o escribe el código">
+          </label>
+          <label class="campo campo-ancho">Repuesto
+            <select id="ventaRepuesto" required></select>
+          </label>
+          <label class="campo">Cantidad
+            <input type="number" id="ventaCantidad" min="1" required>
+          </label>
+          <label class="campo">Lista
+            <select id="ventaLista">
+              <option>Al detal</option>
+              <option>Al mayor</option>
+            </select>
+          </label>
+          <label class="campo">Precio ($)
+            <input type="number" id="ventaPrecio" min="0" step="0.01" required>
+          </label>
+          <label class="campo">Pago
+            <select id="ventaPago" class="select-pago"></select>
+          </label>
+          <label class="campo">Forma de pago
+            <select id="ventaMetodo" class="select-metodo"></select>
+          </label>
+        </div>
 
+        <!-- A la derecha: el total antes de vender -->
+        <div class="tarjeta destacada total-venta">
+          <p>Total de esta venta</p>
+          <p id="ventaTotal" class="numero-grande"></p>
+          <p id="ventaTotalBs"></p>
+          <p class="renglon"><span>Ganancia</span> <span id="ventaGanancia"></span></p>
+          <p class="renglon"><span>Quedarán</span> <span id="ventaQuedan"></span></p>
+          <p id="ventaAviso" class="aviso-venta" role="status" hidden></p>
+          <button type="submit">Vender</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tarjeta" data-seccion="ventas">
       <h2>Ventas de hoy</h2>
       <table>
         <thead>
           <tr>
             <th>Hora</th>
             <th>Repuesto</th>
+            <th>Pago</th>
             <th>Cant.</th>
             <th>Total</th>
-            <th>Ganancia</th> 
+            <th>Ganancia</th>
           </tr>
         </thead>
         <tbody id="tablaVentas"></tbody>
@@ -1244,17 +1328,6 @@
       </table>
       <p id="totalServicios" class="total"></p>
     </section>
-        <!-- Resumen del día -->
-    <section class="tarjeta" data-seccion="inicio">
-      <h2>Resumen del día</h2>
-      <p>Repuestos: <span id="resumenRepuestos"></span></p>
-      <p>Servicios: <span id="resumenServicios"></span></p>
-      <p class="total">Total vendido: <span id="resumenTotal"></span></p>
-      <p>Quedó por pagar: <span id="resumenPorPagar"></span></p>
-      <p>Abonos recibidos: <span id="resumenAbonos"></span></p>
-      <p class="total">Entró en caja: <span id="resumenCaja"></span></p>
-      <p class="total">Ganancia en repuestos: <span id="resumenGanancia"></span></p>
-    </section>
       <!-- Historial por fecha -->
     	<section class="tarjeta" data-seccion="historial">
       <h2>Historial por fecha</h2>
@@ -1286,6 +1359,13 @@
       </table>
     </section>
   </main>
+  <!-- Barra de abajo: solo se ve en el teléfono -->
+<div class="barra-telefono">
+  <button data-tel="inicio">Inicio</button>
+  <button data-tel="ventas">Vender</button>
+  <button data-tel="agenda">Agenda</button>
+  <button id="botonMenu" aria-expanded="false">Menú</button>
+</div>
   <script src="js/datos.js"></script>
   <script src="js/tasa.js"></script>
   <script src="js/inventario.js"></script>
@@ -1311,6 +1391,7 @@
   <script src="js/garantias.js"></script>
   <script src="js/notas.js"></script>
   <script src="js/conteo.js"></script>
+  <script src="js/graficos.js"></script>
   <script src="js/ganancia.js"></script>
   <script src="js/agenda.js"></script>
   <script src="js/balance.js"></script>
@@ -1321,6 +1402,7 @@
   <script src="js/equipos.js"></script>
   <script src="js/personal.js"></script>
   <script src="js/codigos.js"></script>
+  <script src="js/inicio.js"></script>
   <script src="js/app.js"></script>
   
 </body>

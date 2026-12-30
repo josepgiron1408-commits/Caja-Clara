@@ -1,6 +1,8 @@
 const botonesMenu = document.querySelectorAll("nav button");
 const secciones = document.querySelectorAll("main section");
 const tituloSeccion = document.getElementById("tituloSeccion");
+const botonesTelefono = document.querySelectorAll("[data-tel]");
+const botonMenu = document.getElementById("botonMenu");
 
 // Muestra solo las tarjetas de una sección y esconde las demás
 function irA(nombre) {
@@ -23,8 +25,32 @@ function irA(nombre) {
     }
   });
 
+  // Lo mismo en la barra del teléfono
+  botonesTelefono.forEach(function (boton) {
+    boton.classList.toggle("activo", boton.dataset.tel === nombre);
+  });
+
+  abrirMenu(false);
   localStorage.setItem("seccion", nombre);
 }
+
+// En el teléfono el menú tapa la pantalla: true lo abre, false lo cierra
+function abrirMenu(abierto) {
+  document.body.classList.toggle("menu-abierto", abierto);
+  botonMenu.setAttribute("aria-expanded", abierto);
+  botonMenu.textContent = abierto ? "Cerrar" : "Menú";
+}
+
+botonMenu.addEventListener("click", function () {
+  abrirMenu(!document.body.classList.contains("menu-abierto"));
+});
+
+// Los botones de la barra presionan el botón del menú que hace lo mismo
+botonesTelefono.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    document.querySelector('nav button[data-ir="' + boton.dataset.tel + '"]').click();
+  });
+});
 
 // Cada botón abre su sección
 botonesMenu.forEach(function (boton) {

@@ -17,15 +17,61 @@ function llenarSelect() {
 // Escribe el precio del repuesto elegido
 function ponerPrecioVenta() {
   const repuesto = inventario[Number(selectVenta.value)];
-    if (!repuesto) {
+  if (!repuesto) {
     document.getElementById("ventaPrecio").value = "";
+    mostrarTotalVenta();
     return;
   }
 
   // Al mayor, si el repuesto tiene ese precio; si no, al detal
   const esMayor = document.getElementById("ventaLista").value === "Al mayor";
   document.getElementById("ventaPrecio").value = esMayor && repuesto.mayor ? repuesto.mayor : repuesto.precio;
+  mostrarTotalVenta();
 }
+
+// Escribe el total ANTES de vender. No guarda nada
+function mostrarTotalVenta() {
+  const repuesto = inventario[Number(selectVenta.value)];
+  const cantidad = Number(document.getElementById("ventaCantidad").value);
+  const precio = Number(document.getElementById("ventaPrecio").value);
+  const total = cantidad * precio;
+
+  document.getElementById("ventaTotal").textContent = "$" + total.toFixed(2);
+  document.getElementById("ventaTotalBs").textContent = "Bs " + (total * tasa).toFixed(2);
+
+  let ganancia = "-";
+  let quedan = "-";
+  let aviso = "";
+
+  if (repuesto && cantidad > 0) {
+    const disponible = disponibleDe(repuesto);
+    quedan = disponible - cantidad;
+
+    if (repuesto.costo) {
+      ganancia = "$" + ((precio - repuesto.costo) * cantidad).toFixed(2);
+    }
+
+    // Los avisos, del más importante al menos importante
+    if (cantidad > disponible) {
+      quedan = "-";
+      aviso = "Solo quedan " + disponible;
+    } else if (repuesto.minimo && precio < repuesto.minimo) {
+      aviso = "El precio mínimo es $" + repuesto.minimo.toFixed(2);
+    } else if (repuesto.costo && precio < repuesto.costo) {
+      aviso = "Estás vendiendo por debajo del costo";
+    }
+  }
+
+  document.getElementById("ventaGanancia").textContent = ganancia;
+  document.getElementById("ventaQuedan").textContent = quedan;
+
+  const avisoVenta = document.getElementById("ventaAviso");
+  avisoVenta.textContent = aviso;
+  avisoVenta.hidden = aviso === "";
+}
+
+// Cada vez que cambias algo en el formulario, se vuelve a calcular
+formVenta.addEventListener("input", mostrarTotalVenta);
 
 selectVenta.addEventListener("change", ponerPrecioVenta);
 
@@ -69,6 +115,7 @@ function mostrarVentas() {
     fila.innerHTML = `
       <td>${fecha.toLocaleTimeString()}</td>
       <td>${venta.nombre}${venta.trabajo ? " (" + venta.trabajo + ")" : ""}</td>
+      <td>${venta.porPagar ? "Por pagar" : venta.metodo || "-"}</td>
       <td>${venta.cantidad}</td>
       <td>
         $${venta.total.toFixed(2)}
@@ -76,7 +123,7 @@ function mostrarVentas() {
       </td>
       <td>${ganancia === null ? "-" : "$" + ganancia.toFixed(2)}</td>
     `;
-    tablaVentas.appendChild(fila);
+        tablaVentas.prepend(fila); // la más nueva queda arriba
 
     totalHoy += venta.total;
     totalHoyBs += venta.total * venta.tasa;

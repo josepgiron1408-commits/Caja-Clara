@@ -48,6 +48,11 @@ function reporteRepuestos() {
     grupo.ganancia += gananciaDe(venta) || 0;
   });
 
+    // El gráfico muestra los 5 primeros
+  graficoAcostado("graficoVendidos", mejores(grupos, "cantidad").slice(0, 5).map(function (g) {
+    return { nombre: g.nombre, valor: g.cantidad, texto: g.cantidad };
+  }));
+
   dibujarReporte("tablaMasVendidos", mejores(grupos, "cantidad").map(function (g) {
     return `<tr><td>${g.nombre}</td><td>${g.cantidad}</td><td>${montoConSigno(g.total)}</td><td>${montoConSigno(g.ganancia)}</td></tr>`;
   }), 4);
@@ -89,15 +94,24 @@ function reporteTecnicos() {
 // La ganancia de los últimos meses, con la misma cuenta de Ganancia
 function reporteMeses() {
   const filas = [];
+    const meses = [];
   const hoy = new Date(diaDeHoy() + "T00:00:00");
 
   for (let atras = 0; atras < MESES_REPORTE; atras++) {
     const fecha = new Date(hoy.getFullYear(), hoy.getMonth() - atras, 1);
     const cuenta = calcularMes(fecha.toLocaleDateString("sv").slice(0, 7));
     const nombre = fecha.toLocaleDateString("es", { month: "long", year: "numeric" });
+        // unshift lo pone al principio: el gráfico va del más viejo al más nuevo
+    meses.unshift({
+      nombre: fecha.toLocaleDateString("es", { month: "short" }),
+      entro: cuenta.entro,
+      salio: cuenta.salio,
+      ganancia: cuenta.ganancia
+    });
 
     filas.push(`<tr><td>${nombre}</td><td>${montoConSigno(cuenta.entro)}</td><td>${montoConSigno(cuenta.salio)}</td><td>${montoConSigno(cuenta.ganancia)}</td></tr>`);
   }
+    graficoMeses(meses);
   dibujarReporte("tablaMeses", filas, 4);
 }
 

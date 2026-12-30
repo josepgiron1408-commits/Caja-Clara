@@ -68,6 +68,7 @@ conectarLector("ventaCodigo", function (repuesto) {
 
   if (esElMismo) {
     cantidad.value = Number(cantidad.value) + 1;
+    mostrarTotalVenta();
     return;
   }
   selectVenta.value = posicion;

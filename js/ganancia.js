@@ -143,6 +143,8 @@ function mostrarGanancia() {
   document.getElementById("avisoGanancia").textContent = cuenta.sinCosto > 0
     ? "Ventas sin costo anotado: " + cuenta.sinCosto + ". La ganancia real es menor."
     : "";
+    
+  graficoCostos(cuenta);
 }
 
 gananciaMes.value = diaDeHoy().slice(0, 7);

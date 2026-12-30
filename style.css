@@ -28,6 +28,14 @@
   --peligro-encima: #a32d29;
   --alerta: #b3261e;
   --alerta-fondo: #ffe6e3;
+    --barra: #a9cbee;
+  --aviso: #7a3b00;
+  --aviso-fondo: #ffe9cc;
+    --destacado: #0b3a78;
+  --destacado-texto: #ffffff;
+  --destacado-linea: #3f6ca8;
+  --destacado-boton: #ddf0ff;
+  --destacado-boton-texto: #0a2a52;
 }
 
 /* Estilo oscuro: los mismos nombres con otros colores */
@@ -48,7 +56,16 @@
   --peligro-encima: #a32d29;
   --alerta: #ff9b94;
   --alerta-fondo: #3b1f2e;
+    --barra: #2a5c98;
+  --aviso: #ffc078;
+  --aviso-fondo: #3d2c12;
+    --destacado: #ddf0ff;
+  --destacado-texto: #0a2a52;
+  --destacado-linea: #a9cdec;
+  --destacado-boton: #0b4fa3;
+  --destacado-boton-texto: #ffffff;
 }
+
 
 * {
   box-sizing: border-box;
@@ -221,7 +238,7 @@ th {
   color: var(--suave);
 }
 
-#formVenta, #formServicio, #formCompra, #formSalida {
+#formServicio, #formCompra, #formSalida  {
   margin-bottom : 25px;
 }
 
@@ -367,7 +384,7 @@ nav svg {
 }
 
 @media print {
-  header, .lateral, .tarjeta > *:not(#vistaCliente):not(#vistaNota), #vistaCliente button, #vistaNota button {
+  header, .lateral,.barra-telefono, .tarjeta > *:not(#vistaCliente):not(#vistaNota), #vistaCliente button, #vistaNota button {
     display: none;
   }
   body, .tarjeta {
@@ -530,24 +547,428 @@ table + h2, .reportes p + h2 {
   padding: 10px;
   border-bottom: 1px solid var(--linea);
 }
-/* En pantallas angostas el menú va arriba y no al lado */
+
+/* Ventas: los datos a la izquierda y el total a la derecha */
+#formVenta {
+  gap: 0 16px;
+}
+
+.campos-venta {
+  flex: 999 1 420px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  align-content: start;
+  gap: 16px;
+}
+
+/* Un campo con su nombre arriba */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.campo input, .campo select {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+
+.campo-ancho {
+  grid-column: 1 / -1;
+}
+
+/* Tarjeta destacada: la más importante de la pantalla */
+.destacada {
+  background: var(--destacado);
+  color: var(--destacado-texto);
+}
+
+.destacada button {
+  background: var(--destacado-boton);
+  color: var(--destacado-boton-texto);
+}
+
+.destacada button:hover {
+  opacity: 0.9;
+}
+
+.numero-grande {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.total-venta {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.renglon {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--destacado-linea);
+}
+
+.aviso-venta {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--alerta-fondo);
+  color: var(--alerta);
+  font-weight: 600;
+}
+
+.total-venta button {
+  margin-top: 20px;
+  min-height: 52px;
+  font-size: 17px;
+}
+
+/* Inicio */
+.tarjetas-inicio, .dos-columnas {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tarjetas-inicio {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.dos-columnas {
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+}
+
+.tarjetas-inicio .tarjeta, .dos-columnas .tarjeta {
+  margin-bottom: 0;
+}
+
+.numero {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.3;
+}
+
+.suave {
+  color: var(--suave);
+}
+
+.texto-alerta {
+  color: var(--alerta);
+}
+
+/* Gráfico: una columna por día, todas apoyadas abajo */
+.grafico {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  min-height: 240px;
+}
+
+.dia {
+  text-align: center;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.barra {
+  margin: 5px 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--barra);
+}
+
+.dia-hoy {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.dia-hoy .barra {
+  background: var(--destacado);
+}
+
+/* Para hoy: el título a la izquierda y el botón a la derecha */
+.bloque-hoy {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.bloque-hoy:last-child {
+  border-bottom: none;
+}
+
+.bloque-hoy h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bloque-hoy .btn-mini {
+  margin: 0;
+}
+
+/* !important gana sobre las reglas viejas de cada lista */
+.bloque-hoy ul, .bloque-hoy p {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+  list-style: none;
+}
+
+.bloque-hoy li, .bloque-hoy .aviso-conteo {
+  padding: 6px 10px !important;
+  border: none !important;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.lista-acabando {
+  list-style: none;
+}
+
+.lista-acabando li, .dato {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.lista-acabando li:last-child, .dato:last-child {
+  border-bottom: none;
+}
+
+.etiqueta {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ajustes-inicio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+/* Gráficos de Ganancia y Reportes */
+.titulo-grafico {
+  margin-top: 25px;
+}
+
+.grafico-acostado, .grafico-meses {
+  margin-bottom: 20px;
+}
+
+/* Nombre, barra y monto en la misma línea */
+.fila-grafico {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.nombre-grafico {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.riel {
+  height: 18px;
+  border-radius: 999px;
+  background: var(--campo);
+}
+
+.relleno {
+  height: 100%;
+  min-width: 4px;
+  border-radius: 999px;
+  background: var(--boton);
+}
+
+.grafico-meses {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.dia strong {
+  display: block;
+  color: var(--texto);
+}
+
+.dia strong.texto-alerta {
+  color: var(--alerta);
+}
+
+/* Las dos columnas de un mes, apoyadas abajo */
+.par {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+
+.par .barra {
+  width: 40%;
+  max-width: 34px;
+}
+
+.barra-vendido {
+  background: var(--destacado);
+}
+
+/* Qué significa cada color */
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.leyenda span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 4px;
+  background: var(--barra);
+}
+
+.leyenda .es-vendido::before {
+  background: var(--destacado);
+}
+
 @media (max-width: 800px) {
+  .fila-grafico {
+    grid-template-columns: 105px 1fr auto;
+    gap: 8px;
+  }
+}
+/* La barra de abajo no se ve en la computadora */
+.barra-telefono {
+  display: none;
+}
+
+/* Teléfono: el menú se abre con un botón y la barra queda abajo.
+   Dice "screen" para que no afecte al papel, que también es angosto */
+@media screen and (max-width: 800px) {
   body {
     display: block;
+    padding-bottom: 80px;
   }
 
   .lateral {
-    position: static;
+    display: none;
+    position: fixed;
+    inset: 0 0 68px 0;
+    z-index: 5;
     height: auto;
-    border-radius: 0 0 32px 32px;
+    border-radius: 0;
   }
 
   .montana {
     display: none;
   }
 
-  header, main {
-    padding-left: 15px;
-    padding-right: 15px;
+  .menu-abierto {
+    overflow: hidden;
+  }
+
+  .menu-abierto .lateral {
+    display: flex;
+  }
+
+  .barra-telefono {
+    display: flex;
+    gap: 4px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    height: 68px;
+    padding: 10px;
+    background: var(--tarjeta);
+    border-top: 1px solid var(--linea);
+  }
+
+  .barra-telefono button {
+    flex: 1;
+    padding: 0;
+    background: transparent;
+    color: var(--suave);
+    font-size: 14px;
+  }
+
+  .barra-telefono .activo, .menu-abierto #botonMenu {
+    background: var(--destacado);
+    color: var(--destacado-texto);
+  }
+
+  /* Con el menú abierto solo se marca "Cerrar" */
+  .menu-abierto .barra-telefono .activo {
+    background: transparent;
+    color: var(--suave);
+  }
+
+  header {
+    padding: 16px 15px 0;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  main {
+    padding: 16px 15px;
+  }
+
+  .tarjeta {
+    padding: 18px;
+  }
+
+  .tarjetas-inicio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tarjetas-inicio .tarjeta {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .numero {
+    font-size: 23px;
+  }
+
+  /* Las tablas anchas se deslizan con el dedo dentro de su tarjeta */
+  th, td {
+    padding: 10px 8px;
+    white-space: nowrap;
+  }
+
+  /* En la hoja del cliente el texto sí baja de línea */
+  #hojaCliente td, #hojaNota td {
+    white-space: normal;
   }
 }
