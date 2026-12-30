@@ -19,6 +19,7 @@ let nominas = JSON.parse(localStorage.getItem("nominas")) || [];
 let reclamos = JSON.parse(localStorage.getItem("reclamos")) || [];
 let notas = JSON.parse(localStorage.getItem("notas")) || [];
 let conteos = JSON.parse(localStorage.getItem("conteos")) || [];
+let agenda = JSON.parse(localStorage.getItem("agenda")) || [];
 const STOCK_MINIMO = 3;
 const DIAS_AVISO = 7;
 const DIAS_GARANTIA = 30;

@@ -18,6 +18,7 @@
   <button data-ir="compras">Compras</button>
   <button data-ir="ventas">Ventas</button>
   <button data-ir="salidas">Salidas</button>
+  <button data-ir="agenda">Agenda</button>
   <button data-ir="servicios">Servicios</button>
   <button data-ir="presupuestos">Presupuestos</button>
   <button data-ir="clientes">Clientes</button>
@@ -249,6 +250,42 @@
       </tr>
     </thead>
     <tbody id="tablaConteos"></tbody>
+  </table>
+</section>
+  <!-- Agenda de trabajos -->
+<section class="tarjeta" data-seccion="inicio">
+  <h2>Trabajos de hoy</h2>
+  <p id="sinTrabajos" class="aviso-conteo">No hay trabajos para hoy.</p>
+  <ul id="listaTrabajos"></ul>
+  <button onclick="irA('agenda')">Ir a Agenda</button>
+</section>
+
+<section class="tarjeta" data-seccion="agenda">
+  <h2 id="tituloAgenda">Nuevo trabajo</h2>
+  <form id="formAgenda">
+    <input type="text" id="agendaCliente" list="listaClientes" placeholder="Cliente" required>
+    <input type="tel" id="agendaTelefono" placeholder="Teléfono">
+    <input type="text" id="agendaDireccion" placeholder="Dirección">
+    <input type="text" id="agendaTrabajo" placeholder="Trabajo (ej: Reparar nevera)" required>
+    <label>Día: <input type="date" id="agendaDia"></label>
+    <input type="text" id="agendaHora" placeholder="Hora (ej: 10:00, cuando llegue)">
+    <div id="agendaTecnicos" class="lista-tecnicos"></div>
+    <button type="submit" id="guardarAgenda">Agendar</button>
+    <button type="button" id="salirAgenda" class="btn-eliminar" hidden>No guardar</button>
+  </form>
+
+  <h2>Trabajos pendientes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Día</th>
+        <th>Cliente</th>
+        <th>Trabajo</th>
+        <th>Técnicos</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaAgenda"></tbody>
   </table>
 </section>
   <!-- Bancos -->
@@ -882,6 +919,7 @@
   <script src="js/notas.js"></script>
   <script src="js/conteo.js"></script>
   <script src="js/ganancia.js"></script>
+  <script src="js/agenda.js"></script>
   <script src="js/app.js"></script>
   
 </body>

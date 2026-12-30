@@ -287,3 +287,17 @@ input[type="checkbox"] {
   padding: 10px;
   margin-bottom: 15px;
 }
+/* Agenda */
+#formAgenda {
+  margin-bottom: 25px;
+}
+
+#listaTrabajos {
+  list-style: none;
+  margin-bottom: 15px;
+}
+
+#listaTrabajos li {
+  padding: 10px;
+  border-bottom: 1px solid #1e3d6b;
+}

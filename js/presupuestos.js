@@ -355,6 +355,7 @@ function mostrarPresupuestos() {
         let botones = `<button class="btn-mini" onclick="verPresupuesto(${i})">Ver</button>`;
     if (presupuesto.estado === "Aprobado") {
       botones += `<button class="btn-mini" onclick="terminar(${i})">Terminar</button>`;
+       botones += `<button class="btn-mini" onclick="agendarPresupuesto(${i})">Agendar</button>`;
     }
     if (presupuesto.estado === "Pendiente") {
       botones += `<button class="btn-mini" onclick="aprobar(${i})">Aprobar</button>`;
