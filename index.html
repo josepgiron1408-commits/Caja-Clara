@@ -25,10 +25,47 @@
   <button data-ir="gastos">Gastos</button>
   <button data-ir="bancos">Bancos</button>
   <button data-ir="empleados">Empleados</button>
+  <button data-ir="garantias">Garantías</button>
   <button data-ir="historial">Historial</button>
   <button data-ir="configuracion">Configuración</button>
 </nav>
 <main>
+    <!-- Garantías -->
+<section class="tarjeta" data-seccion="garantias">
+  <h2>Garantías vigentes</h2>
+  <input type="text" id="buscadorGarantia" placeholder="🔍 Buscar por pieza, trabajo o cliente..." class="buscador">
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Tipo</th>
+        <th>Detalle</th>
+        <th>Cliente</th>
+        <th>Garantía</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tablaGarantias"></tbody>
+  </table>
+</section>
+
+<section class="tarjeta" data-seccion="garantias">
+  <h2>Reclamos</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Detalle</th>
+        <th>Cliente</th>
+        <th>Problema</th>
+        <th>Estado</th>
+        <th>Costo</th>
+      </tr>
+    </thead>
+    <tbody id="tablaReclamos"></tbody>
+  </table>
+  <p id="totalReclamos" class="total"></p>
+</section>
     <!-- Nómina -->
 <section class="tarjeta" data-seccion="empleados">
   <h2>Nómina de la semana</h2>
@@ -723,7 +760,8 @@
   <script src="js/proveedores.js"></script>
   <script src="js/bancos.js"></script>
   <script src="js/empleados.js"></script>
-   <script src="js/nomina.js"></script>
+  <script src="js/nomina.js"></script>
+  <script src="js/garantias.js"></script>
   <script src="js/app.js"></script>
   
 </body>

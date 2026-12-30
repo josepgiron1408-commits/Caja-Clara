@@ -16,8 +16,10 @@ let abonosProveedores = JSON.parse(localStorage.getItem("abonosProveedores")) ||
 let bancos = JSON.parse(localStorage.getItem("bancos")) || [];
 let empleados = JSON.parse(localStorage.getItem("empleados")) || [];
 let nominas = JSON.parse(localStorage.getItem("nominas")) || [];
+let reclamos = JSON.parse(localStorage.getItem("reclamos")) || [];
 const STOCK_MINIMO = 3;
 const DIAS_AVISO = 7;
+const DIAS_GARANTIA = 30;
 
 // Guarda el inventario y actualiza la lista de ventas
 function guardar() {
